@@ -132,6 +132,7 @@ const tools = [
   ["SEO Genius AI","SEO & Marketing","AI-powered website SEO and AI Search Visibility auditor with real crawl-based checks and reports.","seo-genius"],
   ["Text to Audio","AI & Video","Convert text into spoken audio with your browser voice engine.","text-to-audio"],
   ["Keyword Research","SEO & Marketing","Generate keyword ideas, long-tail variations and search-intent groups from a seed keyword.","keyword-research"],
+  ["CV Maker","Utility Tools","Build a professional, ATS-friendly CV with customizable templates and PDF export.","cv-maker"],
   ["Stamp Generator","Design Tools","Create professional stamps and seals with instant PNG export.","stamp-generator"],
   ["Logo Maker","Design Tools","Create professional logos with templates, shapes, icons, uploads and advanced customization.","logo-maker"]
 ];
@@ -268,6 +269,8 @@ a{color:inherit;text-decoration:none}.app{min-height:100vh}
 .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}.brand span span{color:var(--brand)}
+.brandLogo{display:block;width:210px;height:58px;object-fit:contain;object-position:left center}
+@media(max-width:600px){.brandLogo{width:155px;height:48px}}
 .brandIcon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7657ff,#9277ff);color:#fff;box-shadow:0 8px 20px rgba(108,76,245,.24)}
 .navLinks{display:flex;gap:28px;color:#4e576a;font-size:14px}.navLinks a:hover{color:var(--brand)}
 .navActions{display:flex;gap:9px;align-items:center}.btn,.iconBtn{border:1px solid #dfe2ea;background:#fff;color:#263044;border-radius:11px;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;font-weight:750}
@@ -448,7 +451,7 @@ function App() {
   return <div className="app">
     <GlobalStyle/>
     <header className="header"><div className="container nav">
-      <div className="brand"><div className="brandIcon"><Wrench size={21}/></div><span>ToolMaster<span>Pro</span></span></div>
+      <div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="Tool Master Pro — By Arshad Bilal" /></div>
       <nav className="navLinks">
         <a href="#tools" onClick={()=>{setTool(null);setAdmin(false)}}>Tools</a>
         <a href="#categories" onClick={()=>{setTool(null);setAdmin(false)}}>Categories</a>
@@ -587,7 +590,7 @@ function App() {
         </div>
       </div>
     </section>
-    <footer className="footer"><div className="footerInner"><div><div className="brand"><div className="brandIcon"><Wrench size={18}/></div><span>ToolMaster<span>Pro</span></span></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
+    <footer className="footer"><div className="footerInner"><div><div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="Tool Master Pro — By Arshad Bilal" /></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
     {authOpen && <AuthModal mode={authMode} setMode={setAuthMode} close={()=>setAuthOpen(false)} onDone={()=>setAuthOpen(false)}/>}
   </div>;
 }
@@ -1090,104 +1093,277 @@ function TextToAudio({back}) {
   const [voices,setVoices]=useState([]);
   const [voice,setVoice]=useState("");
   const [rate,setRate]=useState(1);
-  const [pitch,setPitch]=useState(1);
-  const [status,setStatus]=useState("");
-  const [speaking,setSpeaking]=useState(false);
-  const [language,setLanguage]=useState("All");
+  const [stability,setStability]=useState(0.5);
+  const [similarity,setSimilarity]=useState(0.75);
+  const [style,setStyle]=useState(0);
+  const [language,setLanguage]=useState("Urdu");
   const [gender,setGender]=useState("Female");
-  const [region,setRegion]=useState("All");
+  const [region,setRegion]=useState("Pakistan");
+  const [model,setModel]=useState("eleven_v3");
   const [plan,setPlan]=useState("Free");
+  const [status,setStatus]=useState("");
+  const [audioUrl,setAudioUrl]=useState("");
+  const [loading,setLoading]=useState(false);
 
+  const TTS_FUNCTION_URL =
+    import.meta.env.VITE_TTS_API_URL ||
+    (SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/text-to-audio` : "");
+
+  // These are based on the current ElevenLabs public plan information.
   const plans={
-    Free:{price:"$0",limit:5000,label:"5,000 characters/day"},
-    Starter:{price:"$7.99/mo",limit:50000,label:"50,000 characters/month"},
-    Pro:{price:"$14.99/mo",limit:200000,label:"200,000 characters/month"},
-    Business:{price:"$29.99/mo",limit:500000,label:"500,000 characters/month"}
-  };
-
-  const loadVoices=()=>{
-    if(typeof window!=="undefined"&&window.speechSynthesis){
-      const v=window.speechSynthesis.getVoices();
-      setVoices(v);
-      if(!voice&&v[0])setVoice(v[0].name);
+    Free:{
+      price:"$0/mo",credits:10000,
+      features:["Text to Speech","Speech to Text","Sound Effects","Voice Design","Music","3 Studio projects"],
+      note:"10k credits/month"
+    },
+    Starter:{
+      price:"$6/mo",credits:30000,
+      features:["Everything in Free","Commercial License","Instant Voice Cloning","20 Studio projects","Music commercial use","Dubbing Studio","Image & Video"],
+      note:"30k credits/month"
+    },
+    Creator:{
+      price:"$22/mo",credits:121000,popular:true,
+      features:["Everything in Starter","Professional Voice Cloning","Additional Credits"],
+      note:"$11 first month promotional price"
+    },
+    Pro:{
+      price:"$99/mo",credits:600000,
+      features:["Everything in Creator","44.1kHz PCM audio via API","192kbps quality audio"],
+      note:"600k credits/month"
+    },
+    Scale:{
+      price:"$299/mo",credits:1800000,
+      features:["Everything in Pro","3 workspace seats","Team collaboration","3 Professional Voice Clones"],
+      note:"1.8M credits/month"
+    },
+    Business:{
+      price:"$990/mo",credits:6000000,
+      features:["Everything in Scale","Low-latency TTS","10 Professional Voice Clones","10 workspace seats"],
+      note:"6M credits/month"
+    },
+    Enterprise:{
+      price:"Custom",credits:null,
+      features:["Everything in Business","Custom terms / SLAs","Custom SSO","More seats and voices","Elevated concurrency","Managed dubbing"],
+      note:"Contact sales"
     }
   };
-  useEffect(()=>{
-    loadVoices();
-    if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=loadVoices;
-    return ()=>{if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=null};
-  },[]);
 
-  const voiceRegion=(v)=>{
-    const n=(v.name||"").toLowerCase(), l=(v.lang||"").toLowerCase();
-    if(l.includes("pk")||/pakistan|urdu|pakistani/.test(n)) return "Pakistan";
-    if(l.includes("gb")||/united kingdom|british|uk |english.*uk/.test(n)) return "UK";
-    if(l.includes("us")||/united states|american|english.*us/.test(n)) return "USA";
-    if(l.startsWith("hi")||/hindi/.test(n)) return "India";
-    return "Other";
+  const languageOptions=[
+    ["Urdu","ur","Urdu"],
+    ["Hindi","hi","Hindi"],
+    ["English","en","English"],
+    ["Arabic","ar","Arabic"],
+    ["Punjabi","pa","Punjabi"],
+    ["Pashto","ps","Pashto"],
+    ["Sindhi","sd","Sindhi"]
+  ];
+
+  const loadElevenVoices=async()=>{
+    if(!TTS_FUNCTION_URL){setStatus("ElevenLabs TTS backend is not configured yet.");return;}
+    try{
+      const r=await fetch(`${TTS_FUNCTION_URL}?action=voices`);
+      const j=await r.json();
+      if(!r.ok) throw new Error(j?.error||"Could not load voices.");
+      setVoices(Array.isArray(j.voices)?j.voices:[]);
+      if(Array.isArray(j.voices)&&j.voices.length&&!voice)setVoice(j.voices[0].voice_id);
+    }catch(e){
+      setStatus(e.message||"Could not load ElevenLabs voices.");
+    }
   };
+
+  useEffect(()=>{loadElevenVoices();},[]);
+
+  const getLabels=(v)=>{
+    const labels=v?.labels||{};
+    return Object.entries(labels).map(([k,val])=>`${k}:${val}`).join(" ").toLowerCase();
+  };
+
   const voiceGender=(v)=>{
-    const n=(v.name||"").toLowerCase();
-    if(/female|woman|zira|samantha|ava|susan|karen|moira|victoria|hazel|heera|neerja|priya|veena/.test(n)) return "Female";
-    if(/male|man|david|daniel|mark|alex|george|ravi|hemant/.test(n)) return "Male";
+    const x=getLabels(v)+" "+String(v?.name||"").toLowerCase();
+    if(/female|woman|girl/.test(x)) return "Female";
+    if(/male|man|boy/.test(x)) return "Male";
     return "Unknown";
   };
+
+  const voiceRegion=(v)=>{
+    const x=getLabels(v)+" "+String(v?.name||"").toLowerCase()+" "+String(v?.description||"").toLowerCase();
+    if(/pakistan|pakistani|lahore|karachi|islamabad/.test(x)) return "Pakistan";
+    if(/india|indian|delhi|mumbai|south asian/.test(x)) return "India";
+    if(/united kingdom|british|uk\b|london|england/.test(x)) return "UK";
+    if(/united states|american|us\b|usa|new york|california/.test(x)) return "USA";
+    return "Other";
+  };
+
   const filteredVoices=voices.filter(v=>{
-    const l=(v.lang||"").toLowerCase();
-    const langOk=language==="All" || (language==="Urdu"?(l.startsWith("ur")||/urdu/i.test(v.name)):language==="Hindi"?(l.startsWith("hi")||/hindi/i.test(v.name)):language==="English"?l.startsWith("en"):true);
+    const labels=getLabels(v);
+    const wantedLang=languageOptions.find(x=>x[0]===language)?.[1];
+    const langOk=!wantedLang || labels.includes(`language:${wantedLang}`) ||
+      labels.includes(wantedLang) ||
+      String(v?.description||"").toLowerCase().includes(language.toLowerCase());
     const genderOk=gender==="All" || voiceGender(v)===gender || voiceGender(v)==="Unknown";
-    const regOk=region==="All" || voiceRegion(v)===region;
+    const regOk=region==="All" || voiceRegion(v)===region || voiceRegion(v)==="Other";
     return langOk&&genderOk&&regOk;
   });
 
   useEffect(()=>{
-    const list=filteredVoices;
-    if(list.length && !list.some(v=>v.name===voice)) setVoice(list[0].name);
+    if(filteredVoices.length && !filteredVoices.some(v=>v.voice_id===voice)){
+      setVoice(filteredVoices[0].voice_id);
+    }
   },[language,gender,region,voices]);
 
-  const speak=()=>{
-    if(!text.trim()){setStatus("Please enter some text first.");return;}
-    if(!window.speechSynthesis){setStatus("Text to Speech is not supported in this browser.");return;}
-    if(text.length>plans[plan].limit){setStatus(`${plan} plan limit reached. Your current limit is ${plans[plan].limit.toLocaleString()} characters.`);return;}
-    window.speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    const v=voices.find(x=>x.name===voice);
-    if(v)u.voice=v;
-    u.lang=v?.lang || (language==="Urdu"?"ur-PK":language==="Hindi"?"hi-IN":"en-US");
-    u.rate=Number(rate);u.pitch=Number(pitch);
-    u.onstart=()=>{setSpeaking(true);setStatus("Playing realistic browser voice...")};
-    u.onend=()=>{setSpeaking(false);setStatus("Audio finished.")};
-    u.onerror=()=>{setSpeaking(false);setStatus("The selected voice is not available in this browser. Try another installed voice.")};
-    window.speechSynthesis.speak(u);
-  };
-  const stop=()=>{window.speechSynthesis?.cancel();setSpeaking(false);setStatus("Stopped.")};
-  const downloadText=()=>{if(!text.trim()){setStatus("Enter text first.");return;}downloadBlob(new Blob([text],{type:"text/plain;charset=utf-8"}),"toolmaster-text-to-audio.txt");setStatus("Text downloaded. MP3 export requires a server TTS provider.")};
-  const selected=voices.find(v=>v.name===voice);
+  const generateElevenAudio=async()=>{
+    if(!text.trim()){setStatus("Please enter text first.");return;}
+    if(!TTS_FUNCTION_URL){setStatus("TTS backend is not configured. Add the Supabase text-to-audio function first.");return;}
+    if(plan!=="Enterprise" && text.length > plans[plan].credits){
+      setStatus(`${plan} plan character/credit allowance reached.`);
+      return;
+    }
+    if(!voice){setStatus("Please select a voice.");return;}
 
-  return <Shell back={back} t={["Text to Audio","AI & Video","Realistic multilingual text-to-speech with regional voice filters and plans.",""]} status={status}>
-    <div className="panel" style={{maxWidth:1100,margin:"0 auto"}}>
+    setLoading(true);
+    setStatus("Generating realistic AI voice...");
+    try{
+      const languageCode=languageOptions.find(x=>x[0]===language)?.[1]||"en";
+      const r=await fetch(TTS_FUNCTION_URL,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          text,
+          voice_id:voice,
+          model_id:model,
+          language_code:languageCode,
+          output_format:"mp3_44100_128",
+          voice_settings:{
+            stability:Number(stability),
+            similarity_boost:Number(similarity),
+            style:Number(style),
+            use_speaker_boost:true,
+            speed:Number(rate)
+          }
+        })
+      });
+      if(!r.ok){
+        let j={}; try{j=await r.json();}catch{}
+        throw new Error(j?.error||`TTS generation failed (${r.status}).`);
+      }
+      const blob=await r.blob();
+      const url=URL.createObjectURL(blob);
+      setAudioUrl(old=>{if(old)URL.revokeObjectURL(old);return url;});
+      setStatus("Audio ready — realistic ElevenLabs voice generated.");
+    }catch(e){
+      setStatus(e.message||"Audio generation failed.");
+    }finally{
+      setLoading(false);
+    }
+  };
+
+  const downloadAudio=()=>{
+    if(!audioUrl){setStatus("Generate audio first.");return;}
+    const a=document.createElement("a");
+    a.href=audioUrl;a.download="toolmaster-text-to-audio.mp3";a.click();
+  };
+
+  const selectedVoice=voices.find(v=>v.voice_id===voice);
+  const currentPlan=plans[plan];
+
+  return <Shell back={back} t={["Text to Audio","AI & Video","Realistic AI text-to-speech powered by ElevenLabs with multilingual voices, regional filtering, speed and voice controls.",""]} status={status}>
+    <div className="panel" style={{maxWidth:1180,margin:"0 auto"}}>
       <div style={{display:"flex",justifyContent:"space-between",gap:15,alignItems:"center",flexWrap:"wrap"}}>
-        <div><h2>Text to Audio</h2><p className="muted">Natural-sounding female voices for Pakistani Urdu, Hindi, USA English and UK English — using voices available on the user's device/browser.</p></div>
-        <label style={{minWidth:170}}>Plan<select value={plan} onChange={e=>setPlan(e.target.value)}>{Object.entries(plans).map(([k,p])=><option key={k} value={k}>{k} — {p.price}</option>)}</select></label>
+        <div>
+          <h2 style={{marginBottom:5}}>Text to Audio — AI Voice Studio</h2>
+          <p className="muted">Generate realistic speech in Urdu, Hindi, English and other supported languages. Choose the voice's language/accent carefully for the most natural result.</p>
+        </div>
+        <label style={{minWidth:220}}>Plan
+          <select value={plan} onChange={e=>setPlan(e.target.value)}>
+            {Object.entries(plans).map(([k,p])=><option key={k} value={k}>{k} — {p.price}</option>)}
+          </select>
+        </label>
       </div>
-      <textarea value={text} onChange={e=>setText(e.target.value)} placeholder="Write or paste Urdu, Hindi or English text here..." style={{minHeight:230,width:"100%",resize:"vertical",marginTop:12}}/>
+
+      <textarea value={text} onChange={e=>setText(e.target.value)} placeholder="Urdu مثال: آج موسم بہت خوبصورت ہے۔&#10;Hindi उदाहरण: आज मौसम बहुत अच्छा है।&#10;English example: Welcome to ToolMaster Pro." style={{minHeight:220,width:"100%",resize:"vertical",marginTop:14}}/>
+
       <div className="grid" style={{marginTop:14}}>
-        <label>Language<select value={language} onChange={e=>setLanguage(e.target.value)}><option>All</option><option>Urdu</option><option>Hindi</option><option>English</option></select></label>
-        <label>Region<select value={region} onChange={e=>setRegion(e.target.value)}><option>All</option><option>Pakistan</option><option>USA</option><option>UK</option><option>India</option><option>Other</option></select></label>
-        <label>Voice type<select value={gender} onChange={e=>setGender(e.target.value)}><option>Female</option><option>Male</option><option>All</option></select></label>
-        <label>Voice<select value={voice} onChange={e=>setVoice(e.target.value)}>{filteredVoices.length?filteredVoices.map(v=><option key={v.name} value={v.name}>{v.name} — {v.lang}</option>):<option value="">No matching installed voice</option>}</select></label>
+        <label>Language
+          <select value={language} onChange={e=>setLanguage(e.target.value)}>
+            {languageOptions.map(x=><option key={x[0]}>{x[0]}</option>)}
+          </select>
+        </label>
+        <label>Region / Accent
+          <select value={region} onChange={e=>setRegion(e.target.value)}>
+            <option>Pakistan</option><option>India</option><option>USA</option><option>UK</option><option>Other</option><option>All</option>
+          </select>
+        </label>
+        <label>Gender
+          <select value={gender} onChange={e=>setGender(e.target.value)}>
+            <option>Female</option><option>Male</option><option>All</option>
+          </select>
+        </label>
+        <label>Model
+          <select value={model} onChange={e=>setModel(e.target.value)}>
+            <option value="eleven_v3">Eleven v3 — expressive / 70+ languages</option>
+            <option value="eleven_multilingual_v2">Multilingual v2 — lifelike</option>
+            <option value="eleven_flash_v2_5">Flash v2.5 — fast</option>
+          </select>
+        </label>
       </div>
+
       <div className="grid" style={{marginTop:14}}>
-        <label>Speed <input type="range" min="0.5" max="2" step="0.05" value={rate} onChange={e=>setRate(e.target.value)}/><b>{Number(rate).toFixed(2)}×</b></label>
-        <label>Pitch <input type="range" min="0.6" max="1.4" step="0.05" value={pitch} onChange={e=>setPitch(e.target.value)}/><b>{Number(pitch).toFixed(2)}</b></label>
-        <div className="notice" style={{margin:0}}><ShieldCheck size={17}/><span>{plans[plan].label}</span></div>
+        <label>Voice
+          <select value={voice} onChange={e=>setVoice(e.target.value)}>
+            {filteredVoices.length
+              ? filteredVoices.map(v=><option key={v.voice_id} value={v.voice_id}>{v.name}{voiceGender(v)!=="Unknown"?` — ${voiceGender(v)}`:""}</option>)
+              : <option value="">No matching configured voice</option>}
+          </select>
+        </label>
+        <div className="notice" style={{margin:0}}><ShieldCheck size={17}/><span>{selectedVoice?.name||"Select a voice"} {selectedVoice?"selected":""}</span></div>
       </div>
-      <div className="toolbar" style={{marginTop:16}}><button className="btn primary" onClick={speak}>{speaking?"Playing…":"▶ Play Audio"}</button><button className="btn" onClick={stop}>■ Stop</button><button className="btn" onClick={downloadText}>↓ Download Text</button></div>
-      <div className="panelInner" style={{marginTop:16}}>
-        <b>Recommended voice setup</b>
-        <p className="muted" style={{marginBottom:0}}>Pakistan + Urdu + Female → choose an installed Urdu/Pakistani female voice. USA + English + Female → choose an en-US female voice. UK + English + Female → choose an en-GB female voice. Hindi + Female → choose an hi-IN female voice.</p>
+
+      <div className="grid" style={{marginTop:14}}>
+        <label>Speed <input type="range" min="0.7" max="1.2" step="0.01" value={rate} onChange={e=>setRate(e.target.value)}/><b>{Number(rate).toFixed(2)}×</b></label>
+        <label>Stability <input type="range" min="0" max="1" step="0.05" value={stability} onChange={e=>setStability(e.target.value)}/><b>{Math.round(stability*100)}%</b></label>
+        <label>Clarity / Similarity <input type="range" min="0" max="1" step="0.05" value={similarity} onChange={e=>setSimilarity(e.target.value)}/><b>{Math.round(similarity*100)}%</b></label>
+        <label>Style <input type="range" min="0" max="1" step="0.05" value={style} onChange={e=>setStyle(e.target.value)}/><b>{Math.round(style*100)}%</b></label>
       </div>
-      <div className="notice" style={{marginTop:14}}><ShieldCheck size={17}/> Browser TTS uses the voices installed/provided by Chrome/Windows. A guaranteed studio-quality Pakistani/USA/UK female voice and MP3 download require a dedicated server TTS provider; this UI does not falsely claim a voice exists when the device does not provide it.</div>
+
+      <div className="toolbar" style={{marginTop:16}}>
+        <button className="btn primary" disabled={loading} onClick={generateElevenAudio}>{loading?"Generating…":"▶ Generate Audio"}</button>
+        <button className="btn" disabled={!audioUrl} onClick={()=>audioUrl&&document.querySelector("#tm-audio-player")?.play()}>▶ Play</button>
+        <button className="btn" disabled={!audioUrl} onClick={downloadAudio}>↓ Download MP3</button>
+        <button className="btn" onClick={loadElevenVoices}>↻ Refresh Voices</button>
+      </div>
+
+      {audioUrl&&<div className="panelInner" style={{marginTop:16}}>
+        <audio id="tm-audio-player" controls src={audioUrl} style={{width:"100%"}}/>
+      </div>}
+
+      <div className="panelInner" style={{marginTop:18}}>
+        <b>Voice language accuracy</b>
+        <p className="muted" style={{marginBottom:0}}>
+          The selected language is sent to the TTS backend and the voice is filtered by its configured language/accent labels. For Urdu, use a voice trained/designed for Urdu; for Hindi, use a Hindi voice. A voice's accent comes from the voice itself, so selecting Pakistan alone cannot turn an unrelated voice into a Pakistani accent.
+        </p>
+      </div>
+    </div>
+
+    <div className="panel" style={{maxWidth:1180,margin:"18px auto 0"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+        <div><h3 style={{marginBottom:4}}>Text-to-Speech Plans</h3><p className="muted">Current ElevenLabs-style reference plans and capabilities.</p></div>
+        <a href="https://elevenlabs.io/pricing" target="_blank" rel="noreferrer" className="btn">View official pricing ↗</a>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:12,marginTop:14}}>
+        {Object.entries(plans).map(([name,p])=>
+          <div key={name} className="card" style={{position:"relative",border:name===plan?"2px solid #7c3aed":"1px solid #e5e7ef"}}>
+            {p.popular&&<span className="pill" style={{position:"absolute",top:10,right:10}}>Popular</span>}
+            <h3>{name}</h3>
+            <div style={{fontSize:25,fontWeight:800}}>{p.price}</div>
+            <p className="muted">{p.note}</p>
+            <ul style={{paddingLeft:18,marginBottom:0}}>{p.features.map(f=><li key={f} style={{margin:"6px 0"}}>{f}</li>)}</ul>
+          </div>
+        )}
+      </div>
+      <div className="notice" style={{marginTop:14}}>
+        <ShieldCheck size={17}/>
+        <span>ElevenLabs pricing and features can change. Your ToolMaster Pro plan/billing is separate unless you connect your own ElevenLabs account and implement subscription billing.</span>
+      </div>
     </div>
   </Shell>;
 }
@@ -1206,11 +1382,81 @@ function KeywordResearch({back}) {
   </Shell>;
 }
 
+
+function CVMaker({back}) {
+  const [template,setTemplate]=useState("Modern");
+  const [accent,setAccent]=useState("#2563eb");
+  const [photo,setPhoto]=useState("");
+  const [personal,setPersonal]=useState({name:"Your Name",title:"Professional Job Title",email:"you@example.com",phone:"+92 300 0000000",location:"City, Pakistan",website:"",linkedin:"",summary:"Write a short professional summary highlighting your experience, strengths and career goals."});
+  const [skills,setSkills]=useState("Communication, Teamwork, Problem Solving, Microsoft Office");
+  const [experience,setExperience]=useState([{role:"Job Title",company:"Company Name",location:"City",start:"2022",end:"Present",details:"Describe your responsibilities and measurable achievements. Start each point with a strong action verb."}]);
+  const [education,setEducation]=useState([{degree:"Degree / Qualification",school:"Institution Name",location:"City",year:"2022",details:"Relevant coursework, grade or distinction (optional)"}]);
+  const [projects,setProjects]=useState([{name:"Project Name",details:"Briefly explain the project, your contribution and its result."}]);
+  const [certs,setCerts]=useState("Certification Name — Issuing Organization");
+  const [languages,setLanguages]=useState("English, Urdu");
+  const [sections,setSections]=useState({experience:true,education:true,projects:true,certs:true,languages:true});
+  const [status,setStatus]=useState("");
+  const setP=(k,v)=>setPersonal(p=>({...p,[k]:v}));
+  const update=(setter,index,key,value)=>setter(items=>items.map((x,i)=>i===index?{...x,[key]:value}:x));
+  const add=(setter,item)=>setter(items=>[...items,item]);
+  const remove=(setter,index)=>setter(items=>items.filter((_,i)=>i!==index));
+  const photoUpload=e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){setStatus('Please choose an image file.');return;}const r=new FileReader();r.onload=()=>setPhoto(String(r.result));r.readAsDataURL(f);};
+  const skillList=skills.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+  const templateNames=["Modern","Professional","Executive","Creative","Minimal ATS"];
+  const inputStyle={width:"100%",padding:"10px 12px",border:"1px solid #d7deea",borderRadius:9,fontSize:14,background:"#fff",color:"#172033",boxSizing:"border-box"};
+  const field=(label,value,onChange,placeholder="",type="text")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} style={{...inputStyle,display:"block",marginTop:5}}/></label>;
+  const area=(label,value,onChange,placeholder="")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={3} style={{...inputStyle,display:"block",marginTop:5,resize:"vertical"}}/></label>;
+  const sectionTitle=(title)=><h3 style={{fontSize:13,letterSpacing:1,textTransform:"uppercase",color:accent,borderBottom:`2px solid ${accent}`,paddingBottom:5,margin:"18px 0 9px"}}>{title}</h3>;
+  const cvStyle={fontFamily:"Arial, sans-serif",color:"#1e293b",fontSize:11,lineHeight:1.45};
+  const print=()=>{setStatus("Print window opened. Choose ‘Save as PDF’ as the printer to download your CV.");setTimeout(()=>window.print(),100);};
+  return <Shell back={back} t={["CV Maker","Utility Tools","Create a polished professional CV using ready-made layouts.",""]} status={status}>
+    <style>{`@media(max-width:900px){.cv-maker-layout{grid-template-columns:1fr!important}.cv-maker-layout>div:last-child{position:static!important}}@media print{body *{visibility:hidden!important}#cv-print,#cv-print *{visibility:visible!important}#cv-print{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:18mm!important;box-shadow:none!important} .no-print{display:none!important}@page{size:A4;margin:0}}`}</style>
+    <div className="no-print cv-maker-layout" style={{display:"grid",gridTemplateColumns:"minmax(0,430px) minmax(0,1fr)",gap:18,alignItems:"start",maxWidth:1400,margin:"0 auto"}}>
+      <div className="panel" style={{padding:18,maxHeight:"78vh",overflowY:"auto"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">Live editor</span></div>
+        <p className="muted" style={{fontSize:13}}>Fill in your details. Your CV preview updates automatically.</p>
+        <h3>Template & colour</h3>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8,marginBottom:12}}>{templateNames.map(n=><button key={n} className={`btn ${template===n?"primary":""}`} onClick={()=>setTemplate(n)}>{n}</button>)}</div>
+        <label style={{fontSize:12,fontWeight:700}}>Accent colour <input aria-label="Accent colour" type="color" value={accent} onChange={e=>setAccent(e.target.value)} style={{display:"block",width:70,height:38,marginTop:5}}/></label>
+        <hr/><h3>Personal information</h3>
+        {field("Full name",personal.name,v=>setP("name",v))}{field("Professional title",personal.title,v=>setP("title",v))}
+        {field("Email",personal.email,v=>setP("email",v),"name@email.com","email")}{field("Phone",personal.phone,v=>setP("phone",v))}
+        {field("City / Country",personal.location,v=>setP("location",v))}{field("Website / Portfolio",personal.website,v=>setP("website",v))}
+        {field("LinkedIn",personal.linkedin,v=>setP("linkedin",v))}{area("Professional summary",personal.summary,v=>setP("summary",v))}
+        <label style={{fontSize:12,fontWeight:700,display:"block",marginBottom:12}}>Profile photo (optional)<input type="file" accept="image/*" onChange={photoUpload} style={{display:"block",marginTop:6}}/></label>
+        <hr/><h3>Skills</h3>{area("Skills (separate with commas)",skills,setSkills,"e.g. Leadership, Excel, Customer Service")}
+        <hr/><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h3>Work experience</h3><button className="btn" onClick={()=>add(setExperience,{role:"",company:"",location:"",start:"",end:"",details:""})}>+ Add</button></div>
+        {experience.map((x,i)=><div key={i} style={{background:"#f8fafc",padding:12,borderRadius:10,marginBottom:10}}><div style={{display:"flex",justifyContent:"space-between"}}><b>Experience {i+1}</b><button className="btn" onClick={()=>remove(setExperience,i)}>Remove</button></div>{field("Job title",x.role,v=>update(setExperience,i,"role",v))}{field("Company",x.company,v=>update(setExperience,i,"company",v))}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>{field("From",x.start,v=>update(setExperience,i,"start",v))}{field("To",x.end,v=>update(setExperience,i,"end",v))}</div>{field("Location",x.location,v=>update(setExperience,i,"location",v))}{area("Achievements / responsibilities",x.details,v=>update(setExperience,i,"details",v))}</div>)}
+        <hr/><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h3>Education</h3><button className="btn" onClick={()=>add(setEducation,{degree:"",school:"",location:"",year:"",details:""})}>+ Add</button></div>
+        {education.map((x,i)=><div key={i} style={{background:"#f8fafc",padding:12,borderRadius:10,marginBottom:10}}><div style={{display:"flex",justifyContent:"space-between"}}><b>Education {i+1}</b><button className="btn" onClick={()=>remove(setEducation,i)}>Remove</button></div>{field("Degree",x.degree,v=>update(setEducation,i,"degree",v))}{field("Institution",x.school,v=>update(setEducation,i,"school",v))}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>{field("Year",x.year,v=>update(setEducation,i,"year",v))}{field("Location",x.location,v=>update(setEducation,i,"location",v))}</div>{area("Details",x.details,v=>update(setEducation,i,"details",v))}</div>)}
+        <hr/><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h3>Projects</h3><button className="btn" onClick={()=>add(setProjects,{name:"",details:""})}>+ Add</button></div>
+        {projects.map((x,i)=><div key={i} style={{background:"#f8fafc",padding:12,borderRadius:10,marginBottom:10}}><div style={{display:"flex",justifyContent:"space-between"}}><b>Project {i+1}</b><button className="btn" onClick={()=>remove(setProjects,i)}>Remove</button></div>{field("Project name",x.name,v=>update(setProjects,i,"name",v))}{area("Description",x.details,v=>update(setProjects,i,"details",v))}</div>)}
+        <hr/>{area("Certifications",certs,setCerts)}{area("Languages",languages,setLanguages)}
+        <button className="btn primary" style={{width:"100%",padding:13}} onClick={print}>↓ Download CV as PDF / Print</button>
+      </div>
+      <div style={{position:"sticky",top:12}}><div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}><b>Live CV Preview</b><span className="muted" style={{fontSize:12}}>A4 layout · {template} template</span></div>
+        <article id="cv-print" style={{...cvStyle,backgroundColor:"white",backgroundImage:"linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.90)),url('/toolmasterpro-logo.png')",backgroundPosition:"center",backgroundSize:"72% auto",backgroundRepeat:"no-repeat",width:"100%",maxWidth:794,minHeight:1123,margin:"0 auto",padding:42,boxSizing:"border-box",boxShadow:"0 8px 35px #0f172a22",borderTop:template==="Minimal ATS"?"none":`7px solid ${accent}`}}>
+          <header style={{display:"flex",gap:18,alignItems:"center",borderBottom:`1px solid #dbe2ea`,paddingBottom:16}}>{photo&&<img src={photo} alt="Profile" style={{width:86,height:86,borderRadius:template==="Creative"?"50%":8,objectFit:"cover"}}/>}<div style={{flex:1}}><h1 style={{fontSize:template==="Executive"?30:27,margin:"0 0 4px",color:template==="Creative"?accent:"#111827",letterSpacing:template==="Minimal ATS"?0:0.3}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:700,color:accent,marginBottom:7}}>{personal.title}</div><div style={{color:"#475569",fontSize:10,display:"flex",flexWrap:"wrap",gap:"4px 12px"}}>{[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean).join("  •  ")}</div></div></header>
+          {personal.summary&&<>{sectionTitle("Professional Summary")}<p style={{margin:"0 0 8px",whiteSpace:"pre-wrap"}}>{personal.summary}</p></>}
+          {skillList.length>0&&<>{sectionTitle("Key Skills")}<div style={{display:"flex",flexWrap:"wrap",gap:6}}>{skillList.map((sk,i)=><span key={i} style={{background:template==="Minimal ATS"?"transparent":`${accent}12`,border:template==="Minimal ATS"?"none":`1px solid ${accent}40`,borderRadius:template==="Creative"?16:4,padding:"4px 8px",fontSize:10}}>{sk}</span>)}</div></>}
+          {experience.length>0&&<>{sectionTitle("Work Experience")}{experience.map((x,i)=><div key={i} style={{marginBottom:11}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><b style={{fontSize:12}}>{x.role}</b><b style={{fontSize:10,color:"#475569"}}>{[x.start,x.end].filter(Boolean).join(" – ")}</b></div><div style={{color:accent,fontWeight:700}}>{x.company}{x.location?` · ${x.location}`:""}</div><p style={{margin:"4px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</>}
+          {education.length>0&&<>{sectionTitle("Education")}{education.map((x,i)=><div key={i} style={{marginBottom:9}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><b>{x.degree}</b><b style={{fontSize:10,color:"#475569"}}>{x.year}</b></div><div style={{color:accent,fontWeight:700}}>{x.school}{x.location?` · ${x.location}`:""}</div>{x.details&&<div>{x.details}</div>}</div>)}</>}
+          {projects.length>0&&<>{sectionTitle("Projects")}{projects.map((x,i)=><div key={i} style={{marginBottom:8}}><b>{x.name}</b><p style={{margin:"3px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</>}
+          {certs.trim()&&<>{sectionTitle("Certifications")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{certs}</p></>}
+          {languages.trim()&&<>{sectionTitle("Languages")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{languages}</p></>}
+        </article>
+      </div>
+    </div>
+    <div className="no-print" style={{maxWidth:1400,margin:"14px auto 0",fontSize:12,color:"#64748b"}}>Tip: Keep your CV concise, use measurable achievements, and tailor keywords to each job description. PDF export uses your browser’s Print → Save as PDF feature.</div>
+  </Shell>;
+}
+
 function ToolPage({t,back,user,openAuth}) {
   if(t[3]==="student-ai-helper") return <StudentAIHelper back={back} user={user} openAuth={openAuth}/>;
   if(t[3]==="text-to-video") return <TextToVideo back={back} user={user} openAuth={openAuth}/>;
   if(t[3]==="text-to-audio") return <TextToAudio back={back}/>;
   if(t[3]==="keyword-research") return <KeywordResearch back={back}/>;
+  if(t[3]==="cv-maker") return <CVMaker back={back}/>;
   if(t[3]==="edit-pdf") return <PdfEditorTool t={t} back={back}/>;
   if(t[3]==="stamp-generator") return <StampGenerator t={t} back={back}/>;
   if(t[3]==="logo-maker") return <LogoMaker t={t} back={back}/>;
@@ -1817,7 +2063,20 @@ function PdfTool({t,back}) {
       if(active==="compress-pdf"){downloadBlob(new Blob([await src.save({useObjectStreams:true,addDefaultPage:false})],{type:"application/pdf"}),"compressed.pdf");setStatus("Optimized PDF downloaded.");return;}
       if(active==="rotate-pdf"){src.getPages().forEach(p=>p.setRotation(degrees(Number(angle)||90)));downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"rotated.pdf");setStatus("Rotated PDF downloaded.");return;}
       if(active==="pdf-unlock"){downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"unlocked.pdf");setStatus("Unlocked copy downloaded when supported.");return;}
-      if(active==="pdf-watermark"){src.getPages().forEach(p=>{const {width,height}=p.getSize();p.drawText(watermark||"ToolMaster Pro",{x:width/2-60,y:height/2,size:28,color:rgb(.65,.65,.65),opacity:.35,rotate:degrees(35)})});downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"watermarked.pdf");setStatus("Watermarked PDF downloaded.");return;}
+      if(active==="pdf-watermark"){
+        const logoResponse=await fetch("/toolmasterpro-logo.png");
+        if(!logoResponse.ok) throw new Error("Brand logo image could not be loaded. Make sure public/toolmasterpro-logo.png is present.");
+        const logoBytes=await logoResponse.arrayBuffer();
+        const logo=await src.embedPng(logoBytes);
+        src.getPages().forEach(page=>{
+          const {width,height}=page.getSize();
+          const drawWidth=width*.62;
+          const drawHeight=drawWidth*(logo.height/logo.width);
+          page.drawImage(logo,{x:(width-drawWidth)/2,y:(height-drawHeight)/2,width:drawWidth,height:drawHeight,opacity:.13});
+        });
+        downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"toolmasterpro-logo-watermark.pdf");
+        setStatus("Tool Master Pro logo watermark added to every PDF page.");return;
+      }
       if(active==="edit-pdf"){setStatus("Choose Edit & Sign PDF from All PDF Tools to open the advanced editor.");return;}
     }catch(e){setStatus(`Error: ${e?.message||String(e)}`)}finally{setBusy(false);}
   };
