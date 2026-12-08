@@ -269,9 +269,9 @@ a{color:inherit;text-decoration:none}.app{min-height:100vh}
 .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}.brand span span{color:var(--brand)}
-.brandLogo{display:block;width:150px;height:90px;max-width:100%;object-fit:contain;object-position:left center}
-@media(max-width:900px){.nav{min-height:88px}.brandLogo{width:132px;height:82px}}
-@media(max-width:600px){.nav{min-height:78px}.brandLogo{width:112px;height:70px}}
+.brandLogo{display:block;width:220px;height:142px;max-width:100%;object-fit:contain;object-position:left center;flex:0 0 auto}
+@media(max-width:900px){.nav{min-height:88px}.brandLogo{width:175px;height:116px}}
+@media(max-width:600px){.nav{min-height:78px}.brandLogo{width:140px;height:94px}}
 .brandIcon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7657ff,#9277ff);color:#fff;box-shadow:0 8px 20px rgba(108,76,245,.24)}
 .navLinks{display:flex;gap:28px;color:#4e576a;font-size:14px}.navLinks a:hover{color:var(--brand)}
 .navActions{display:flex;gap:9px;align-items:center}.btn,.iconBtn{border:1px solid #dfe2ea;background:#fff;color:#263044;border-radius:11px;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;font-weight:750}
@@ -452,7 +452,7 @@ function App() {
   return <div className="app">
     <GlobalStyle/>
     <header className="header"><div className="container nav">
-      <div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="Tool Master Pro — By Arshad Bilal" /></div>
+      <div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="Tool Master Pro — By Arshad Bilal" /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div>
       <nav className="navLinks">
         <a href="#tools" onClick={()=>{setTool(null);setAdmin(false)}}>Tools</a>
         <a href="#categories" onClick={()=>{setTool(null);setAdmin(false)}}>Categories</a>
@@ -591,7 +591,7 @@ function App() {
         </div>
       </div>
     </section>
-    <footer className="footer"><div className="footerInner"><div><div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="Tool Master Pro — By Arshad Bilal" /></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
+    <footer className="footer"><div className="footerInner"><div><div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="Tool Master Pro — By Arshad Bilal" /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
     {authOpen && <AuthModal mode={authMode} setMode={setAuthMode} close={()=>setAuthOpen(false)} onDone={()=>setAuthOpen(false)}/>}
   </div>;
 }
@@ -1384,48 +1384,119 @@ function KeywordResearch({back}) {
 }
 
 
+
 function CVMaker({back}) {
-  const [template,setTemplate]=useState("Modern");
-  const [accent,setAccent]=useState("#2563eb");
+  const templateNames = [
+    "Classic Blue","Executive Navy","Modern Sidebar","Minimal ATS","Creative Split",
+    "Elegant Serif","Corporate Gray","Tech Green","Bold Burgundy","Academic",
+    "Marketing Coral","Finance Black","Healthcare Teal","Engineering Slate","Designer Violet",
+    "Two Column Gold","Clean Monochrome","Startup Orange","Legal Formal","International"
+  ];
+  const themes = {
+    "Classic Blue":{accent:"#2563eb",layout:"classic",font:"Arial",header:"#eff6ff"},
+    "Executive Navy":{accent:"#102a56",layout:"executive",font:"Georgia",header:"#e8eef7"},
+    "Modern Sidebar":{accent:"#0f766e",layout:"sidebar",font:"Arial",header:"#e6fffb"},
+    "Minimal ATS":{accent:"#334155",layout:"minimal",font:"Arial",header:"#ffffff"},
+    "Creative Split":{accent:"#7c3aed",layout:"split",font:"Arial",header:"#f3e8ff"},
+    "Elegant Serif":{accent:"#854d0e",layout:"serif",font:"Georgia",header:"#fefce8"},
+    "Corporate Gray":{accent:"#475569",layout:"corporate",font:"Arial",header:"#f1f5f9"},
+    "Tech Green":{accent:"#15803d",layout:"tech",font:"Arial",header:"#f0fdf4"},
+    "Bold Burgundy":{accent:"#9f1239",layout:"bold",font:"Arial",header:"#fff1f2"},
+    "Academic":{accent:"#1e40af",layout:"academic",font:"Georgia",header:"#eff6ff"},
+    "Marketing Coral":{accent:"#e11d48",layout:"marketing",font:"Arial",header:"#fff1f2"},
+    "Finance Black":{accent:"#111827",layout:"finance",font:"Arial",header:"#f3f4f6"},
+    "Healthcare Teal":{accent:"#0f766e",layout:"health",font:"Arial",header:"#ecfeff"},
+    "Engineering Slate":{accent:"#334155",layout:"engineering",font:"Arial",header:"#e2e8f0"},
+    "Designer Violet":{accent:"#6d28d9",layout:"designer",font:"Arial",header:"#f5f3ff"},
+    "Two Column Gold":{accent:"#a16207",layout:"gold",font:"Georgia",header:"#fef9c3"},
+    "Clean Monochrome":{accent:"#18181b",layout:"mono",font:"Arial",header:"#fafafa"},
+    "Startup Orange":{accent:"#c2410c",layout:"startup",font:"Arial",header:"#fff7ed"},
+    "Legal Formal":{accent:"#1e293b",layout:"legal",font:"Georgia",header:"#f8fafc"},
+    "International":{accent:"#0369a1",layout:"international",font:"Arial",header:"#f0f9ff"}
+  };
+  const [template,setTemplate]=useState("Classic Blue");
+  const [accentOverride,setAccentOverride]=useState("");
   const [photo,setPhoto]=useState("");
   const [personal,setPersonal]=useState({name:"Your Name",title:"Professional Job Title",email:"you@example.com",phone:"+92 300 0000000",location:"City, Pakistan",website:"",linkedin:"",summary:"Write a short professional summary highlighting your experience, strengths and career goals."});
   const [skills,setSkills]=useState("Communication, Teamwork, Problem Solving, Microsoft Office");
-  const [experience,setExperience]=useState([{role:"Job Title",company:"Company Name",location:"City",start:"2022",end:"Present",details:"Describe your responsibilities and measurable achievements. Start each point with a strong action verb."}]);
-  const [education,setEducation]=useState([{degree:"Degree / Qualification",school:"Institution Name",location:"City",year:"2022",details:"Relevant coursework, grade or distinction (optional)"}]);
+  const [experience,setExperience]=useState([{role:"Job Title",company:"Company Name",location:"City",start:"2022",end:"Present",details:"Describe your responsibilities and measurable achievements."}]);
+  const [education,setEducation]=useState([{degree:"Degree / Qualification",school:"Institution Name",location:"City",year:"2022",details:"Relevant coursework, grade or distinction"}]);
   const [projects,setProjects]=useState([{name:"Project Name",details:"Briefly explain the project, your contribution and its result."}]);
   const [certs,setCerts]=useState("Certification Name — Issuing Organization");
   const [languages,setLanguages]=useState("English, Urdu");
-  const [sections,setSections]=useState({experience:true,education:true,projects:true,certs:true,languages:true});
   const [status,setStatus]=useState("");
+  const theme=themes[template]||themes["Classic Blue"];
+  const accent=accentOverride||theme.accent;
   const setP=(k,v)=>setPersonal(p=>({...p,[k]:v}));
   const update=(setter,index,key,value)=>setter(items=>items.map((x,i)=>i===index?{...x,[key]:value}:x));
   const add=(setter,item)=>setter(items=>[...items,item]);
   const remove=(setter,index)=>setter(items=>items.filter((_,i)=>i!==index));
-  const photoUpload=e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){setStatus('Please choose an image file.');return;}const r=new FileReader();r.onload=()=>setPhoto(String(r.result));r.readAsDataURL(f);};
+  const photoUpload=e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("image/")){setStatus("Please choose an image file.");return;}const r=new FileReader();r.onload=()=>setPhoto(String(r.result));r.readAsDataURL(f);};
   const skillList=skills.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
-  const templateNames=["Modern","Professional","Executive","Creative","Minimal ATS"];
   const inputStyle={width:"100%",padding:"10px 12px",border:"1px solid #d7deea",borderRadius:9,fontSize:14,background:"#fff",color:"#172033",boxSizing:"border-box"};
   const field=(label,value,onChange,placeholder="",type="text")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} style={{...inputStyle,display:"block",marginTop:5}}/></label>;
   const area=(label,value,onChange,placeholder="")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={3} style={{...inputStyle,display:"block",marginTop:5,resize:"vertical"}}/></label>;
-  const sectionTitle=(title)=><h3 style={{fontSize:13,letterSpacing:1,textTransform:"uppercase",color:accent,borderBottom:`2px solid ${accent}`,paddingBottom:5,margin:"18px 0 9px"}}>{title}</h3>;
-  const cvStyle={fontFamily:"Arial, sans-serif",color:"#1e293b",fontSize:11,lineHeight:1.45};
-  const print=()=>{setStatus("Print window opened. Choose ‘Save as PDF’ as the printer to download your CV.");setTimeout(()=>window.print(),100);};
-  return <Shell back={back} t={["CV Maker","Utility Tools","Create a polished professional CV using ready-made layouts.",""]} status={status}>
-    <style>{`@media(max-width:900px){.cv-maker-layout{grid-template-columns:1fr!important}.cv-maker-layout>div:last-child{position:static!important}}@media print{body *{visibility:hidden!important}#cv-print,#cv-print *{visibility:visible!important}#cv-print{position:absolute!important;left:0!important;top:0!important;width:100%!important;margin:0!important;padding:18mm!important;box-shadow:none!important} .no-print{display:none!important}@page{size:A4;margin:0}}`}</style>
-    <div className="no-print cv-maker-layout" style={{display:"grid",gridTemplateColumns:"minmax(0,430px) minmax(0,1fr)",gap:18,alignItems:"start",maxWidth:1400,margin:"0 auto"}}>
-      <div className="panel" style={{padding:18,maxHeight:"78vh",overflowY:"auto"}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">Live editor</span></div>
-        <p className="muted" style={{fontSize:13}}>Fill in your details. Your CV preview updates automatically.</p>
-        <h3>Template & colour</h3>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:8,marginBottom:12}}>{templateNames.map(n=><button key={n} className={`btn ${template===n?"primary":""}`} onClick={()=>setTemplate(n)}>{n}</button>)}</div>
-        <label style={{fontSize:12,fontWeight:700}}>Accent colour <input aria-label="Accent colour" type="color" value={accent} onChange={e=>setAccent(e.target.value)} style={{display:"block",width:70,height:38,marginTop:5}}/></label>
+  const sectionTitle=(title)=><h3 className="cv-section-title" style={{fontSize:13,letterSpacing:1,textTransform:"uppercase",color:accent,borderBottom:theme.layout==="minimal"?"1px solid #cbd5e1":`2px solid ${accent}`,paddingBottom:5,margin:"18px 0 9px"}}>{title}</h3>;
+  const downloadHtml=()=>{
+    const node=document.getElementById("cv-print");
+    if(!node){setStatus("CV preview is not ready.");return;}
+    const html=`<!doctype html><html><head><meta charset="utf-8"><title>${(personal.name||"CV").replace(/[<>&"]/g,"")}</title><style>@page{size:A4;margin:12mm}body{font-family:${theme.font},Arial,sans-serif;color:#1e293b}#cv-print{width:100%;min-height:270mm;box-shadow:none!important}#cv-print img{max-width:100%}</style></head><body>${node.outerHTML}<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`;
+    const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`${(personal.name||"ToolMasterPro-CV").replace(/[^a-z0-9-_]+/gi,"-")}-CV.html`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+    setStatus("CV file downloaded. Open it in your browser and choose Print → Save as PDF.");
+  };
+  const printPdf=()=>{setStatus("Print dialog opening. Select “Save as PDF” to save a PDF copy.");window.setTimeout(()=>window.print(),250);};
+  const layout=theme.layout;
+  const articleStyle={
+    fontFamily:theme.font,color:"#1e293b",fontSize:11,lineHeight:1.45,position:"relative",
+    overflow:"hidden",backgroundColor:"#fff",width:"100%",maxWidth:794,minHeight:1123,
+    margin:"0 auto",padding:layout==="sidebar"?0:42,boxSizing:"border-box",
+    boxShadow:"0 8px 35px #0f172a22",borderTop:["minimal","mono","legal"].includes(layout)?"none":`8px solid ${accent}`,
+    borderLeft:layout==="legal"?`5px double ${accent}`:"none"
+  };
+  const headerStyle={
+    display:"flex",gap:18,alignItems:"center",borderBottom:`1px solid #dbe2ea`,
+    padding:layout==="sidebar"?"34px 34px 20px":"18px 18px 16px",
+    margin:layout==="sidebar"?"0":"-18px -18px 0",
+    background:theme.header,
+    flexDirection:layout==="split"?"row-reverse":"row",
+    textAlign:layout==="executive"||layout==="serif"?"center":"left",
+    justifyContent:layout==="executive"||layout==="serif"?"center":"flex-start"
+  };
+  const contentStyle={padding:layout==="sidebar"?"0 34px 34px":18,position:"relative",zIndex:1};
+  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 20 distinct layouts and PDF export.",""]} status={status}>
+    <style>{`
+      .cv-maker-layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start;max-width:1400px;margin:0 auto}
+      .cv-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+      .cv-template-btn{min-height:64px;padding:9px;border:1px solid #dbe2ea;border-radius:9px;background:#fff;text-align:left;cursor:pointer;color:#334155}
+      .cv-template-btn.active{border:2px solid #2563eb;background:#eff6ff;font-weight:800}
+      .cv-template-btn small{display:block;color:#64748b;font-size:10px;margin-top:3px}
+      #cv-print>img.cv-watermark{position:absolute;z-index:0;left:15%;top:28%;width:70%;height:auto;opacity:.075;pointer-events:none;object-fit:contain}
+      #cv-print .cv-section-title{break-after:avoid}
+      @media(max-width:900px){.cv-maker-layout{grid-template-columns:1fr}.cv-preview-sticky{position:static!important}}
+      @media print{
+        @page{size:A4;margin:0}
+        body *{visibility:hidden!important}
+        #cv-print,#cv-print *{visibility:visible!important}
+        #cv-print{position:absolute!important;left:0!important;top:0!important;width:210mm!important;max-width:none!important;min-height:297mm!important;margin:0!important;box-shadow:none!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+        #cv-print>img.cv-watermark{display:block!important}
+        .no-print{display:none!important}
+      }
+    `}</style>
+    <div className="cv-maker-layout">
+      <div className="panel no-print" style={{padding:18,maxHeight:"82vh",overflowY:"auto"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">20 templates</span></div>
+        <p className="muted" style={{fontSize:13}}>Choose a genuinely different layout, then enter your details. Preview updates instantly.</p>
+        <h3>Choose a CV template</h3>
+        <div className="cv-template-grid">{templateNames.map((n,i)=><button key={n} className={`cv-template-btn ${template===n?"active":""}`} onClick={()=>{setTemplate(n);setAccentOverride("");}}><b>{String(i+1).padStart(2,"0")}. {n}</b><small>{themes[n].layout.toUpperCase()} · {themes[n].font}</small></button>)}</div>
+        <label style={{display:"block",fontSize:12,fontWeight:700,marginTop:12}}>Custom accent colour<input aria-label="Accent colour" type="color" value={accent} onChange={e=>setAccentOverride(e.target.value)} style={{display:"block",width:70,height:38,marginTop:5}}/></label>
         <hr/><h3>Personal information</h3>
         {field("Full name",personal.name,v=>setP("name",v))}{field("Professional title",personal.title,v=>setP("title",v))}
         {field("Email",personal.email,v=>setP("email",v),"name@email.com","email")}{field("Phone",personal.phone,v=>setP("phone",v))}
-        {field("City / Country",personal.location,v=>setP("location",v))}{field("Website / Portfolio",personal.website,v=>setP("website",v))}
-        {field("LinkedIn",personal.linkedin,v=>setP("linkedin",v))}{area("Professional summary",personal.summary,v=>setP("summary",v))}
+        {field("City / Country",personal.location,v=>setP("location",v))}{field("Website / Portfolio",personal.website,v=>setP("website",v))}{field("LinkedIn",personal.linkedin,v=>setP("linkedin",v))}
+        {area("Professional summary",personal.summary,v=>setP("summary",v))}
         <label style={{fontSize:12,fontWeight:700,display:"block",marginBottom:12}}>Profile photo (optional)<input type="file" accept="image/*" onChange={photoUpload} style={{display:"block",marginTop:6}}/></label>
-        <hr/><h3>Skills</h3>{area("Skills (separate with commas)",skills,setSkills,"e.g. Leadership, Excel, Customer Service")}
+        <hr/><h3>Skills</h3>{area("Skills (separate with commas)",skills,setSkills)}
         <hr/><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h3>Work experience</h3><button className="btn" onClick={()=>add(setExperience,{role:"",company:"",location:"",start:"",end:"",details:""})}>+ Add</button></div>
         {experience.map((x,i)=><div key={i} style={{background:"#f8fafc",padding:12,borderRadius:10,marginBottom:10}}><div style={{display:"flex",justifyContent:"space-between"}}><b>Experience {i+1}</b><button className="btn" onClick={()=>remove(setExperience,i)}>Remove</button></div>{field("Job title",x.role,v=>update(setExperience,i,"role",v))}{field("Company",x.company,v=>update(setExperience,i,"company",v))}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8}}>{field("From",x.start,v=>update(setExperience,i,"start",v))}{field("To",x.end,v=>update(setExperience,i,"end",v))}</div>{field("Location",x.location,v=>update(setExperience,i,"location",v))}{area("Achievements / responsibilities",x.details,v=>update(setExperience,i,"details",v))}</div>)}
         <hr/><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h3>Education</h3><button className="btn" onClick={()=>add(setEducation,{degree:"",school:"",location:"",year:"",details:""})}>+ Add</button></div>
@@ -1433,22 +1504,38 @@ function CVMaker({back}) {
         <hr/><div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}><h3>Projects</h3><button className="btn" onClick={()=>add(setProjects,{name:"",details:""})}>+ Add</button></div>
         {projects.map((x,i)=><div key={i} style={{background:"#f8fafc",padding:12,borderRadius:10,marginBottom:10}}><div style={{display:"flex",justifyContent:"space-between"}}><b>Project {i+1}</b><button className="btn" onClick={()=>remove(setProjects,i)}>Remove</button></div>{field("Project name",x.name,v=>update(setProjects,i,"name",v))}{area("Description",x.details,v=>update(setProjects,i,"details",v))}</div>)}
         <hr/>{area("Certifications",certs,setCerts)}{area("Languages",languages,setLanguages)}
-        <button className="btn primary" style={{width:"100%",padding:13}} onClick={print}>↓ Download CV as PDF / Print</button>
+        <div style={{display:"grid",gap:8,marginTop:14}}>
+          <button className="btn primary" style={{width:"100%",padding:13}} onClick={printPdf}>↓ Download CV as PDF / Print</button>
+          <button className="btn" style={{width:"100%",padding:12}} onClick={downloadHtml}>↓ Download editable CV file (HTML)</button>
+        </div>
       </div>
-      <div style={{position:"sticky",top:12}}><div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}><b>Live CV Preview</b><span className="muted" style={{fontSize:12}}>A4 layout · {template} template</span></div>
-        <article id="cv-print" style={{...cvStyle,backgroundColor:"white",backgroundImage:"linear-gradient(rgba(255,255,255,.90),rgba(255,255,255,.90)),url('/toolmasterpro-logo.png')",backgroundPosition:"center",backgroundSize:"72% auto",backgroundRepeat:"no-repeat",width:"100%",maxWidth:794,minHeight:1123,margin:"0 auto",padding:42,boxSizing:"border-box",boxShadow:"0 8px 35px #0f172a22",borderTop:template==="Minimal ATS"?"none":`7px solid ${accent}`}}>
-          <header style={{display:"flex",gap:18,alignItems:"center",borderBottom:`1px solid #dbe2ea`,paddingBottom:16}}>{photo&&<img src={photo} alt="Profile" style={{width:86,height:86,borderRadius:template==="Creative"?"50%":8,objectFit:"cover"}}/>}<div style={{flex:1}}><h1 style={{fontSize:template==="Executive"?30:27,margin:"0 0 4px",color:template==="Creative"?accent:"#111827",letterSpacing:template==="Minimal ATS"?0:0.3}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:700,color:accent,marginBottom:7}}>{personal.title}</div><div style={{color:"#475569",fontSize:10,display:"flex",flexWrap:"wrap",gap:"4px 12px"}}>{[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean).join("  •  ")}</div></div></header>
-          {personal.summary&&<>{sectionTitle("Professional Summary")}<p style={{margin:"0 0 8px",whiteSpace:"pre-wrap"}}>{personal.summary}</p></>}
-          {skillList.length>0&&<>{sectionTitle("Key Skills")}<div style={{display:"flex",flexWrap:"wrap",gap:6}}>{skillList.map((sk,i)=><span key={i} style={{background:template==="Minimal ATS"?"transparent":`${accent}12`,border:template==="Minimal ATS"?"none":`1px solid ${accent}40`,borderRadius:template==="Creative"?16:4,padding:"4px 8px",fontSize:10}}>{sk}</span>)}</div></>}
-          {experience.length>0&&<>{sectionTitle("Work Experience")}{experience.map((x,i)=><div key={i} style={{marginBottom:11}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><b style={{fontSize:12}}>{x.role}</b><b style={{fontSize:10,color:"#475569"}}>{[x.start,x.end].filter(Boolean).join(" – ")}</b></div><div style={{color:accent,fontWeight:700}}>{x.company}{x.location?` · ${x.location}`:""}</div><p style={{margin:"4px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</>}
-          {education.length>0&&<>{sectionTitle("Education")}{education.map((x,i)=><div key={i} style={{marginBottom:9}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><b>{x.degree}</b><b style={{fontSize:10,color:"#475569"}}>{x.year}</b></div><div style={{color:accent,fontWeight:700}}>{x.school}{x.location?` · ${x.location}`:""}</div>{x.details&&<div>{x.details}</div>}</div>)}</>}
-          {projects.length>0&&<>{sectionTitle("Projects")}{projects.map((x,i)=><div key={i} style={{marginBottom:8}}><b>{x.name}</b><p style={{margin:"3px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</>}
-          {certs.trim()&&<>{sectionTitle("Certifications")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{certs}</p></>}
-          {languages.trim()&&<>{sectionTitle("Languages")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{languages}</p></>}
+      <div className="cv-preview-sticky" style={{position:"sticky",top:12}}>
+        <div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}><b>Live CV Preview</b><span className="muted" style={{fontSize:12}}>A4 · {template}</span></div>
+        <article id="cv-print" style={articleStyle}>
+          <img className="cv-watermark" src="/toolmasterpro-logo.png" alt="" />
+          <div style={{position:"relative",zIndex:1}}>
+            <header style={headerStyle}>
+              {photo&&<img src={photo} alt="Profile" style={{width:88,height:88,borderRadius:layout==="designer"?"50%":layout==="executive"?0:8,objectFit:"cover",border:`2px solid ${accent}`}}/>}
+              <div style={{flex:1}}>
+                <h1 style={{fontSize:layout==="executive"?32:layout==="bold"?30:27,margin:"0 0 5px",color:accent,letterSpacing:layout==="bold"?1:0}}>{personal.name||"Your Name"}</h1>
+                <div style={{fontSize:14,fontWeight:700,color:"#334155",marginBottom:7}}>{personal.title}</div>
+                <div style={{color:"#475569",fontSize:10,display:"flex",flexWrap:"wrap",gap:"4px 12px"}}>{[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean).join("  •  ")}</div>
+              </div>
+            </header>
+            <div style={contentStyle}>
+              {personal.summary&&<>{sectionTitle("Professional Summary")}<p style={{margin:"0 0 8px",whiteSpace:"pre-wrap"}}>{personal.summary}</p></>}
+              {skillList.length>0&&<>{sectionTitle("Key Skills")}<div style={{display:"flex",flexWrap:"wrap",gap:6}}>{skillList.map((sk,i)=><span key={i} style={{background:layout==="minimal"||layout==="mono"?"transparent":`${accent}12`,border:layout==="minimal"||layout==="mono"?"none":`1px solid ${accent}40`,borderRadius:layout==="designer"?18:4,padding:"4px 8px",fontSize:10}}>{sk}</span>)}</div></>}
+              {experience.length>0&&<>{sectionTitle("Work Experience")}{experience.map((x,i)=><div key={i} style={{marginBottom:11}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><b style={{fontSize:12}}>{x.role}</b><b style={{fontSize:10,color:"#475569"}}>{[x.start,x.end].filter(Boolean).join(" – ")}</b></div><div style={{color:accent,fontWeight:700}}>{x.company}{x.location?` · ${x.location}`:""}</div><p style={{margin:"4px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</>}
+              {education.length>0&&<>{sectionTitle("Education")}{education.map((x,i)=><div key={i} style={{marginBottom:9}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><b>{x.degree}</b><b style={{fontSize:10,color:"#475569"}}>{x.year}</b></div><div style={{color:accent,fontWeight:700}}>{x.school}{x.location?` · ${x.location}`:""}</div>{x.details&&<div>{x.details}</div>}</div>)}</>}
+              {projects.length>0&&<>{sectionTitle("Projects")}{projects.map((x,i)=><div key={i} style={{marginBottom:8}}><b>{x.name}</b><p style={{margin:"3px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</>}
+              {certs.trim()&&<>{sectionTitle("Certifications")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{certs}</p></>}
+              {languages.trim()&&<>{sectionTitle("Languages")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{languages}</p></>}
+            </div>
+          </div>
         </article>
+        <div className="no-print" style={{fontSize:12,color:"#64748b",marginTop:10}}>PDF button opens the browser print dialog. Choose <b>Save as PDF</b>. If needed, download the editable HTML version.</div>
       </div>
     </div>
-    <div className="no-print" style={{maxWidth:1400,margin:"14px auto 0",fontSize:12,color:"#64748b"}}>Tip: Keep your CV concise, use measurable achievements, and tailor keywords to each job description. PDF export uses your browser’s Print → Save as PDF feature.</div>
   </Shell>;
 }
 
@@ -2071,9 +2158,9 @@ function PdfTool({t,back}) {
         const logo=await src.embedPng(logoBytes);
         src.getPages().forEach(page=>{
           const {width,height}=page.getSize();
-          const drawWidth=width*.62;
+          const drawWidth=width*.72;
           const drawHeight=drawWidth*(logo.height/logo.width);
-          page.drawImage(logo,{x:(width-drawWidth)/2,y:(height-drawHeight)/2,width:drawWidth,height:drawHeight,opacity:.13});
+          page.drawImage(logo,{x:(width-drawWidth)/2,y:(height-drawHeight)/2,width:drawWidth,height:drawHeight,opacity:.18});
         });
         downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"toolmasterpro-logo-watermark.pdf");
         setStatus("Tool Master Pro logo watermark added to every PDF page.");return;
