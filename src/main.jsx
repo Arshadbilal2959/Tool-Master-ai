@@ -29,6 +29,7 @@ const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPAB
 const tools = [
   ["Text to Video","AI & Video","Turn a written prompt or script into an AI video project.","text-to-video"],
   ["Student AI Helper","AI & Education","Ask questions or upload a study image/PDF and get step-by-step AI help.","student-ai-helper"],
+  ["CV Maker","Utility Tools","Build a professional, ATS-friendly CV with customizable templates and PDF export.","cv-maker"],
   ["PDF to Word","PDF Tools","Convert PDF documents into editable Word files.","pdf-word"],
   ["Word to PDF","PDF Tools","Convert Word documents into a PDF-ready document.","word-pdf"],
   ["PDF to JPG","PDF Tools","Turn PDF pages into JPG images.","pdf-jpg"],
@@ -132,7 +133,6 @@ const tools = [
   ["SEO Genius AI","SEO & Marketing","AI-powered website SEO and AI Search Visibility auditor with real crawl-based checks and reports.","seo-genius"],
   ["Text to Audio","AI & Video","Convert text into spoken audio with your browser voice engine.","text-to-audio"],
   ["Keyword Research","SEO & Marketing","Generate keyword ideas, long-tail variations and search-intent groups from a seed keyword.","keyword-research"],
-  ["CV Maker","Utility Tools","Build a professional, ATS-friendly CV with customizable templates and PDF export.","cv-maker"],
   ["Stamp Generator","Design Tools","Create professional stamps and seals with instant PNG export.","stamp-generator"],
   ["Logo Maker","Design Tools","Create professional logos with templates, shapes, icons, uploads and advanced customization.","logo-maker"]
 ];
@@ -267,10 +267,11 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 a{color:inherit;text-decoration:none}.app{min-height:100vh}
 .container{max-width:1440px;margin:auto;padding:0 24px}
 .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.nav{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}.brand span span{color:var(--brand)}
-.brandLogo{display:block;width:210px;height:58px;object-fit:contain;object-position:left center}
-@media(max-width:600px){.brandLogo{width:155px;height:48px}}
+.brandLogo{display:block;width:150px;height:90px;max-width:100%;object-fit:contain;object-position:left center}
+@media(max-width:900px){.nav{min-height:88px}.brandLogo{width:132px;height:82px}}
+@media(max-width:600px){.nav{min-height:78px}.brandLogo{width:112px;height:70px}}
 .brandIcon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7657ff,#9277ff);color:#fff;box-shadow:0 8px 20px rgba(108,76,245,.24)}
 .navLinks{display:flex;gap:28px;color:#4e576a;font-size:14px}.navLinks a:hover{color:var(--brand)}
 .navActions{display:flex;gap:9px;align-items:center}.btn,.iconBtn{border:1px solid #dfe2ea;background:#fff;color:#263044;border-radius:11px;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;font-weight:750}
