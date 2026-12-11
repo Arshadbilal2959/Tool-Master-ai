@@ -239,6 +239,8 @@ async function getSupabaseAccessToken() {
 async function loadLib(name) {
   const urls = {
     "pdf-lib":"https://esm.sh/pdf-lib@1.17.1",
+    "html2canvas":"https://esm.sh/html2canvas@1.4.1",
+    "jspdf":"https://esm.sh/jspdf@2.5.2",
     "pdfjs":"https://esm.sh/pdfjs-dist@4.10.38/legacy/build/pdf.mjs",
     "docx":"https://esm.sh/docx@9.5.0",
     "mammoth":"https://esm.sh/mammoth@1.9.0",
@@ -269,9 +271,9 @@ a{color:inherit;text-decoration:none}.app{min-height:100vh}
 .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}.brand span span{color:var(--brand)}
-.brandLogo{display:block;width:168px;height:88px;max-width:100%;object-fit:contain;object-position:left center;flex:0 0 auto;background:transparent;filter:drop-shadow(0 2px 3px rgba(15,35,75,.10))}
-@media(max-width:900px){.nav{min-height:88px}.brandLogo{width:150px;height:78px}}
-@media(max-width:600px){.nav{min-height:78px}.brandLogo{width:128px;height:68px}}
+.brandLogo{display:block;width:164px;height:88px;max-width:100%;object-fit:contain;object-position:center center;flex:0 0 auto;background:transparent;filter:drop-shadow(0 2px 3px rgba(15,35,75,.10))}
+@media(max-width:900px){.nav{min-height:88px}.brandLogo{width:148px;height:80px}}
+@media(max-width:600px){.nav{min-height:78px}.brandLogo{width:126px;height:70px}}
 .brandIcon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7657ff,#9277ff);color:#fff;box-shadow:0 8px 20px rgba(108,76,245,.24)}
 .navLinks{display:flex;gap:28px;color:#4e576a;font-size:14px}.navLinks a:hover{color:var(--brand)}
 .navActions{display:flex;gap:9px;align-items:center}.btn,.iconBtn{border:1px solid #dfe2ea;background:#fff;color:#263044;border-radius:11px;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;font-weight:750}
@@ -293,10 +295,9 @@ a{color:inherit;text-decoration:none}.app{min-height:100vh}
 .cardBody span,.toolHero span{font-size:11px;color:#8a93a6;text-transform:uppercase;letter-spacing:.08em}.cardBody h3{margin:11px 0 8px;font-size:17px}.cardBody p{margin:0;color:#7c879a;line-height:1.55;font-size:13px}.arrow{position:absolute;right:15px;bottom:15px;color:#9aa3b4}
 .empty{border:1px dashed #dfe2ea;padding:55px;border-radius:16px;text-align:center;color:#8b94a6}
 .toolPage{max-width:1440px;margin:auto;padding:28px 24px 70px;position:relative;isolation:isolate;min-height:calc(100vh - 96px)}
-/* ToolMaster Pro brand watermark: consistently visible on every tool workspace. */
-.toolPage::after{content:"";position:absolute;z-index:5;pointer-events:none;inset:0;background-image:url("/toolmasterpro-logo.png");background-repeat:no-repeat;background-position:center 52%;background-size:min(560px,68vw) auto;opacity:.045}
+/* ToolMaster Pro watermark overlay for every tool workspace. */
+.toolPage::after{content:"";position:absolute;z-index:5;pointer-events:none;inset:0;background-image:url("/toolmasterpro-logo.png?v=20261211");background-repeat:no-repeat;background-position:center 52%;background-size:min(560px,68vw) auto;opacity:.045}
 .toolPage>*{position:relative;z-index:1}
-.toolPage::after{z-index:5}
 .back{border:0;background:transparent;color:#727d90;display:inline-flex;align-items:center;gap:5px;padding:7px 0}
 .toolHero{display:flex;gap:15px;align-items:center;margin:18px 0 20px}.toolHero h1{margin:5px 0;font-size:32px;letter-spacing:-.03em}.toolHero p{margin:0;color:#7c879a}
 .workspace,.aiHelper{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel,.aiCard,.adminCard{border:1px solid #e4e6ed;background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow)}
@@ -311,7 +312,7 @@ a{color:inherit;text-decoration:none}.app{min-height:100vh}
 .profileMenu{position:relative}.profileCard{position:absolute;right:0;top:50px;width:260px;background:#fff;border:1px solid #e2e4eb;border-radius:14px;padding:14px;box-shadow:var(--shadow);z-index:70}.profileCard b{display:block}.profileCard small{display:block;color:#7f8999;margin:3px 0 12px}.mobileOnly{display:none}
 
 .pdfProEditor{border:1px solid #e3e5ed;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 16px 45px rgba(50,43,110,.08)}
-.pdfEditorTop{padding:18px 20px;border-bottom:1px solid #eceef4;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.pdfTopTitle h2{margin:0;font-size:27px;letter-spacing:-.03em}.pdfTopTitle p{margin:5px 0 0;color:#8992a3}.pdfTopActions{display:flex;align-items:center;gap:9px}.pdfEditorToolbar{display:flex;align-items:stretch;gap:8px;padding:10px 12px;border-bottom:1px solid #e6e8ee;overflow:auto;background:#fff}.pdfAction{min-width:94px;border:1px solid #dfe3ec;background:#fff;border-radius:11px;padding:10px 11px;color:#58647a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:800}.pdfAction:hover{border-color:#bfb8f9;background:#faf9ff}.pdfAction.active{color:#6648ef;border-color:#8e77fa;background:#f6f2ff;box-shadow:inset 0 0 0 1px rgba(108,76,245,.08)}.pdfAction span{white-space:nowrap}.dangerAction{color:#dc4451}.spacer{flex:1;min-width:12px}.pdfControlBar{padding:9px 14px;border-bottom:1px solid #e8eaf0;background:#fbfbfd;display:flex;justify-content:space-between;align-items:center;gap:12px}.pageControl,.zoomControl{display:flex;align-items:center;gap:8px;color:#5c6678;font-size:13px}.pageControl input,.zoomControl select{height:34px;border:1px solid #dfe2e9;border-radius:8px;padding:6px 8px;background:#fff}.zoomControl select{width:82px}.pdfWorkspace{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:750px;background:#f1f2f6}.pdfToolsPanel{background:#fff;border-right:1px solid #e2e5eb;padding:18px;overflow:auto}.pdfToolsPanel h3{margin:0 0 8px;font-size:17px}.panelHint,.emptyHint{font-size:12px;line-height:1.55;color:#8891a2}.pdfToolsPanel label{display:grid;gap:6px;margin-top:13px;font-size:12px;font-weight:800;color:#566176}.pdfToolsPanel input,.pdfToolsPanel textarea,.pdfToolsPanel select{width:100%;border:1px solid #dfe2ea;border-radius:9px;padding:9px 10px;background:#fff;color:#1b2435;outline:none}.pdfToolsPanel textarea{min-height:82px;resize:vertical}.twoFields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.inlineButtons{display:flex;gap:8px;margin-top:10px}.toggle{width:38px;height:38px;border:1px solid #dfe2ea;background:#fff;border-radius:9px}.toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.selectionInfo{display:grid;gap:5px;padding:10px;margin-top:12px;background:#faf8ff;border:1px solid #e3ddff;border-radius:10px;color:#6447ed;font-size:12px}.selectionInfo span{color:#6f7788;line-height:1.45}.detectedList{display:grid;gap:6px;margin-top:14px}.detectedList>b{font-size:12px;color:#5d6779}.detected{border:1px solid #e5e7ed;background:#fff;border-radius:8px;padding:8px;text-align:left;font-size:11px;color:#586477;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.detected.active{border-color:#8e79f6;background:#f7f4ff;color:#6142e7}.editControls{display:grid;gap:10px;margin-top:13px}.formatButtons{display:flex;gap:8px}.formatButtons .toggle{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dfe2ea;background:#fff;border-radius:9px;padding:9px 8px;color:#596477;font-weight:700}.formatButtons .toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.downloadBtn{width:100%;justify-content:center;margin-top:8px}.fileBadge{margin-top:9px;padding:8px;border-radius:8px;background:#effaf5;color:#15966a;font-size:11px}.applyBtn{width:100%;justify-content:center;margin-top:18px}.pdfViewer{padding:24px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}.pdfPaperLive{position:relative;background:#fff;box-shadow:0 10px 34px rgba(30,35,50,.16);border:1px solid #d9dce4;flex:none}.pdfPaperLive canvas{display:block;width:100%;height:100%}.pdfTextOverlay{position:absolute;left:0;top:0;z-index:6;pointer-events:none}.textEditItem{position:absolute;pointer-events:auto}.textHotspot{width:100%;height:100%;display:block;padding:0 1px;pointer-events:auto;border:1px solid transparent;background:transparent;color:transparent;cursor:text;text-align:left;overflow:hidden;border-radius:3px}.textHotspot:hover{background:rgba(112,82,245,.10);border:1px dashed rgba(112,82,245,.75)}.textHotspot.selected{background:rgba(112,82,245,.14);border:2px solid #8062f4;color:transparent}.editedPreviewText{display:block;box-sizing:border-box;line-height:1.05;position:relative;z-index:18}.inlinePdfInput{position:absolute;left:0;top:-2px;z-index:20;box-sizing:border-box;border:2px solid #7050f5;border-radius:4px;padding:2px 5px;background:#fff;color:#111827;font-family:Arial,sans-serif;outline:none;box-shadow:0 6px 18px rgba(67,50,170,.18)}.liveGhost{position:absolute;padding:2px 3px;background:rgba(255,255,255,.78);border:1px dashed rgba(108,76,245,.65);font-weight:500;pointer-events:none;white-space:pre-wrap;max-width:75%}.signGhost{font-family:cursive;color:#1c2a58;border-bottom:1px solid #1c2a58;background:rgba(255,255,255,.7)}.pdfFileBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #e7e9ef;flex-wrap:wrap}.pdfFileBar>div:first-child{display:flex;flex-direction:column;gap:3px}.pdfFileBar span{color:#8991a1;font-size:12px}.pdfPrivacy{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px;background:#fbfbfd;border-top:1px solid #eef0f4;color:#7f8899;font-size:12px}.pdfEmptyState{margin:28px;border:2px dashed #dcd8fb;border-radius:18px;background:linear-gradient(180deg,#fcfbff,#f8f7ff);min-height:420px;display:grid;place-items:center;text-align:center;padding:50px 20px;cursor:pointer}.pdfUploadIcon{width:74px;height:74px;border-radius:20px;display:grid;place-items:center;color:#6c4cf5;background:#eeeaff;box-shadow:0 12px 28px rgba(108,76,245,.13)}.pdfEmptyState h3{margin:0;font-size:25px}.pdfEmptyState p{margin:0;color:#858ea0}.pdfEmptyState small{color:#9299a8}
+.pdfEditorTop{padding:18px 20px;border-bottom:1px solid #eceef4;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.pdfTopTitle h2{margin:0;font-size:27px;letter-spacing:-.03em}.pdfTopTitle p{margin:5px 0 0;color:#8992a3}.pdfTopActions{display:flex;align-items:center;gap:9px}.pdfEditorToolbar{display:flex;align-items:stretch;gap:8px;padding:10px 12px;border-bottom:1px solid #e6e8ee;overflow:auto;background:#fff}.pdfAction{min-width:94px;border:1px solid #dfe3ec;background:#fff;border-radius:11px;padding:10px 11px;color:#58647a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:800}.pdfAction:hover{border-color:#bfb8f9;background:#faf9ff}.pdfAction.active{color:#6648ef;border-color:#8e77fa;background:#f6f2ff;box-shadow:inset 0 0 0 1px rgba(108,76,245,.08)}.pdfAction span{white-space:nowrap}.dangerAction{color:#dc4451}.spacer{flex:1;min-width:12px}.pdfControlBar{padding:9px 14px;border-bottom:1px solid #e8eaf0;background:#fbfbfd;display:flex;justify-content:space-between;align-items:center;gap:12px}.pageControl,.zoomControl{display:flex;align-items:center;gap:8px;color:#5c6678;font-size:13px}.pageControl input,.zoomControl select{height:34px;border:1px solid #dfe2e9;border-radius:8px;padding:6px 8px;background:#fff}.zoomControl select{width:82px}.pdfWorkspace{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:750px;background:#f1f2f6}.pdfToolsPanel{background:#fff;border-right:1px solid #e2e5eb;padding:18px;overflow:auto}.pdfToolsPanel h3{margin:0 0 8px;font-size:17px}.panelHint,.emptyHint{font-size:12px;line-height:1.55;color:#8891a2}.pdfToolsPanel label{display:grid;gap:6px;margin-top:13px;font-size:12px;font-weight:800;color:#566176}.pdfToolsPanel input,.pdfToolsPanel textarea,.pdfToolsPanel select{width:100%;border:1px solid #dfe2ea;border-radius:9px;padding:9px 10px;background:#fff;color:#1b2435;outline:none}.pdfToolsPanel textarea{min-height:82px;resize:vertical}.twoFields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.inlineButtons{display:flex;gap:8px;margin-top:10px}.toggle{width:38px;height:38px;border:1px solid #dfe2ea;background:#fff;border-radius:9px}.toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.selectionInfo{display:grid;gap:5px;padding:10px;margin-top:12px;background:#faf8ff;border:1px solid #e3ddff;border-radius:10px;color:#6447ed;font-size:12px}.selectionInfo span{color:#6f7788;line-height:1.45}.detectedList{display:grid;gap:6px;margin-top:14px}.detectedList>b{font-size:12px;color:#5d6779}.detected{border:1px solid #e5e7ed;background:#fff;border-radius:8px;padding:8px;text-align:left;font-size:11px;color:#586477;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.detected.active{border-color:#8e79f6;background:#f7f4ff;color:#6142e7}.editControls{display:grid;gap:10px;margin-top:13px}.formatButtons{display:flex;gap:8px}.formatButtons .toggle{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dfe2ea;background:#fff;border-radius:9px;padding:9px 8px;color:#596477;font-weight:700}.formatButtons .toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.downloadBtn{width:100%;justify-content:center;margin-top:8px}.fileBadge{margin-top:9px;padding:8px;border-radius:8px;background:#effaf5;color:#15966a;font-size:11px}.applyBtn{width:100%;justify-content:center;margin-top:18px}.pdfViewer{padding:24px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}.pdfPaperLive{position:relative;background:#fff;box-shadow:0 10px 34px rgba(30,35,50,.16);border:1px solid #d9dce4;flex:none}.pdfPaperLive canvas{display:block;width:100%;height:100%}.pdfTextOverlay{position:absolute;left:0;top:0;z-index:6;pointer-events:none;overflow:hidden;max-width:100%;max-height:100%}.textEditItem{position:absolute;pointer-events:auto;overflow:visible;box-sizing:border-box}.textHotspot{width:100%;height:100%;display:block;padding:0 1px;pointer-events:auto;border:1px solid transparent;background:transparent;color:transparent;cursor:text;text-align:left;overflow:hidden;border-radius:3px}.textHotspot:hover{background:rgba(112,82,245,.10);border:1px dashed rgba(112,82,245,.75)}.textHotspot.selected{background:rgba(112,82,245,.14);border:2px solid #8062f4;color:transparent}.editedPreviewText{display:block;box-sizing:border-box;line-height:1.05;position:relative;z-index:18}.inlinePdfInput{position:absolute;left:0;top:-2px;z-index:20;display:block;max-width:100%;min-width:40px;box-sizing:border-box;border:2px solid #7050f5;border-radius:4px;padding:2px 5px;background:#fff;color:#111827;font-family:Arial,sans-serif;outline:none;box-shadow:0 6px 18px rgba(67,50,170,.18)}.liveGhost{position:absolute;padding:2px 3px;background:rgba(255,255,255,.78);border:1px dashed rgba(108,76,245,.65);font-weight:500;pointer-events:none;white-space:pre-wrap;max-width:75%}.signGhost{font-family:cursive;color:#1c2a58;border-bottom:1px solid #1c2a58;background:rgba(255,255,255,.7)}.pdfFileBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #e7e9ef;flex-wrap:wrap}.pdfFileBar>div:first-child{display:flex;flex-direction:column;gap:3px}.pdfFileBar span{color:#8991a1;font-size:12px}.pdfPrivacy{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px;background:#fbfbfd;border-top:1px solid #eef0f4;color:#7f8899;font-size:12px}.pdfEmptyState{margin:28px;border:2px dashed #dcd8fb;border-radius:18px;background:linear-gradient(180deg,#fcfbff,#f8f7ff);min-height:420px;display:grid;place-items:center;text-align:center;padding:50px 20px;cursor:pointer}.pdfUploadIcon{width:74px;height:74px;border-radius:20px;display:grid;place-items:center;color:#6c4cf5;background:#eeeaff;box-shadow:0 12px 28px rgba(108,76,245,.13)}.pdfEmptyState h3{margin:0;font-size:25px}.pdfEmptyState p{margin:0;color:#858ea0}.pdfEmptyState small{color:#9299a8}
 .pdfEditorShell{border:1px solid #e2e4eb;border-radius:16px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
 .pdfEditorHeader{padding:16px 18px;border-bottom:1px solid #e6e8ef;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .pdfEditorTitle h2{margin:0;font-size:26px}.pdfEditorTitle p{margin:5px 0 0;color:#8790a2}.beta{font-size:11px;color:#704ff3;background:#f1edff;padding:4px 7px;border-radius:6px;margin-left:7px;vertical-align:middle}
@@ -457,7 +458,7 @@ function App() {
   return <div className="app">
     <GlobalStyle/>
     <header className="header"><div className="container nav">
-      <div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="ToolMaster Pro logo — By Arshad Bilal" /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div>
+      <div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png?v=20261211" alt="ToolMaster Pro logo — By Arshad Bilal" loading="eager" onError={e=>{e.currentTarget.style.display="none"}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div>
       <nav className="navLinks">
         <a href="#tools" onClick={()=>{setTool(null);setAdmin(false)}}>Tools</a>
         <a href="#categories" onClick={()=>{setTool(null);setAdmin(false)}}>Categories</a>
@@ -596,7 +597,7 @@ function App() {
         </div>
       </div>
     </section>
-    <footer className="footer"><div className="footerInner"><div><div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="ToolMaster Pro logo — By Arshad Bilal" /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
+    <footer className="footer"><div className="footerInner"><div><div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png?v=20261211" alt="ToolMaster Pro logo — By Arshad Bilal" loading="eager" onError={e=>{e.currentTarget.style.display="none"}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
     {authOpen && <AuthModal mode={authMode} setMode={setAuthMode} close={()=>setAuthOpen(false)} onDone={()=>setAuthOpen(false)}/>}
   </div>;
 }
@@ -1468,7 +1469,43 @@ function CVMaker({back}) {
     const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`${(personal.name||"ToolMasterPro-CV").replace(/[^a-z0-9-_]+/gi,"-")}-CV.html`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
     setStatus("CV file downloaded. Open it in your browser and choose Print → Save as PDF.");
   };
-  const printPdf=()=>{setStatus("Print dialog opening. Select “Save as PDF” to save a PDF copy.");window.setTimeout(()=>window.print(),250);};
+  const printPdf=async()=>{
+    const node=document.getElementById("cv-print");
+    if(!node){setStatus("CV preview is not ready.");return;}
+    setStatus("Preparing your CV PDF…");
+    try{
+      const logo=node.querySelector(".cv-watermark");
+      if(logo && !logo.complete) await new Promise((resolve,reject)=>{logo.onload=resolve;logo.onerror=()=>reject(new Error("Logo image could not be loaded."));});
+      const {default:html2canvas}=await loadLib("html2canvas");
+      const jspdf=await loadLib("jspdf");
+      const JsPDF=jspdf.jsPDF || jspdf.default?.jsPDF;
+      if(!JsPDF) throw new Error("PDF export library could not be initialized.");
+      const canvas=await html2canvas(node,{scale:2,backgroundColor:"#ffffff",useCORS:true,allowTaint:false,logging:false,windowWidth:Math.max(node.scrollWidth,794)});
+      if(!canvas.width||!canvas.height) throw new Error("CV preview is empty. Please enter your details and try again.");
+      const pdf=new JsPDF({orientation:"portrait",unit:"mm",format:"a4",compress:true});
+      const pageWidth=210,pageHeight=297;
+      const sliceHeight=Math.floor(canvas.width*(pageHeight/pageWidth));
+      let y=0,pageIndex=0;
+      while(y<canvas.height){
+        const h=Math.min(sliceHeight,canvas.height-y);
+        const pageCanvas=document.createElement("canvas");pageCanvas.width=canvas.width;pageCanvas.height=h;
+        const ctx=pageCanvas.getContext("2d");
+        if(!ctx) throw new Error("Could not prepare PDF page image.");
+        ctx.fillStyle="#ffffff";ctx.fillRect(0,0,pageCanvas.width,pageCanvas.height);
+        ctx.drawImage(canvas,0,y,canvas.width,h,0,0,canvas.width,h);
+        if(pageIndex>0) pdf.addPage();
+        const image=pageCanvas.toDataURL("image/jpeg",0.94);
+        const renderedHeight=h*pageWidth/canvas.width;
+        pdf.addImage(image,"JPEG",0,0,pageWidth,renderedHeight,undefined,"FAST");
+        y+=h;pageIndex++;
+      }
+      const safeName=(personal.name||"ToolMasterPro-CV").trim().replace(/[^a-z0-9-_]+/gi,"-").replace(/^-+|-+$/g,"")||"ToolMasterPro-CV";
+      pdf.save(`${safeName}-CV.pdf`);
+      setStatus(`Your CV PDF has been downloaded (${pageIndex} page${pageIndex===1?"":"s"}).`);
+    }catch(e){
+      setStatus(`PDF download failed: ${e?.message||String(e)}. You can use the Print / Save as PDF option below.`);
+    }
+  };
   const layout=theme.layout;
   const articleStyle={
     fontFamily:theme.font,color:"#1e293b",fontSize:11,lineHeight:1.45,position:"relative",
@@ -1589,14 +1626,14 @@ function CVMaker({back}) {
         {projects.map((x,i)=><div key={i} style={{background:"#f8fafc",padding:12,borderRadius:10,marginBottom:10}}><div style={{display:"flex",justifyContent:"space-between"}}><b>Project {i+1}</b><button className="btn" onClick={()=>remove(setProjects,i)}>Remove</button></div>{field("Project name",x.name,v=>update(setProjects,i,"name",v))}{area("Description",x.details,v=>update(setProjects,i,"details",v))}</div>)}
         <hr/>{area("Certifications",certs,setCerts)}{area("Languages",languages,setLanguages)}
         <div style={{display:"grid",gap:8,marginTop:14}}>
-          <button className="btn primary" style={{width:"100%",padding:13}} onClick={printPdf}>↓ Download CV as PDF / Print</button>
+          <button className="btn primary" style={{width:"100%",padding:13}} onClick={printPdf}>↓ Download CV as PDF</button>
           <button className="btn" style={{width:"100%",padding:12}} onClick={downloadHtml}>↓ Download editable CV file (HTML)</button>
         </div>
       </div>
       <div className="cv-preview-sticky" style={{position:"sticky",top:12}}>
-        <div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}><b>Live CV Preview</b><span className="muted" style={{fontSize:12}}>A4 · {template}</span></div>
+        <div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}><b>Live CV Preview</b><div style={{display:"flex",alignItems:"center",gap:8}}><span className="muted" style={{fontSize:12}}>A4 · {template}</span><button type="button" className="btn primary" onClick={printPdf}><Download size={15}/> Download CV PDF</button></div></div>
         <article id="cv-print" data-layout={layout} style={{...articleStyle,background: ["top-banner","dark-split"].includes(layout)?"#fff":"#fff",borderTop:layout==="top-banner"?"none":articleStyle.borderTop}} className={`cv-layout-${layout}`}>
-          <img className="cv-watermark" src="/toolmasterpro-logo.png" alt="" />
+          <img className="cv-watermark" src="/toolmasterpro-logo.png?v=20261211" alt="" aria-hidden="true" />
           <div style={{position:"relative",zIndex:1}}>
             <header style={headerStyle}>
               {photo&&<img src={photo} alt="Profile" style={{width:88,height:88,borderRadius:layout==="designer"?"50%":layout==="executive"?0:8,objectFit:"cover",border:`2px solid ${accent}`}}/>}
@@ -1798,16 +1835,19 @@ function PdfEditorTool({t,back}) {
       const m = pdfjs.Util.transform(vp.transform,tr);
       const x = Number(m[4]||0);
       const yBaseline = Number(m[5]||0);
-      const height = Math.max(10, Math.abs(Number(m[3]||tr[3]||12)));
-      const width = Math.max(12, Math.abs(Number(it.width||value.length*height*.52)) * vp.scale);
-      const top = Math.max(0, yBaseline-height*0.88);
+      const height = Math.max(8, Math.hypot(Number(m[2]||0),Number(m[3]||0)) || Math.abs(Number(tr[3]||12))*vp.scale);
+      const rawWidth = Math.max(8, Math.abs(Number(it.width||value.length*height*.52)) * vp.scale);
+      const safeX = Math.max(0,Math.min(vp.width-8,x));
+      const width = Math.max(8,Math.min(rawWidth,vp.width-safeX));
+      const top = Math.max(0,Math.min(vp.height-8,yBaseline-height*0.88));
+      const safeHeight = Math.max(8,Math.min(height*1.2,vp.height-top));
       list.push({
         id:i,
         text:value,
-        x,
+        x:safeX,
         y:top,
         width,
-        height:Math.max(12,height*1.15),
+        height:safeHeight,
         pdfX:Number(tr[4]||0),
         pdfY:Number(tr[5]||0),
         pdfWidth:Math.max(10,Number(it.width||value.length*height*.52)),
@@ -2044,8 +2084,13 @@ function PdfEditorTool({t,back}) {
           {active==='edit' && items.map(item=>{
             const value=edits[item.id] ?? item.text;
             const isSelected=selected?.id===item.id;
-            return <div key={item.id} className="textEditItem" style={{left:item.x,top:item.y,width:Math.max(12,item.width),height:Math.max(12,item.height)}} onClick={e=>{e.stopPropagation();selectItem(item)}}>
-              {isSelected && editing ? <input ref={editInputRef} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();applyChanges()}if(e.key==='Escape'){e.preventDefault();cancelDraft()}}} className="inlinePdfInput" style={{fontSize:Number(fontSize)||14,fontWeight:bold?'700':'400',fontStyle:italic?'italic':'normal',textDecoration:underline?'underline':'none',color:textColor,width:Math.max(90,item.width+30),height:Math.max(24,(Number(fontSize)||14)+10)}} /> : edits[item.id] ? <div className="editedPreviewText" style={{fontSize:Number(editStyles[item.id]?.fontSize)||Math.max(9,Math.round(item.height*.72)),fontWeight:editStyles[item.id]?.bold?'700':'400',fontStyle:editStyles[item.id]?.italic?'italic':'normal',textDecoration:editStyles[item.id]?.underline?'underline':'none',color:editStyles[item.id]?.textColor||'#111827',minHeight:Math.max(12,item.height),minWidth:Math.max(12,item.width),background:'#fff',border:'1px solid rgba(108,76,245,.45)',borderRadius:3,padding:'1px 2px',whiteSpace:'nowrap',overflow:'visible'}}>{value}</div> : <button type="button" className={isSelected?'textHotspot selected':'textHotspot'}>{value}</button>}
+            const boxLeft=Math.max(0,Math.min(item.x,viewport.width-8));
+            const boxTop=Math.max(0,Math.min(item.y,viewport.height-8));
+            const boxWidth=Math.max(8,Math.min(item.width,viewport.width-boxLeft));
+            const boxHeight=Math.max(8,Math.min(item.height,viewport.height-boxTop));
+            const editWidth=Math.max(40,Math.min(Math.max(90,item.width+30),Math.min(420,viewport.width-boxLeft-2)));
+            return <div key={item.id} className="textEditItem" style={{left:boxLeft,top:boxTop,width:boxWidth,height:boxHeight,maxWidth:viewport.width-boxLeft,maxHeight:viewport.height-boxTop}} onClick={e=>{e.stopPropagation();selectItem(item)}}>
+              {isSelected && editing ? <input ref={editInputRef} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();applyChanges()}if(e.key==='Escape'){e.preventDefault();cancelDraft()}}} className="inlinePdfInput" style={{fontSize:Number(fontSize)||14,fontWeight:bold?'700':'400',fontStyle:italic?'italic':'normal',textDecoration:underline?'underline':'none',color:textColor,width:editWidth,height:Math.max(24,Math.min((Number(fontSize)||14)+10,viewport.height-boxTop)),maxWidth:viewport.width-boxLeft,boxSizing:'border-box'}} /> : edits[item.id] ? <div className="editedPreviewText" style={{fontSize:Number(editStyles[item.id]?.fontSize)||Math.max(9,Math.round(item.height*.72)),fontWeight:editStyles[item.id]?.bold?'700':'400',fontStyle:editStyles[item.id]?.italic?'italic':'normal',textDecoration:editStyles[item.id]?.underline?'underline':'none',color:editStyles[item.id]?.textColor||'#111827',minHeight:Math.max(12,item.height),minWidth:Math.max(12,item.width),background:'#fff',border:'1px solid rgba(108,76,245,.45)',borderRadius:3,padding:'1px 2px',whiteSpace:'pre-wrap',overflowWrap:'anywhere',maxWidth:Math.min(420,viewport.width-boxLeft),overflow:'hidden'}}>{value}</div> : <button type="button" className={isSelected?'textHotspot selected':'textHotspot'}>{value}</button>}
             </div>
           })}
         </div>}
