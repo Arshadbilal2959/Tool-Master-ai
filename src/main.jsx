@@ -1390,7 +1390,8 @@ function CVMaker({back}) {
     "Classic Blue","Executive Navy","Modern Sidebar","Minimal ATS","Creative Split",
     "Elegant Serif","Corporate Gray","Tech Green","Bold Burgundy","Academic",
     "Marketing Coral","Finance Black","Healthcare Teal","Engineering Slate","Designer Violet",
-    "Two Column Gold","Clean Monochrome","Startup Orange","Legal Formal","International"
+    "Two Column Gold","Clean Monochrome","Startup Orange","Legal Formal","International",
+    "Photo Left Modern","Top Banner Executive","Dark Split Creative","Timeline Professional","Centered Elegant"
   ];
   const themes = {
     "Classic Blue":{accent:"#2563eb",layout:"classic",font:"Arial",header:"#eff6ff"},
@@ -1412,7 +1413,12 @@ function CVMaker({back}) {
     "Clean Monochrome":{accent:"#18181b",layout:"mono",font:"Arial",header:"#fafafa"},
     "Startup Orange":{accent:"#c2410c",layout:"startup",font:"Arial",header:"#fff7ed"},
     "Legal Formal":{accent:"#1e293b",layout:"legal",font:"Georgia",header:"#f8fafc"},
-    "International":{accent:"#0369a1",layout:"international",font:"Arial",header:"#f0f9ff"}
+    "International":{accent:"#0369a1",layout:"international",font:"Arial",header:"#f0f9ff"},
+    "Photo Left Modern":{accent:"#1d4ed8",layout:"photo-left",font:"Arial",header:"#eff6ff"},
+    "Top Banner Executive":{accent:"#172554",layout:"top-banner",font:"Georgia",header:"#172554"},
+    "Dark Split Creative":{accent:"#f59e0b",layout:"dark-split",font:"Arial",header:"#111827"},
+    "Timeline Professional":{accent:"#0f766e",layout:"timeline",font:"Arial",header:"#f0fdfa"},
+    "Centered Elegant":{accent:"#9f1239",layout:"centered",font:"Georgia",header:"#fff1f2"}
   };
   const [template,setTemplate]=useState("Classic Blue");
   const [accentOverride,setAccentOverride]=useState("");
@@ -1460,11 +1466,13 @@ function CVMaker({back}) {
     margin:layout==="sidebar"?"0":"-18px -18px 0",
     background:theme.header,
     flexDirection:layout==="split"?"row-reverse":"row",
-    textAlign:layout==="executive"||layout==="serif"?"center":"left",
-    justifyContent:layout==="executive"||layout==="serif"?"center":"flex-start"
+    textAlign:["executive","serif","centered"].includes(layout)?"center":"left",
+    justifyContent:["executive","serif","centered"].includes(layout)?"center":"flex-start",
+    flexDirection:["split","photo-left","dark-split"].includes(layout)?"row-reverse":"row",
+    color:layout==="top-banner"||layout==="dark-split"?"#fff":"#1e293b"
   };
   const contentStyle={padding:layout==="sidebar"?"0 34px 34px":18,position:"relative",zIndex:1};
-  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 20 distinct layouts and PDF export.",""]} status={status}>
+  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 25 distinct layouts and PDF export.",""]} status={status}>
     <style>{`
       .cv-maker-layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start;max-width:1400px;margin:0 auto}
       .cv-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -1474,6 +1482,22 @@ function CVMaker({back}) {
       #cv-print>img.cv-watermark{position:absolute;z-index:0;left:15%;top:28%;width:70%;height:auto;opacity:.075;pointer-events:none;object-fit:contain}
       #cv-print .cv-section-title{break-after:avoid}
       @media(max-width:900px){.cv-maker-layout{grid-template-columns:1fr}.cv-preview-sticky{position:static!important}}
+      /* Additional structural CV layouts */
+      #cv-print[data-layout="photo-left"] header{background:#eff6ff!important;border-left:14px solid #1d4ed8;padding:28px!important}
+      #cv-print[data-layout="photo-left"] header img{border-radius:50%!important;width:108px!important;height:108px!important}
+      #cv-print[data-layout="top-banner"] header{background:#172554!important;color:#fff!important;margin:-18px -18px 0!important;padding:42px 34px 30px!important;border:0!important}
+      #cv-print[data-layout="top-banner"] header h1,#cv-print[data-layout="top-banner"] header div{color:#fff!important}
+      #cv-print[data-layout="top-banner"] .cv-section-title{border-bottom:2px solid #172554!important;letter-spacing:1.8px!important}
+      #cv-print[data-layout="dark-split"] header{background:#111827!important;color:#fff!important;margin:-18px -18px 0!important;padding:34px!important;border:0!important}
+      #cv-print[data-layout="dark-split"] header h1,#cv-print[data-layout="dark-split"] header div{color:#fff!important}
+      #cv-print[data-layout="dark-split"] header img{border-radius:50%!important;border:3px solid #f59e0b!important}
+      #cv-print[data-layout="timeline"] .cv-section-title{border-left:5px solid #0f766e!important;border-bottom:1px solid #99f6e4!important;padding:7px 10px!important;background:#f0fdfa!important}
+      #cv-print[data-layout="timeline"] .cv-section-title+div{border-left:2px solid #99f6e4;padding-left:14px;margin-left:5px}
+      #cv-print[data-layout="centered"] header{flex-direction:column!important;text-align:center!important;justify-content:center!important;background:#fff1f2!important;padding:34px!important;border-bottom:3px double #9f1239!important}
+      #cv-print[data-layout="centered"] header img{border-radius:50%!important;width:100px!important;height:100px!important}
+      #cv-print[data-layout="centered"] .cv-section-title{text-align:center!important;border-bottom:1px solid #fda4af!important}
+      @media print{#cv-print[data-layout="top-banner"] header,#cv-print[data-layout="dark-split"] header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
       @media print{
         @page{size:A4;margin:0}
         body *{visibility:hidden!important}
@@ -1485,7 +1509,7 @@ function CVMaker({back}) {
     `}</style>
     <div className="cv-maker-layout">
       <div className="panel no-print" style={{padding:18,maxHeight:"82vh",overflowY:"auto"}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">20 templates</span></div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">25 professional templates</span></div>
         <p className="muted" style={{fontSize:13}}>Choose a genuinely different layout, then enter your details. Preview updates instantly.</p>
         <h3>Choose a CV template</h3>
         <div className="cv-template-grid">{templateNames.map((n,i)=><button key={n} className={`cv-template-btn ${template===n?"active":""}`} onClick={()=>{setTemplate(n);setAccentOverride("");}}><b>{String(i+1).padStart(2,"0")}. {n}</b><small>{themes[n].layout.toUpperCase()} · {themes[n].font}</small></button>)}</div>
@@ -1511,7 +1535,7 @@ function CVMaker({back}) {
       </div>
       <div className="cv-preview-sticky" style={{position:"sticky",top:12}}>
         <div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}><b>Live CV Preview</b><span className="muted" style={{fontSize:12}}>A4 · {template}</span></div>
-        <article id="cv-print" style={articleStyle}>
+        <article id="cv-print" data-layout={layout} style={{...articleStyle,background: ["top-banner","dark-split"].includes(layout)?"#fff":"#fff",borderTop:layout==="top-banner"?"none":articleStyle.borderTop}} className={`cv-layout-${layout}`}>
           <img className="cv-watermark" src="/toolmasterpro-logo.png" alt="" />
           <div style={{position:"relative",zIndex:1}}>
             <header style={headerStyle}>
