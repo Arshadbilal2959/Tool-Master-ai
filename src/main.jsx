@@ -1403,7 +1403,9 @@ function CVMaker({back}) {
     "Mechanical Engineer","Project Leader","Sales Director","HR Specialist","Operations Manager",
     "Consultant Profile","Research Scholar","University Faculty","Graduate Launch","Career Changer",
     "Global Mobility","European Classic","Modern Graphite","Oceanic Professional","Emerald Leadership",
-    "Premium Consultant","Digital Marketer","Cloud Architect","Public Sector Pro","Luxury Editorial","Ocean Wave Graphic"
+    "Premium Consultant","Digital Marketer","Cloud Architect","Public Sector Pro","Luxury Editorial","Ocean Wave Graphic",
+    "Arctic Tide","Turquoise Current","Midnight Coast","Azure Horizon","Teal Crest",
+    "Sapphire Flow","Coral Bay","Emerald Shore","Silver Surf","Royal Blue Wave"
   ];
   const themes = {
     "Classic Blue":{accent:"#2563eb",layout:"classic",font:"Arial",header:"#eff6ff"},
@@ -1456,7 +1458,17 @@ function CVMaker({back}) {
     "Cloud Architect":{accent:"#1e40af",layout:"split-header",font:"Arial",header:"#eff6ff",variant:28},
     "Public Sector Pro":{accent:"#374151",layout:"profile-card",font:"Georgia",header:"#f9fafb",variant:29},
     "Luxury Editorial":{accent:"#854d0e",layout:"top-left",font:"Georgia",header:"#fefce8",variant:30},
-    "Ocean Wave Graphic":{accent:"#174b87",layout:"ocean-wave",font:"Arial",header:"#eaf2fa",variant:31}
+    "Ocean Wave Graphic":{accent:"#174b87",layout:"ocean-wave",font:"Arial",header:"#eaf2fa",variant:31},
+    "Arctic Tide":{accent:"#087e9b",layout:"ocean-wave",font:"Arial",header:"#e8f8fc",variant:32},
+    "Turquoise Current":{accent:"#0f8b8d",layout:"ocean-wave",font:"Arial",header:"#e7fbf8",variant:33},
+    "Midnight Coast":{accent:"#172554",layout:"ocean-wave",font:"Arial",header:"#eef2ff",variant:34},
+    "Azure Horizon":{accent:"#2563eb",layout:"ocean-wave",font:"Arial",header:"#eff6ff",variant:35},
+    "Teal Crest":{accent:"#115e59",layout:"ocean-wave",font:"Arial",header:"#ecfdf5",variant:36},
+    "Sapphire Flow":{accent:"#1d4ed8",layout:"ocean-wave",font:"Arial",header:"#eff6ff",variant:37},
+    "Coral Bay":{accent:"#be5360",layout:"ocean-wave",font:"Arial",header:"#fff1f2",variant:38},
+    "Emerald Shore":{accent:"#047857",layout:"ocean-wave",font:"Arial",header:"#ecfdf5",variant:39},
+    "Silver Surf":{accent:"#475569",layout:"ocean-wave",font:"Arial",header:"#f1f5f9",variant:40},
+    "Royal Blue Wave":{accent:"#1e3a8a",layout:"ocean-wave",font:"Arial",header:"#eff6ff",variant:41}
   };
   const [template,setTemplate]=useState("Classic Blue");
   const [accentOverride,setAccentOverride]=useState("");
@@ -1530,7 +1542,7 @@ function CVMaker({back}) {
     justifyContent:layout==="executive"||layout==="serif"?"center":"flex-start"
   };
   const contentStyle={padding:layout==="sidebar"?"0 34px 34px":18,position:"relative",zIndex:1};
-  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 51 professional designs and PDF export.",""]} status={status}>
+  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 61 professional designs and PDF export.",""]} status={status}>
     <style>{`
       .cv-maker-layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start;max-width:1400px;margin:0 auto}
       .cv-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -1551,7 +1563,7 @@ function CVMaker({back}) {
     `}</style>
     <div className="cv-maker-layout">
       <div className="panel no-print" style={{padding:18,maxHeight:"82vh",overflowY:"auto"}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">51 templates</span></div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">61 templates</span></div>
         <p className="muted" style={{fontSize:13}}>Choose from 51 CV designs inspired by modern professional resumes: photo banners, dark sidebars, split headers, profile cards, editorial layouts, timelines and clean ATS formats.</p>
         <h3>Choose a CV template</h3>
         <div className="cv-template-grid">{templateNames.map((n,i)=><button key={n} className={`cv-template-btn ${template===n?"active":""}`} onClick={()=>{setTemplate(n);setAccentOverride("");}}><b>{String(i+1).padStart(2,"0")}. {n}</b><small>{themes[n].layout.replaceAll("-"," ").toUpperCase()} · {themes[n].font}</small></button>)}</div>
@@ -1581,7 +1593,7 @@ function CVMaker({back}) {
           <img className="cv-watermark" src="/toolmasterpro-logo.png" alt="" />
           {(() => {
             const contact=[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean);
-            const photoNode=photo?<img src={photo} alt="Profile" style={{width:layout==="ocean-wave"?142:88,height:layout==="ocean-wave"?142:88,borderRadius:["designer","portfolio","centered","ocean-wave"].includes(layout)?"50%":layout==="executive"?0:8,objectFit:"cover",border:layout==="ocean-wave"?"8px solid #174b87":`2px solid ${accent}`,flexShrink:0}}/>:null;
+            const photoNode=photo?<img src={photo} alt="Profile" style={{width:layout==="ocean-wave"?142:88,height:layout==="ocean-wave"?142:88,borderRadius:["designer","portfolio","centered","ocean-wave"].includes(layout)?"50%":layout==="executive"?0:8,objectFit:"cover",border:layout==="ocean-wave"?`8px solid ${accent}`:`2px solid ${accent}`,flexShrink:0}}/>:null;
             const nameNode=<><h1 style={{fontSize:["executive","top-band","centered","editorial"].includes(layout)?32:27,margin:"0 0 5px",color:accent,letterSpacing:layout==="bold"?1:0}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:700,color:"#334155",marginBottom:7}}>{personal.title}</div><div style={{color:"#475569",fontSize:10,display:"flex",flexWrap:"wrap",gap:"4px 12px"}}>{contact.join("  •  ")}</div></>;
             const summaryBlock=personal.summary&&<section>{sectionTitle("Professional Summary")}<p style={{margin:"0 0 8px",whiteSpace:"pre-wrap"}}>{personal.summary}</p></section>;
             const skillsBlock=skillList.length>0&&<section>{sectionTitle("Core Skills")}<div style={{display:"flex",flexWrap:"wrap",gap:6}}>{skillList.map((sk,i)=><span key={i} style={{background:["minimal","minimal-lines","mono"].includes(layout)?"transparent":`${accent}12`,border:["minimal","minimal-lines","mono"].includes(layout)?"none":`1px solid ${accent}40`,borderRadius:["designer","portfolio"].includes(layout)?18:4,padding:"4px 8px",fontSize:10}}>{sk}</span>)}</div></section>;
@@ -1593,23 +1605,23 @@ function CVMaker({back}) {
             const side=<aside style={{background:layout==="dark-rail"?"#111827":["left-rail","right-rail","split-panel"].includes(layout)?`${accent}0D`:"transparent",color:layout==="dark-rail"?"#ffffff":"#1e293b",padding:["left-rail","right-rail","split-panel","dark-rail"].includes(layout)?"24px 20px":0,borderRight:layout==="right-rail"?`1px solid ${accent}35`:0,borderLeft:layout==="left-rail"?`1px solid ${accent}35`:0,position:"relative",zIndex:1}}>{skillsBlock}{extras}</aside>;
             const header=<header style={{display:"flex",gap:18,alignItems:"center",borderBottom:`${designVariant%3===0?3:1}px ${designVariant%2===0?"solid":"double"} #dbe2ea`,padding:layout==="top-band"?`${26+(designVariant%4)*3}px ${30+(designVariant%3)*5}px`:layout==="centered"?"32px 24px":"20px 24px",background:layout==="top-band"?accent:theme.header,color:layout==="top-band"?"#fff":"#1e293b",flexDirection:layout==="centered"?"column":"row",textAlign:layout==="centered"||layout==="editorial"?"center":"left",justifyContent:layout==="centered"?"center":"flex-start",position:"relative",zIndex:1}}>{photoNode}<div style={{flex:1}}>{layout==="top-band"?<><h1 style={{fontSize:32,margin:"0 0 5px",color:"#fff"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:700,color:"#fff",marginBottom:7}}>{personal.title}</div><div style={{fontSize:10,color:"#fff"}}>{contact.join("  •  ")}</div></>:nameNode}</div></header>;
             if(layout==="ocean-wave") return <>
-              <div style={{height:170,position:"relative",background:"linear-gradient(125deg,#0d376d 0%,#176a91 48%,#1b4d8b 100%)",overflow:"visible",zIndex:1}}>
+              <div style={{height:designVariant%3===0?184:designVariant%3===1?170:160,position:"relative",background:`linear-gradient(125deg,${accent} 0%,${accent} 52%,${theme.header} 145%)`,overflow:"visible",zIndex:1}}>
                 <svg viewBox="0 0 794 190" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}} aria-hidden="true">
-                  <path d="M0 0H794V68C650 125 540 102 430 42C330 -14 250 24 170 75C100 119 45 112 0 90Z" fill="#174b87"/>
-                  <path d="M0 0H794V30C670 92 574 84 470 36C350 -18 280 13 190 66C112 112 48 98 0 70Z" fill="#0e7490" opacity=".88"/>
-                  <path d="M0 115C130 145 206 75 320 72C430 68 492 145 620 126C694 115 750 91 794 70V190H0Z" fill="#ffffff" opacity=".96"/>
-                  <path d="M0 130C130 160 206 90 320 87C430 83 492 160 620 141C694 130 750 106 794 85" fill="none" stroke="#d9e8f2" strokeWidth="5"/>
+                  <path d={designVariant%3===0?"M0 0H794V72C660 116 558 132 430 45C330 -12 246 25 170 82C94 138 40 115 0 94Z":designVariant%3===1?"M0 0H794V54C690 125 570 105 468 55C350 -2 270 18 178 76C100 124 42 105 0 82Z":"M0 0H794V82C690 65 600 145 480 112C355 78 292 8 174 62C92 100 42 132 0 108Z"} fill={accent}/>
+                  <path d={designVariant%2===0?"M0 0H794V30C670 92 574 84 470 36C350 -18 280 13 190 66C112 112 48 98 0 70Z":"M0 0H794V42C680 88 585 95 470 28C350 -20 270 32 180 82C110 120 42 92 0 62Z"} fill={theme.header} opacity=".82"/>
+                  <path d="M0 115C130 145 206 75 320 72C430 68 492 145 620 126C694 115 750 91 794 70V190H0Z" fill="#ffffff" opacity=".97"/>
+                  <path d="M0 130C130 160 206 90 320 87C430 83 492 160 620 141C694 130 750 106 794 85" fill="none" stroke={theme.header} strokeWidth={designVariant%3===0?7:5}/>
                 </svg>
-                <div style={{position:"absolute",left:42,top:38,zIndex:2,width:150,height:150,borderRadius:"50%",display:"grid",placeItems:"center",background:"#174b87",boxShadow:"0 4px 14px #0b254455"}}>{photoNode||<div style={{width:134,height:134,borderRadius:"50%",background:"#dbeafe",display:"grid",placeItems:"center",color:"#174b87",fontSize:38,fontWeight:800}}>{(personal.name||"Y").trim().charAt(0).toUpperCase()}</div>}</div>
-                <div style={{position:"absolute",left:218,right:34,top:70,zIndex:2,color:"#fff",borderLeft:"4px solid #174b87",paddingLeft:18}}>
-                  <h1 style={{fontSize:31,lineHeight:1.08,margin:"0 0 6px",color:"#123d70",fontWeight:900,letterSpacing:.3}}>{personal.name||"Your Name"}</h1>
-                  <div style={{fontSize:15,letterSpacing:1.5,color:"#315b84",fontWeight:700,textTransform:"uppercase"}}>{personal.title}</div>
-                  <div style={{height:2,background:"#174b87",marginTop:12,width:"88%"}}/>
+                <div style={{position:"absolute",left:42,top:38,zIndex:2,width:150,height:150,borderRadius:"50%",display:"grid",placeItems:"center",background:accent,boxShadow:`0 4px 14px ${accent}55`}}>{photoNode||<div style={{width:134,height:134,borderRadius:"50%",background:"#dbeafe",display:"grid",placeItems:"center",color:accent,fontSize:38,fontWeight:800}}>{(personal.name||"Y").trim().charAt(0).toUpperCase()}</div>}</div>
+                <div style={{position:"absolute",left:218,right:34,top:70,zIndex:2,color:"#fff",borderLeft:`4px solid ${accent}`,paddingLeft:18}}>
+                  <h1 style={{fontSize:31,lineHeight:1.08,margin:"0 0 6px",color:accent,fontWeight:900,letterSpacing:.3}}>{personal.name||"Your Name"}</h1>
+                  <div style={{fontSize:15,letterSpacing:1.5,color:accent,fontWeight:700,textTransform:"uppercase"}}>{personal.title}</div>
+                  <div style={{height:2,background:accent,marginTop:12,width:designVariant%2===0?"88%":"72%"}}/>
                 </div>
               </div>
               <div style={{display:"grid",gridTemplateColumns:"35% 65%",gap:0,padding:"12px 30px 26px",position:"relative",zIndex:1}}>
                 <aside style={{padding:"4px 20px 16px 14px",borderRight:"2px solid #d6e0e9",minWidth:0}}>
-                  <section>{sectionTitle("Contact")}<div style={{fontSize:10,lineHeight:2.05,overflowWrap:"anywhere"}}>{contact.map((c,i)=><div key={i} style={{display:"flex",gap:7,alignItems:"flex-start"}}><span style={{width:16,height:16,flexShrink:0,borderRadius:"50%",background:"#174b87",color:"white",fontSize:9,display:"inline-grid",placeItems:"center",fontWeight:800}}>{["@","☎","⌖","↗","in"][i]}</span><span>{c}</span></div>)}</div></section>
+                  <section>{sectionTitle("Contact")}<div style={{fontSize:10,lineHeight:2.05,overflowWrap:"anywhere"}}>{contact.map((c,i)=><div key={i} style={{display:"flex",gap:7,alignItems:"flex-start"}}><span style={{width:16,height:16,flexShrink:0,borderRadius:"50%",background:accent,color:"white",fontSize:9,display:"inline-grid",placeItems:"center",fontWeight:800}}>{["@","☎","⌖","↗","in"][i]}</span><span>{c}</span></div>)}</div></section>
                   {educationBlock}
                   {skillsBlock}
                   {languages.trim()&&<section>{sectionTitle("Languages")}<p style={{margin:0,fontSize:10,whiteSpace:"pre-wrap",lineHeight:1.7}}>{languages}</p></section>}
@@ -1621,8 +1633,8 @@ function CVMaker({back}) {
                   {certs.trim()&&<section>{sectionTitle("Certifications")}<p style={{margin:0,fontSize:10,whiteSpace:"pre-wrap"}}>{certs}</p></section>}
                 </main>
               </div>
-              <div style={{height:44,position:"relative",background:"linear-gradient(120deg,#0e7490,#174b87)",overflow:"hidden",zIndex:1}}>
-                <svg viewBox="0 0 794 60" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}} aria-hidden="true"><path d="M0 0C120 50 220 10 330 18C470 28 540 66 660 32C720 15 760 6 794 0V60H0Z" fill="#174b87"/><path d="M0 0C120 42 220 3 330 11C470 21 540 59 660 25C720 8 760 0 794 0" fill="none" stroke="#d7e8f3" strokeWidth="5"/></svg>
+              <div style={{height:44,position:"relative",background:"linear-gradient(120deg,${theme.header},${accent})",overflow:"hidden",zIndex:1}}>
+                <svg viewBox="0 0 794 60" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}} aria-hidden="true"><path d="M0 0C120 50 220 10 330 18C470 28 540 66 660 32C720 15 760 6 794 0V60H0Z" fill={accent}/><path d="M0 0C120 42 220 3 330 11C470 21 540 59 660 25C720 8 760 0 794 0" fill="none" stroke="#d7e8f3" strokeWidth="5"/></svg>
               </div>
             </>;
             if(["left-rail","right-rail","split-panel","dark-rail"].includes(layout)) return <>{header}<div style={{display:"grid",gridTemplateColumns:layout==="right-rail"?`minmax(0,1fr) ${railWidth}px`:`${railWidth}px minmax(0,1fr)`,gap:0,padding:0}}>{layout==="right-rail"?<>{main}{side}</>:<>{side}<div style={{padding:"22px 28px"}}>{main}</div></>}</div></>;
