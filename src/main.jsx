@@ -1426,36 +1426,36 @@ function CVMaker({back}) {
     "Startup Orange":{accent:"#c2410c",layout:"startup",font:"Arial",header:"#fff7ed"},
     "Legal Formal":{accent:"#1e293b",layout:"legal",font:"Georgia",header:"#f8fafc"},
     "International":{accent:"#0369a1",layout:"international",font:"Arial",header:"#f0f9ff"},
-    "Royal Executive":{accent:"#4338ca",layout:"executive",font:"Georgia",header:"#eef2ff"},
-    "Swiss Minimal":{accent:"#b91c1c",layout:"minimal",font:"Arial",header:"#fffafa"},
-    "Product Manager":{accent:"#0369a1",layout:"corporate",font:"Arial",header:"#e0f2fe"},
-    "Data Analyst":{accent:"#0f766e",layout:"tech",font:"Arial",header:"#ccfbf1"},
-    "Cybersecurity Pro":{accent:"#166534",layout:"tech",font:"Arial",header:"#ecfdf5"},
-    "UX Portfolio":{accent:"#9333ea",layout:"designer",font:"Arial",header:"#faf5ff"},
-    "Creative Studio":{accent:"#c026d3",layout:"split",font:"Arial",header:"#fdf4ff"},
-    "Clinical Specialist":{accent:"#0e7490",layout:"health",font:"Arial",header:"#ecfeff"},
-    "Nursing Professional":{accent:"#0284c7",layout:"sidebar",font:"Arial",header:"#f0f9ff"},
-    "Civil Engineer":{accent:"#475569",layout:"engineering",font:"Arial",header:"#f1f5f9"},
-    "Mechanical Engineer":{accent:"#92400e",layout:"engineering",font:"Arial",header:"#fffbeb"},
-    "Project Leader":{accent:"#1d4ed8",layout:"bold",font:"Arial",header:"#eff6ff"},
-    "Sales Director":{accent:"#9f1239",layout:"executive",font:"Georgia",header:"#fff1f2"},
-    "HR Specialist":{accent:"#0f766e",layout:"corporate",font:"Arial",header:"#f0fdfa"},
-    "Operations Manager":{accent:"#334155",layout:"sidebar",font:"Arial",header:"#f8fafc"},
-    "Consultant Profile":{accent:"#7c2d12",layout:"serif",font:"Georgia",header:"#fff7ed"},
-    "Research Scholar":{accent:"#1e3a8a",layout:"academic",font:"Georgia",header:"#eff6ff"},
-    "University Faculty":{accent:"#713f12",layout:"academic",font:"Georgia",header:"#fefce8"},
-    "Graduate Launch":{accent:"#7e22ce",layout:"international",font:"Arial",header:"#faf5ff"},
-    "Career Changer":{accent:"#0f766e",layout:"minimal",font:"Arial",header:"#f0fdfa"},
-    "Global Mobility":{accent:"#1d4ed8",layout:"international",font:"Arial",header:"#eff6ff"},
-    "European Classic":{accent:"#365314",layout:"serif",font:"Georgia",header:"#f7fee7"},
-    "Modern Graphite":{accent:"#27272a",layout:"mono",font:"Arial",header:"#f4f4f5"},
-    "Oceanic Professional":{accent:"#155e75",layout:"sidebar",font:"Arial",header:"#ecfeff"},
-    "Emerald Leadership":{accent:"#065f46",layout:"executive",font:"Georgia",header:"#ecfdf5"},
-    "Premium Consultant":{accent:"#78350f",layout:"serif",font:"Georgia",header:"#fffbeb"},
-    "Digital Marketer":{accent:"#be123c",layout:"marketing",font:"Arial",header:"#fff1f2"},
-    "Cloud Architect":{accent:"#1e40af",layout:"tech",font:"Arial",header:"#eff6ff"},
-    "Public Sector Pro":{accent:"#374151",layout:"legal",font:"Georgia",header:"#f9fafb"},
-    "Luxury Editorial":{accent:"#854d0e",layout:"serif",font:"Georgia",header:"#fefce8"}
+    "Royal Executive":{accent:"#4338ca",layout:"left-rail",font:"Georgia",header:"#eef2ff",variant:1},
+    "Swiss Minimal":{accent:"#b91c1c",layout:"right-rail",font:"Arial",header:"#fffafa",variant:2},
+    "Product Manager":{accent:"#0369a1",layout:"top-band",font:"Arial",header:"#e0f2fe",variant:3},
+    "Data Analyst":{accent:"#0f766e",layout:"centered",font:"Arial",header:"#ccfbf1",variant:4},
+    "Cybersecurity Pro":{accent:"#166534",layout:"timeline",font:"Arial",header:"#ecfdf5",variant:5},
+    "UX Portfolio":{accent:"#9333ea",layout:"split-panel",font:"Arial",header:"#faf5ff",variant:6},
+    "Creative Studio":{accent:"#c026d3",layout:"compact-grid",font:"Arial",header:"#fdf4ff",variant:7},
+    "Clinical Specialist":{accent:"#0e7490",layout:"portfolio",font:"Arial",header:"#ecfeff",variant:8},
+    "Nursing Professional":{accent:"#0284c7",layout:"editorial",font:"Arial",header:"#f0f9ff",variant:9},
+    "Civil Engineer":{accent:"#475569",layout:"minimal-lines",font:"Arial",header:"#f1f5f9",variant:10},
+    "Mechanical Engineer":{accent:"#92400e",layout:"photo-banner",font:"Arial",header:"#fffbeb",variant:11},
+    "Project Leader":{accent:"#1d4ed8",layout:"dark-rail",font:"Arial",header:"#eff6ff",variant:12},
+    "Sales Director":{accent:"#9f1239",layout:"split-header",font:"Georgia",header:"#fff1f2",variant:13},
+    "HR Specialist":{accent:"#0f766e",layout:"profile-card",font:"Arial",header:"#f0fdfa",variant:14},
+    "Operations Manager":{accent:"#334155",layout:"top-left",font:"Arial",header:"#f8fafc",variant:15},
+    "Consultant Profile":{accent:"#7c2d12",layout:"left-rail",font:"Georgia",header:"#fff7ed",variant:16},
+    "Research Scholar":{accent:"#1e3a8a",layout:"right-rail",font:"Georgia",header:"#eff6ff",variant:17},
+    "University Faculty":{accent:"#713f12",layout:"top-band",font:"Georgia",header:"#fefce8",variant:18},
+    "Graduate Launch":{accent:"#7e22ce",layout:"centered",font:"Arial",header:"#faf5ff",variant:19},
+    "Career Changer":{accent:"#0f766e",layout:"timeline",font:"Arial",header:"#f0fdfa",variant:20},
+    "Global Mobility":{accent:"#1d4ed8",layout:"split-panel",font:"Arial",header:"#eff6ff",variant:21},
+    "European Classic":{accent:"#365314",layout:"compact-grid",font:"Georgia",header:"#f7fee7",variant:22},
+    "Modern Graphite":{accent:"#27272a",layout:"portfolio",font:"Arial",header:"#f4f4f5",variant:23},
+    "Oceanic Professional":{accent:"#155e75",layout:"editorial",font:"Arial",header:"#ecfeff",variant:24},
+    "Emerald Leadership":{accent:"#065f46",layout:"minimal-lines",font:"Georgia",header:"#ecfdf5",variant:25},
+    "Premium Consultant":{accent:"#78350f",layout:"photo-banner",font:"Georgia",header:"#fffbeb",variant:26},
+    "Digital Marketer":{accent:"#be123c",layout:"dark-rail",font:"Arial",header:"#fff1f2",variant:27},
+    "Cloud Architect":{accent:"#1e40af",layout:"split-header",font:"Arial",header:"#eff6ff",variant:28},
+    "Public Sector Pro":{accent:"#374151",layout:"profile-card",font:"Georgia",header:"#f9fafb",variant:29},
+    "Luxury Editorial":{accent:"#854d0e",layout:"top-left",font:"Georgia",header:"#fefce8",variant:30}
   };
   const [template,setTemplate]=useState("Classic Blue");
   const [accentOverride,setAccentOverride]=useState("");
@@ -1479,7 +1479,7 @@ function CVMaker({back}) {
   const inputStyle={width:"100%",padding:"10px 12px",border:"1px solid #d7deea",borderRadius:9,fontSize:14,background:"#fff",color:"#172033",boxSizing:"border-box"};
   const field=(label,value,onChange,placeholder="",type="text")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} style={{...inputStyle,display:"block",marginTop:5}}/></label>;
   const area=(label,value,onChange,placeholder="")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={3} style={{...inputStyle,display:"block",marginTop:5,resize:"vertical"}}/></label>;
-  const sectionTitle=(title)=><h3 className="cv-section-title" style={{fontSize:13,letterSpacing:1,textTransform:"uppercase",color:accent,borderBottom:theme.layout==="minimal"?"1px solid #cbd5e1":`2px solid ${accent}`,paddingBottom:5,margin:"18px 0 9px"}}>{title}</h3>;
+  const sectionTitle=(title)=><h3 className="cv-section-title" style={{fontSize:13,letterSpacing:1,textTransform:"uppercase",color:theme.layout==="dark-rail"?"#ffffff":accent,borderBottom:theme.layout==="minimal"?"1px solid #cbd5e1":`2px solid ${accent}`,paddingBottom:5,margin:"18px 0 9px"}}>{title}</h3>;
   const downloadHtml=()=>{
     const node=document.getElementById("cv-print");
     if(!node){setStatus("CV preview is not ready.");return;}
@@ -1510,6 +1510,8 @@ function CVMaker({back}) {
     }
   };
   const layout=theme.layout;
+  const designVariant=theme.variant||0;
+  const railWidth=designVariant%3===0?184:designVariant%3===1?204:224;
   const articleStyle={
     fontFamily:theme.font,color:"#1e293b",fontSize:11,lineHeight:1.45,position:"relative",
     overflow:"hidden",backgroundColor:"#fff",width:"100%",maxWidth:794,minHeight:1123,
@@ -1527,7 +1529,7 @@ function CVMaker({back}) {
     justifyContent:layout==="executive"||layout==="serif"?"center":"flex-start"
   };
   const contentStyle={padding:layout==="sidebar"?"0 34px 34px":18,position:"relative",zIndex:1};
-  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 50 modern templates and PDF export.",""]} status={status}>
+  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 50 professional designs and PDF export.",""]} status={status}>
     <style>{`
       .cv-maker-layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start;max-width:1400px;margin:0 auto}
       .cv-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -1549,9 +1551,9 @@ function CVMaker({back}) {
     <div className="cv-maker-layout">
       <div className="panel no-print" style={{padding:18,maxHeight:"82vh",overflowY:"auto"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">50 templates</span></div>
-        <p className="muted" style={{fontSize:13}}>Choose a genuinely different layout, then enter your details. Preview updates instantly.</p>
+        <p className="muted" style={{fontSize:13}}>Choose from 50 CV designs inspired by modern professional resumes: photo banners, dark sidebars, split headers, profile cards, editorial layouts, timelines and clean ATS formats.</p>
         <h3>Choose a CV template</h3>
-        <div className="cv-template-grid">{templateNames.map((n,i)=><button key={n} className={`cv-template-btn ${template===n?"active":""}`} onClick={()=>{setTemplate(n);setAccentOverride("");}}><b>{String(i+1).padStart(2,"0")}. {n}</b><small>{themes[n].layout.toUpperCase()} · {themes[n].font}</small></button>)}</div>
+        <div className="cv-template-grid">{templateNames.map((n,i)=><button key={n} className={`cv-template-btn ${template===n?"active":""}`} onClick={()=>{setTemplate(n);setAccentOverride("");}}><b>{String(i+1).padStart(2,"0")}. {n}</b><small>{themes[n].layout.replaceAll("-"," ").toUpperCase()} · {themes[n].font}</small></button>)}</div>
         <label style={{display:"block",fontSize:12,fontWeight:700,marginTop:12}}>Custom accent colour<input aria-label="Accent colour" type="color" value={accent} onChange={e=>setAccentOverride(e.target.value)} style={{display:"block",width:70,height:38,marginTop:5}}/></label>
         <hr/><h3>Personal information</h3>
         {field("Full name",personal.name,v=>setP("name",v))}{field("Professional title",personal.title,v=>setP("title",v))}
@@ -1574,27 +1576,34 @@ function CVMaker({back}) {
       </div>
       <div className="cv-preview-sticky" style={{position:"sticky",top:12}}>
         <div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}><div><b>Live CV Preview</b><div className="muted" style={{fontSize:12,marginTop:3}}>A4 · {template}</div></div><button type="button" className="btn primary" onClick={printPdf} style={{padding:"11px 16px",fontWeight:900}}><Download size={16}/> Download CV PDF</button></div>
-        <article id="cv-print" style={articleStyle}>
+        <article id="cv-print" style={{...articleStyle,display:"block",padding:layout==="left-rail"||layout==="right-rail"||layout==="split-panel"||layout==="dark-rail"?0:articleStyle.padding,borderTop:["minimal","mono","legal","minimal-lines"].includes(layout)?"none":`8px solid ${accent}`}}>
           <img className="cv-watermark" src="/toolmasterpro-logo.png" alt="" />
-          <div style={{position:"relative",zIndex:1}}>
-            <header style={headerStyle}>
-              {photo&&<img src={photo} alt="Profile" style={{width:88,height:88,borderRadius:layout==="designer"?"50%":layout==="executive"?0:8,objectFit:"cover",border:`2px solid ${accent}`}}/>}
-              <div style={{flex:1}}>
-                <h1 style={{fontSize:layout==="executive"?32:layout==="bold"?30:27,margin:"0 0 5px",color:accent,letterSpacing:layout==="bold"?1:0}}>{personal.name||"Your Name"}</h1>
-                <div style={{fontSize:14,fontWeight:700,color:"#334155",marginBottom:7}}>{personal.title}</div>
-                <div style={{color:"#475569",fontSize:10,display:"flex",flexWrap:"wrap",gap:"4px 12px"}}>{[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean).join("  •  ")}</div>
-              </div>
-            </header>
-            <div style={contentStyle}>
-              {personal.summary&&<>{sectionTitle("Professional Summary")}<p style={{margin:"0 0 8px",whiteSpace:"pre-wrap"}}>{personal.summary}</p></>}
-              {skillList.length>0&&<>{sectionTitle("Key Skills")}<div style={{display:"flex",flexWrap:"wrap",gap:6}}>{skillList.map((sk,i)=><span key={i} style={{background:layout==="minimal"||layout==="mono"?"transparent":`${accent}12`,border:layout==="minimal"||layout==="mono"?"none":`1px solid ${accent}40`,borderRadius:layout==="designer"?18:4,padding:"4px 8px",fontSize:10}}>{sk}</span>)}</div></>}
-              {experience.length>0&&<>{sectionTitle("Work Experience")}{experience.map((x,i)=><div key={i} style={{marginBottom:11}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><b style={{fontSize:12}}>{x.role}</b><b style={{fontSize:10,color:"#475569"}}>{[x.start,x.end].filter(Boolean).join(" – ")}</b></div><div style={{color:accent,fontWeight:700}}>{x.company}{x.location?` · ${x.location}`:""}</div><p style={{margin:"4px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</>}
-              {education.length>0&&<>{sectionTitle("Education")}{education.map((x,i)=><div key={i} style={{marginBottom:9}}><div style={{display:"flex",justifyContent:"space-between",gap:10}}><b>{x.degree}</b><b style={{fontSize:10,color:"#475569"}}>{x.year}</b></div><div style={{color:accent,fontWeight:700}}>{x.school}{x.location?` · ${x.location}`:""}</div>{x.details&&<div>{x.details}</div>}</div>)}</>}
-              {projects.length>0&&<>{sectionTitle("Projects")}{projects.map((x,i)=><div key={i} style={{marginBottom:8}}><b>{x.name}</b><p style={{margin:"3px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</>}
-              {certs.trim()&&<>{sectionTitle("Certifications")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{certs}</p></>}
-              {languages.trim()&&<>{sectionTitle("Languages")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{languages}</p></>}
-            </div>
-          </div>
+          {(() => {
+            const contact=[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean);
+            const photoNode=photo?<img src={photo} alt="Profile" style={{width:88,height:88,borderRadius:["designer","portfolio","centered"].includes(layout)?"50%":layout==="executive"?0:8,objectFit:"cover",border:`2px solid ${accent}`,flexShrink:0}}/>:null;
+            const nameNode=<><h1 style={{fontSize:["executive","top-band","centered","editorial"].includes(layout)?32:27,margin:"0 0 5px",color:accent,letterSpacing:layout==="bold"?1:0}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:700,color:"#334155",marginBottom:7}}>{personal.title}</div><div style={{color:"#475569",fontSize:10,display:"flex",flexWrap:"wrap",gap:"4px 12px"}}>{contact.join("  •  ")}</div></>;
+            const summaryBlock=personal.summary&&<section>{sectionTitle("Professional Summary")}<p style={{margin:"0 0 8px",whiteSpace:"pre-wrap"}}>{personal.summary}</p></section>;
+            const skillsBlock=skillList.length>0&&<section>{sectionTitle("Core Skills")}<div style={{display:"flex",flexWrap:"wrap",gap:6}}>{skillList.map((sk,i)=><span key={i} style={{background:["minimal","minimal-lines","mono"].includes(layout)?"transparent":`${accent}12`,border:["minimal","minimal-lines","mono"].includes(layout)?"none":`1px solid ${accent}40`,borderRadius:["designer","portfolio"].includes(layout)?18:4,padding:"4px 8px",fontSize:10}}>{sk}</span>)}</div></section>;
+            const experienceBlock=experience.length>0&&<section>{sectionTitle("Professional Experience")}<div style={{borderLeft:["timeline","left-rail","right-rail"].includes(layout)?`2px solid ${accent}55`:"none",paddingLeft:["timeline","left-rail","right-rail"].includes(layout)?14:0}}>{experience.map((x,i)=><div key={i} style={{marginBottom:12,position:"relative"}}>{["timeline","left-rail","right-rail"].includes(layout)&&<span style={{position:"absolute",left:-20,top:3,width:10,height:10,borderRadius:"50%",background:accent}}/>}<div style={{display:"flex",justifyContent:"space-between",gap:10}}><b style={{fontSize:12}}>{x.role}</b><b style={{fontSize:10,color:"#475569",whiteSpace:"nowrap"}}>{[x.start,x.end].filter(Boolean).join(" – ")}</b></div><div style={{color:accent,fontWeight:700}}>{x.company}{x.location?` · ${x.location}`:""}</div><p style={{margin:"4px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</div></section>;
+            const educationBlock=education.length>0&&<section>{sectionTitle("Education")} {education.map((x,i)=><div key={i} style={{marginBottom:9,display:["compact-grid","split-panel"].includes(layout)?"grid":"block",gridTemplateColumns:"1fr auto",gap:8}}><div><b>{x.degree}</b><div style={{color:accent,fontWeight:700}}>{x.school}{x.location?` · ${x.location}`:""}</div>{x.details&&<div>{x.details}</div>}</div><b style={{fontSize:10,color:"#475569"}}>{x.year}</b></div>)}</section>;
+            const projectsBlock=projects.length>0&&<section>{sectionTitle("Selected Projects")}<div style={{display:["portfolio","compact-grid"].includes(layout)?"grid":"block",gridTemplateColumns:"1fr 1fr",gap:10}}>{projects.map((x,i)=><div key={i} style={{marginBottom:8,padding:["portfolio","compact-grid"].includes(layout)?10:0,border:["portfolio","compact-grid"].includes(layout)?`1px solid ${accent}40`:0,borderRadius:6}}><b>{x.name}</b><p style={{margin:"3px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</div></section>;
+            const extras=<>{certs.trim()&&<section>{sectionTitle("Certifications")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{certs}</p></section>}{languages.trim()&&<section>{sectionTitle("Languages")}<p style={{margin:0,whiteSpace:"pre-wrap"}}>{languages}</p></section>}</>;
+            const main=<div style={{position:"relative",zIndex:1}}>{summaryBlock}{experienceBlock}{educationBlock}{projectsBlock}{layout==="minimal-lines"?extras:null}</div>;
+            const side=<aside style={{background:layout==="dark-rail"?"#111827":["left-rail","right-rail","split-panel"].includes(layout)?`${accent}0D`:"transparent",color:layout==="dark-rail"?"#ffffff":"#1e293b",padding:["left-rail","right-rail","split-panel","dark-rail"].includes(layout)?"24px 20px":0,borderRight:layout==="right-rail"?`1px solid ${accent}35`:0,borderLeft:layout==="left-rail"?`1px solid ${accent}35`:0,position:"relative",zIndex:1}}>{skillsBlock}{extras}</aside>;
+            const header=<header style={{display:"flex",gap:18,alignItems:"center",borderBottom:`${designVariant%3===0?3:1}px ${designVariant%2===0?"solid":"double"} #dbe2ea`,padding:layout==="top-band"?`${26+(designVariant%4)*3}px ${30+(designVariant%3)*5}px`:layout==="centered"?"32px 24px":"20px 24px",background:layout==="top-band"?accent:theme.header,color:layout==="top-band"?"#fff":"#1e293b",flexDirection:layout==="centered"?"column":"row",textAlign:layout==="centered"||layout==="editorial"?"center":"left",justifyContent:layout==="centered"?"center":"flex-start",position:"relative",zIndex:1}}>{photoNode}<div style={{flex:1}}>{layout==="top-band"?<><h1 style={{fontSize:32,margin:"0 0 5px",color:"#fff"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:700,color:"#fff",marginBottom:7}}>{personal.title}</div><div style={{fontSize:10,color:"#fff"}}>{contact.join("  •  ")}</div></>:nameNode}</div></header>;
+            if(["left-rail","right-rail","split-panel","dark-rail"].includes(layout)) return <>{header}<div style={{display:"grid",gridTemplateColumns:layout==="right-rail"?`minmax(0,1fr) ${railWidth}px`:`${railWidth}px minmax(0,1fr)`,gap:0,padding:0}}>{layout==="right-rail"?<>{main}{side}</>:<>{side}<div style={{padding:"22px 28px"}}>{main}</div></>}</div></>;
+            if(layout==="centered") return <>{header}<div style={{padding:"18px 34px",position:"relative",zIndex:1}}>{summaryBlock}{skillsBlock}<div style={{display:"grid",gridTemplateColumns:"1.2fr .8fr",gap:22}}><div>{experienceBlock}{projectsBlock}</div><div>{educationBlock}{extras}</div></div></div></>;
+            if(layout==="compact-grid") return <>{header}<div style={{padding:"18px 28px",display:"grid",gridTemplateColumns:"1fr 1fr",gap:"4px 24px",position:"relative",zIndex:1}}>{summaryBlock}{skillsBlock}{experienceBlock}{educationBlock}{projectsBlock}{extras}</div></>;
+            if(layout==="portfolio") return <>{header}<div style={{padding:"24px 32px",position:"relative",zIndex:1}}>{summaryBlock}{skillsBlock}{projectsBlock}<div style={{display:"grid",gridTemplateColumns:"1.2fr .8fr",gap:22}}>{experienceBlock}<div>{educationBlock}{extras}</div></div></div></>;
+            if(layout==="editorial") return <><div style={{padding:"34px 42px 18px",textAlign:"center",borderBottom:`3px double ${accent}`,position:"relative",zIndex:1}}>{photoNode}{nameNode}</div><div style={{padding:"24px 42px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1.15fr .85fr",gap:24}}><div>{experienceBlock}{projectsBlock}</div><div>{skillsBlock}{educationBlock}{extras}</div></div></div></>;
+            if(layout==="timeline") return <>{header}<div style={{padding:"20px 34px",position:"relative",zIndex:1}}>{summaryBlock}{skillsBlock}{experienceBlock}{educationBlock}{projectsBlock}{extras}</div></>;
+            if(layout==="photo-banner") return <><header style={{display:"grid",gridTemplateColumns:"1fr auto",alignItems:"center",gap:20,padding:"28px 34px",background:accent,color:"#fff",position:"relative",zIndex:1}}><div><div style={{fontSize:10,letterSpacing:3,textTransform:"uppercase",opacity:.85,marginBottom:8}}>Professional Curriculum Vitae</div><h1 style={{fontSize:30,margin:"0 0 5px",color:"#fff",letterSpacing:1}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:700}}>{personal.title}</div><div style={{fontSize:10,marginTop:10,lineHeight:1.7}}>{contact.join("  •  ")}</div></div>{photoNode&&<div style={{border:"5px solid #ffffff66",borderRadius:10,padding:3}}>{photoNode}</div>}</header><div style={{padding:"22px 34px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1.25fr .75fr",gap:24}}><div>{experienceBlock}{projectsBlock}</div><div>{skillsBlock}{educationBlock}{extras}</div></div></div></>;
+            if(layout==="split-header") return <><header style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:20,padding:"26px 32px",background:theme.header,borderBottom:`5px solid ${accent}`,position:"relative",zIndex:1}}><div style={{display:"flex",gap:14,alignItems:"center"}}>{photoNode}<div><h1 style={{fontSize:27,margin:"0 0 4px",color:accent}}>{personal.name||"Your Name"}</h1><div style={{fontWeight:700,fontSize:13}}>{personal.title}</div></div></div><div style={{alignSelf:"center",fontSize:10,lineHeight:1.9,textAlign:"right"}}>{contact.map((c,i)=><div key={i}>{c}</div>)}</div></header><div style={{padding:"22px 32px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}><div>{experienceBlock}{educationBlock}</div><div>{skillsBlock}{projectsBlock}{extras}</div></div></div></>;
+            if(layout==="profile-card") return <><header style={{margin:"24px 28px 0",padding:"22px",borderRadius:14,background:theme.header,border:`1px solid ${accent}55`,display:"flex",alignItems:"center",gap:18,position:"relative",zIndex:1}}>{photoNode&&<div style={{padding:4,borderRadius:"50%",background:accent}}>{photoNode}</div>}<div style={{flex:1}}>{nameNode}</div></header><div style={{padding:"18px 30px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:".85fr 1.15fr",gap:24}}><div>{skillsBlock}{educationBlock}{extras}</div><div>{experienceBlock}{projectsBlock}</div></div></div></>;
+            if(layout==="top-left") return <><header style={{padding:"32px 36px 22px",borderLeft:`14px solid ${accent}`,background:theme.header,position:"relative",zIndex:1}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:18}}><div><h1 style={{fontSize:34,margin:"0 0 4px",color:accent}}>{personal.name||"Your Name"}</h1><div style={{fontSize:15,fontWeight:700}}>{personal.title}</div></div>{photoNode}</div><div style={{fontSize:10,marginTop:14,lineHeight:1.8}}>{contact.join("     |     ")}</div></header><div style={{padding:"22px 36px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1.35fr .65fr",gap:24}}><div>{experienceBlock}{educationBlock}{projectsBlock}</div><div>{skillsBlock}{extras}</div></div></div></>;
+            if(layout==="minimal-lines") return <>{header}<div style={{padding:"18px 34px",display:"grid",gridTemplateColumns:"1.4fr .6fr",gap:24,position:"relative",zIndex:1}}><div>{summaryBlock}{experienceBlock}{educationBlock}{projectsBlock}</div>{side}</div></>;
+            return <>{header}<div style={{padding:layout==="top-band"?"24px 34px":"18px 34px",position:"relative",zIndex:1}}>{summaryBlock}{skillsBlock}{experienceBlock}{educationBlock}{projectsBlock}{extras}</div></>;
+          })()}
         </article>
         <div className="no-print" style={{fontSize:12,color:"#64748b",marginTop:10}}>PDF button opens the browser print dialog. Choose <b>Save as PDF</b>. If needed, download the editable HTML version.</div>
       </div>
