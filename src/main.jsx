@@ -1459,16 +1459,16 @@ function CVMaker({back}) {
     "Public Sector Pro":{accent:"#374151",layout:"profile-card",font:"Georgia",header:"#f9fafb",variant:29},
     "Luxury Editorial":{accent:"#854d0e",layout:"top-left",font:"Georgia",header:"#fefce8",variant:30},
     "Ocean Wave Graphic":{accent:"#174b87",layout:"ocean-wave",font:"Arial",header:"#eaf2fa",variant:31},
-    "Arctic Tide":{accent:"#087e9b",layout:"ocean-wave",font:"Arial",header:"#e8f8fc",variant:32},
-    "Turquoise Current":{accent:"#0f8b8d",layout:"ocean-wave",font:"Arial",header:"#e7fbf8",variant:33},
-    "Midnight Coast":{accent:"#172554",layout:"ocean-wave",font:"Arial",header:"#eef2ff",variant:34},
-    "Azure Horizon":{accent:"#2563eb",layout:"ocean-wave",font:"Arial",header:"#eff6ff",variant:35},
-    "Teal Crest":{accent:"#115e59",layout:"ocean-wave",font:"Arial",header:"#ecfdf5",variant:36},
-    "Sapphire Flow":{accent:"#1d4ed8",layout:"ocean-wave",font:"Arial",header:"#eff6ff",variant:37},
-    "Coral Bay":{accent:"#be5360",layout:"ocean-wave",font:"Arial",header:"#fff1f2",variant:38},
-    "Emerald Shore":{accent:"#047857",layout:"ocean-wave",font:"Arial",header:"#ecfdf5",variant:39},
-    "Silver Surf":{accent:"#475569",layout:"ocean-wave",font:"Arial",header:"#f1f5f9",variant:40},
-    "Royal Blue Wave":{accent:"#1e3a8a",layout:"ocean-wave",font:"Arial",header:"#eff6ff",variant:41}
+    "Arctic Tide":{accent:"#087e9b",layout:"diagonal-banner",font:"Arial",header:"#e8f8fc",variant:32},
+    "Turquoise Current":{accent:"#0f8b8d",layout:"ocean-columns",font:"Arial",header:"#e7fbf8",variant:33},
+    "Midnight Coast":{accent:"#172554",layout:"circle-crest",font:"Georgia",header:"#eef2ff",variant:34},
+    "Azure Horizon":{accent:"#2563eb",layout:"midnight-panel",font:"Arial",header:"#eff6ff",variant:35},
+    "Teal Crest":{accent:"#115e59",layout:"contact-cards",font:"Arial",header:"#ecfdf5",variant:36},
+    "Sapphire Flow":{accent:"#1d4ed8",layout:"blue-editorial",font:"Georgia",header:"#eff6ff",variant:37},
+    "Coral Bay":{accent:"#be5360",layout:"photo-rail",font:"Arial",header:"#fff1f2",variant:38},
+    "Emerald Shore":{accent:"#047857",layout:"coastal-timeline",font:"Arial",header:"#ecfdf5",variant:39},
+    "Silver Surf":{accent:"#475569",layout:"three-column",font:"Arial",header:"#f1f5f9",variant:40},
+    "Royal Blue Wave":{accent:"#1e3a8a",layout:"signature-space",font:"Georgia",header:"#eff6ff",variant:41}
   };
   const [template,setTemplate]=useState("Classic Blue");
   const [accentOverride,setAccentOverride]=useState("");
@@ -1604,6 +1604,46 @@ function CVMaker({back}) {
             const main=<div style={{position:"relative",zIndex:1}}>{summaryBlock}{experienceBlock}{educationBlock}{projectsBlock}{layout==="minimal-lines"?extras:null}</div>;
             const side=<aside style={{background:layout==="dark-rail"?"#111827":["left-rail","right-rail","split-panel"].includes(layout)?`${accent}0D`:"transparent",color:layout==="dark-rail"?"#ffffff":"#1e293b",padding:["left-rail","right-rail","split-panel","dark-rail"].includes(layout)?"24px 20px":0,borderRight:layout==="right-rail"?`1px solid ${accent}35`:0,borderLeft:layout==="left-rail"?`1px solid ${accent}35`:0,position:"relative",zIndex:1}}>{skillsBlock}{extras}</aside>;
             const header=<header style={{display:"flex",gap:18,alignItems:"center",borderBottom:`${designVariant%3===0?3:1}px ${designVariant%2===0?"solid":"double"} #dbe2ea`,padding:layout==="top-band"?`${26+(designVariant%4)*3}px ${30+(designVariant%3)*5}px`:layout==="centered"?"32px 24px":"20px 24px",background:layout==="top-band"?accent:theme.header,color:layout==="top-band"?"#fff":"#1e293b",flexDirection:layout==="centered"?"column":"row",textAlign:layout==="centered"||layout==="editorial"?"center":"left",justifyContent:layout==="centered"?"center":"flex-start",position:"relative",zIndex:1}}>{photoNode}<div style={{flex:1}}>{layout==="top-band"?<><h1 style={{fontSize:32,margin:"0 0 5px",color:"#fff"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:700,color:"#fff",marginBottom:7}}>{personal.title}</div><div style={{fontSize:10,color:"#fff"}}>{contact.join("  •  ")}</div></>:nameNode}</div></header>;
+            if(layout==="diagonal-banner") return <>
+              <header style={{position:"relative",padding:"34px 34px 42px",background:accent,color:"white",overflow:"hidden",zIndex:1}}>
+                <div style={{position:"absolute",right:-40,top:-82,width:"58%",height:240,background:theme.header,transform:"rotate(-17deg)",borderRadius:28,opacity:.95}}/>
+                <div style={{position:"relative",display:"flex",alignItems:"center",gap:22}}>{photoNode}<div><h1 style={{fontSize:31,margin:0,color:"white"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,letterSpacing:2,marginTop:6}}>{personal.title}</div><div style={{fontSize:10,marginTop:12,lineHeight:1.8}}>{contact.join("  •  ")}</div></div></div>
+              </header><div style={{padding:"26px 34px",display:"grid",gridTemplateColumns:"1.15fr .85fr",gap:28,position:"relative",zIndex:1}}><div>{summaryBlock}{experienceBlock}{projectsBlock}</div><div>{skillsBlock}{educationBlock}{extras}</div></div>
+            </>;
+            if(layout==="ocean-columns") return <>
+              <header style={{padding:"24px 30px",background:theme.header,borderBottom:`10px solid ${accent}`,display:"grid",gridTemplateColumns:"145px 1fr",gap:22,alignItems:"center",position:"relative",zIndex:1}}><div style={{background:accent,padding:7,borderRadius:"50%",width:140,height:140,display:"grid",placeItems:"center"}}>{photoNode||<b style={{color:"white",fontSize:42}}>{(personal.name||"Y").charAt(0)}</b>}</div><div><h1 style={{fontSize:32,margin:"0 0 5px",color:accent}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:800,letterSpacing:2}}>{personal.title}</div><p style={{fontSize:10,lineHeight:1.8,margin:"12px 0 0"}}>{contact.join("   |   ")}</p></div></header>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:0,position:"relative",zIndex:1}}><div style={{padding:"24px 26px",borderRight:`2px solid ${theme.header}`}}>{summaryBlock}{educationBlock}{skillsBlock}</div><div style={{padding:"24px 26px"}}>{experienceBlock}{projectsBlock}{extras}</div></div>
+            </>;
+            if(layout==="circle-crest") return <>
+              <header style={{textAlign:"center",padding:"30px 34px 24px",background:theme.header,borderBottom:`3px double ${accent}`,position:"relative",zIndex:1}}><div style={{width:132,height:132,borderRadius:"50%",padding:7,background:accent,margin:"0 auto 12px",display:"grid",placeItems:"center"}}>{photoNode||<span style={{fontSize:40,color:"white"}}>{(personal.name||"Y").charAt(0)}</span>}</div><h1 style={{fontFamily:"Georgia,serif",fontSize:30,margin:"0 0 4px",color:accent}}>{personal.name||"Your Name"}</h1><div style={{fontSize:12,letterSpacing:3,textTransform:"uppercase"}}>{personal.title}</div><div style={{fontSize:10,marginTop:12}}>{contact.join("   ·   ")}</div></header>
+              <div style={{padding:"24px 40px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:".8fr 1.2fr",gap:30}}><div>{skillsBlock}{educationBlock}{extras}</div><div>{experienceBlock}{projectsBlock}</div></div></div>
+            </>;
+            if(layout==="midnight-panel") return <>
+              <div style={{display:"grid",gridTemplateColumns:"31% 69%",minHeight:980,position:"relative",zIndex:1}}><aside style={{background:accent,color:"white",padding:"34px 22px"}}><div style={{textAlign:"center",marginBottom:28}}>{photoNode}<h1 style={{fontSize:23,color:"white",margin:"16px 0 5px"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:11,letterSpacing:1}}>{personal.title}</div></div><div style={{fontSize:10,lineHeight:2}}>{contact.map((c,i)=><div key={i}>{c}</div>)}</div><div style={{marginTop:25}}>{skillsBlock}</div>{educationBlock}{extras}</aside><main style={{padding:"38px 30px"}}>{summaryBlock}{experienceBlock}{projectsBlock}</main></div>
+            </>;
+            if(layout==="contact-cards") return <>
+              <header style={{padding:"30px 34px 20px",background:theme.header,borderTop:`12px solid ${accent}`,position:"relative",zIndex:1}}><div style={{display:"flex",alignItems:"center",gap:18}}>{photoNode}<div><h1 style={{fontSize:30,margin:"0 0 4px",color:accent}}>{personal.name||"Your Name"}</h1><div style={{fontWeight:700}}>{personal.title}</div></div></div><div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:9,marginTop:20}}>{contact.map((c,i)=><div key={i} style={{background:"white",border:`1px solid ${accent}44`,borderRadius:8,padding:"8px 10px",fontSize:10}}>{c}</div>)}</div></header>
+              <div style={{padding:"22px 34px",display:"grid",gridTemplateColumns:".9fr 1.1fr",gap:25,position:"relative",zIndex:1}}><div>{summaryBlock}{skillsBlock}{educationBlock}</div><div>{experienceBlock}{projectsBlock}{extras}</div></div>
+            </>;
+            if(layout==="blue-editorial") return <>
+              <header style={{padding:"40px 46px 26px",position:"relative",zIndex:1}}><div style={{fontSize:10,letterSpacing:4,color:accent,textTransform:"uppercase",marginBottom:18}}>Curriculum Vitae</div><div style={{display:"flex",justifyContent:"space-between",alignItems:"end",gap:20}}><div><h1 style={{fontFamily:"Georgia,serif",fontSize:38,lineHeight:1.05,margin:0,color:"#111827"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:13,color:accent,marginTop:10}}>{personal.title}</div></div>{photoNode}</div><div style={{height:1,background:accent,marginTop:22}}/><div style={{fontSize:10,marginTop:10}}>{contact.join("     /     ")}</div></header>
+              <div style={{padding:"10px 46px 34px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1.3fr .7fr",gap:30}}><div>{experienceBlock}{educationBlock}{projectsBlock}</div><div>{skillsBlock}{extras}</div></div></div>
+            </>;
+            if(layout==="photo-rail") return <>
+              <div style={{display:"grid",gridTemplateColumns:"36% 64%",minHeight:980,position:"relative",zIndex:1}}><aside style={{background:theme.header,padding:"30px 22px",borderRight:`7px solid ${accent}`}}><div style={{textAlign:"center",marginBottom:22}}>{photoNode}<h1 style={{fontSize:22,color:accent,margin:"14px 0 4px"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:11,fontWeight:700}}>{personal.title}</div></div><section>{sectionTitle("Contact")}<div style={{fontSize:10,lineHeight:2}}>{contact.map((c,i)=><div key={i}>{c}</div>)}</div></section>{skillsBlock}{educationBlock}{extras}</aside><main style={{padding:"34px 30px"}}>{summaryBlock}{experienceBlock}{projectsBlock}</main></div>
+            </>;
+            if(layout==="coastal-timeline") return <>
+              <header style={{padding:"28px 34px",background:accent,color:"white",display:"flex",alignItems:"center",gap:20,position:"relative",zIndex:1}}>{photoNode}<div><h1 style={{fontSize:30,color:"white",margin:"0 0 5px"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:13,fontWeight:700}}>{personal.title}</div><div style={{fontSize:10,marginTop:9,lineHeight:1.7}}>{contact.join("  •  ")}</div></div></header>
+              <div style={{padding:"24px 38px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{borderLeft:`3px solid ${accent}`,paddingLeft:22,marginLeft:8}}><div style={{position:"relative"}}><span style={{position:"absolute",left:-31,top:3,width:14,height:14,borderRadius:"50%",background:accent,border:"3px solid white",boxShadow:`0 0 0 2px ${accent}`}}/>{experienceBlock}</div><div style={{position:"relative"}}><span style={{position:"absolute",left:-31,top:3,width:14,height:14,borderRadius:"50%",background:accent,border:"3px solid white",boxShadow:`0 0 0 2px ${accent}`}}/>{educationBlock}</div></div><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginTop:18}}>{skillsBlock}{projectsBlock}</div>{extras}</div>
+            </>;
+            if(layout==="three-column") return <>
+              <header style={{padding:"28px 32px",background:theme.header,borderBottom:`6px solid ${accent}`,display:"flex",alignItems:"center",gap:20,position:"relative",zIndex:1}}>{photoNode}<div><h1 style={{fontSize:30,color:accent,margin:"0 0 4px"}}>{personal.name||"Your Name"}</h1><div style={{fontWeight:700}}>{personal.title}</div><div style={{fontSize:10,marginTop:10}}>{contact.join("   •   ")}</div></div></header>
+              <div style={{padding:"22px 22px",display:"grid",gridTemplateColumns:".9fr 1.2fr .9fr",gap:18,position:"relative",zIndex:1}}><aside style={{paddingRight:12,borderRight:`1px solid ${theme.header}`}}>{skillsBlock}{educationBlock}</aside><main>{summaryBlock}{experienceBlock}</main><aside style={{paddingLeft:10,borderLeft:`1px solid ${theme.header}`}}>{projectsBlock}{extras}</aside></div>
+            </>;
+            if(layout==="signature-space") return <>
+              <header style={{padding:"46px 48px 30px",borderBottom:`1px solid ${accent}`,position:"relative",zIndex:1}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:24}}><div><div style={{fontSize:10,letterSpacing:3,color:accent,textTransform:"uppercase"}}>Professional Profile</div><h1 style={{fontFamily:"Georgia,serif",fontSize:36,fontWeight:400,margin:"14px 0 6px"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:13}}>{personal.title}</div></div>{photoNode}</div><div style={{fontSize:10,marginTop:24,lineHeight:2}}>{contact.join("     |     ")}</div></header>
+              <div style={{padding:"28px 48px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1.15fr .85fr",gap:34}}><div>{experienceBlock}{projectsBlock}</div><div>{educationBlock}{skillsBlock}{extras}</div></div></div>
+            </>;
             if(layout==="ocean-wave") return <>
               <div style={{height:designVariant%3===0?184:designVariant%3===1?170:160,position:"relative",background:`linear-gradient(125deg,${accent} 0%,${accent} 52%,${theme.header} 145%)`,overflow:"visible",zIndex:1}}>
                 <svg viewBox="0 0 794 190" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}} aria-hidden="true">
