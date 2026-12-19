@@ -1936,6 +1936,26 @@ function PdfEditorTool({t,back}) {
       const rawWidth = Math.abs(Number(it.width||value.length*(rawHeight||12)*.52))*vp.scale;
       const width = Math.min(420,Math.max(18,rawWidth),Math.max(18,vp.width-Math.max(0,x)-2));
       const top = Math.max(0,yBaseline-height*0.9);
+      // Sample the rendered page around the text, so edited text can blend with
+      // the real page background instead of always painting a white correction box.
+      let backgroundColor="#ffffff";
+      try {
+        const canvas=canvasRef.current,ctx=canvas?.getContext("2d",{willReadFrequently:true});
+        if(ctx){
+          const points=[[x-3,top-3],[x+width+3,top-3],[x-3,top+height+3],[x+width+3,top+height+3],[x+width/2,top-4],[x+width/2,top+height+4]];
+          const samples=[];
+          for(const [sx,sy] of points){
+            const ix=Math.max(0,Math.min(canvas.width-1,Math.round(sx)));
+            const iy=Math.max(0,Math.min(canvas.height-1,Math.round(sy)));
+            const d=ctx.getImageData(ix,iy,1,1).data;
+            if(d[3]>0)samples.push([d[0],d[1],d[2]]);
+          }
+          if(samples.length){
+            const channel=n=>samples.map(v=>v[n]).sort((a,b)=>a-b)[Math.floor(samples.length/2)];
+            backgroundColor="#"+[channel(0),channel(1),channel(2)].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+          }
+        }
+      } catch {}
       const textStyle = (tc.styles || {})[it.fontName] || {};
       list.push({
         id:String(page)+":"+String(i),
@@ -1950,6 +1970,7 @@ function PdfEditorTool({t,back}) {
         pdfY:Number(tr[5]||0),
         pdfWidth:Math.max(10,Number(it.width||value.length*height*.52)),
         pdfHeight:Math.max(8,Math.abs(Number(tr[3]||height/vp.scale))),
+        backgroundColor,
         page,
         source:'pdf'
       });
@@ -2150,7 +2171,9 @@ function PdfEditorTool({t,back}) {
         const size=Math.max(7,Math.min(96,Number(style.fontSize)||item.pdfHeight));
         const drawFont = await getDrawFont(item,style);
         const coverW=Math.max(item.pdfWidth, drawFont.widthOfTextAtSize(item.text,size)+4);
-        pg.drawRectangle({x:px-1,y:py-size*0.18,width:coverW+3,height:size*1.25,color:rgb(1,1,1),opacity:1,borderWidth:0});
+        const bg=String(item.backgroundColor||"#ffffff").replace("#","");
+        const br=parseInt(bg.slice(0,2)||"ff",16)/255, bgc=parseInt(bg.slice(2,4)||"ff",16)/255, bb=parseInt(bg.slice(4,6)||"ff",16)/255;
+        pg.drawRectangle({x:px-1,y:py-size*0.18,width:coverW+3,height:size*1.25,color:rgb(br,bgc,bb),opacity:1,borderWidth:0});
         if(replacement) {
           const hex=String(style.textColor||'#111827').replace('#','');
           const rr=parseInt(hex.slice(0,2)||'11',16)/255, gg=parseInt(hex.slice(2,4)||'18',16)/255, bb=parseInt(hex.slice(4,6)||'27',16)/255;
@@ -2233,7 +2256,7 @@ function PdfEditorTool({t,back}) {
             const value=edits[item.id] ?? item.text;
             const isSelected=selected?.id===item.id;
             return <div key={item.id} className="textEditItem" style={{left:item.x,top:item.y,width:Math.max(12,item.width),height:Math.max(12,item.height)}} onClick={e=>{e.stopPropagation();selectItem(item)}}>
-              {isSelected && editing ? <input ref={editInputRef} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();applyChanges()}if(e.key==='Escape'){e.preventDefault();cancelDraft()}}} className="inlinePdfInput" style={{fontSize:Number(fontSize)||14,fontWeight:bold?'700':'400',fontStyle:italic?'italic':'normal',textDecoration:underline?'underline':'none',color:textColor,width:Math.min(Math.max(64,item.width+12),Math.max(64,viewport.width-item.x-8),360),height:Math.min(54,Math.max(24,(Number(fontSize)||14)+10))}} /> : edits[item.id] ? <div className="editedPreviewText" style={{fontSize:Number(editStyles[item.id]?.fontSize)||Math.max(9,Math.round(item.height*.72)),fontWeight:editStyles[item.id]?.bold?'700':'400',fontStyle:editStyles[item.id]?.italic?'italic':'normal',textDecoration:editStyles[item.id]?.underline?'underline':'none',color:editStyles[item.id]?.textColor||'#111827',minHeight:Math.max(12,item.height),minWidth:Math.max(12,item.width),background:'#fff',border:'1px solid rgba(108,76,245,.45)',borderRadius:3,padding:'1px 2px',whiteSpace:'nowrap',overflow:'visible'}}>{value}</div> : <button type="button" className={isSelected?'textHotspot selected':'textHotspot'}>{value}</button>}
+              {isSelected && editing ? <input ref={editInputRef} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();applyChanges()}if(e.key==='Escape'){e.preventDefault();cancelDraft()}}} className="inlinePdfInput" style={{fontSize:Number(fontSize)||14,fontWeight:bold?'700':'400',fontStyle:italic?'italic':'normal',textDecoration:underline?'underline':'none',color:textColor,width:Math.min(Math.max(64,item.width+12),Math.max(64,viewport.width-item.x-8),360),height:Math.min(54,Math.max(24,(Number(fontSize)||14)+10))}} /> : edits[item.id] ? <div className="editedPreviewText" style={{fontSize:Number(editStyles[item.id]?.fontSize)||Math.max(9,Math.round(item.height*.72)),fontWeight:editStyles[item.id]?.bold?'700':'400',fontStyle:editStyles[item.id]?.italic?'italic':'normal',textDecoration:editStyles[item.id]?.underline?'underline':'none',color:editStyles[item.id]?.textColor||'#111827',minHeight:Math.max(12,item.height),minWidth:Math.max(12,item.width),background:item.backgroundColor||'#fff',border:'none',borderRadius:0,padding:'0',whiteSpace:'nowrap',overflow:'visible'}}>{value}</div> : <button type="button" className={isSelected?'textHotspot selected':'textHotspot'}>{value}</button>}
             </div>
           })}
         </div>}
