@@ -1413,7 +1413,8 @@ function CVMaker({back}) {
     "Arctic Aurora","Glacier Executive","Polar Editorial","Tidal Signature","Blue Lagoon Pro",
     "Nordic Wave","Ocean Crest Elite","Aqua Horizon","Deep Sea Modern","Coastal Luxe",
     "Marine Atlas","Frostline Corporate","Pacific Portfolio","Azure Monogram","Tidepool Creative",
-    "Atlantic Timeline","Iceberg Minimal","Coral Reef Studio","Northstar Leadership"
+    "Atlantic Timeline","Iceberg Minimal","Coral Reef Studio","Northstar Leadership",
+    "Pacific Wave Signature","Lagoon Wave Modern","Azure Wave Executive","Tidal Wave Editorial","Coastal Wave Portfolio"
   ];
   const themes = {
     "Classic Blue":{accent:"#2563eb",layout:"classic",font:"Arial",header:"#eff6ff"},
@@ -1516,6 +1517,11 @@ function CVMaker({back}) {
     "Iceberg Minimal":{accent:"#475569",layout:"profile-card",font:"Arial",header:"#f8fafc",variant:98},
     "Coral Reef Studio":{accent:"#be123c",layout:"top-left",font:"Arial",header:"#fff1f2",variant:99},
     "Northstar Leadership":{accent:"#4338ca",layout:"minimal-lines",font:"Georgia",header:"#eef2ff",variant:100},
+    "Pacific Wave Signature":{accent:"#075985",layout:"ocean-wave",font:"Georgia",header:"#e0f2fe",variant:101},
+    "Lagoon Wave Modern":{accent:"#0f766e",layout:"ocean-wave",font:"Arial",header:"#ccfbf1",variant:102},
+    "Azure Wave Executive":{accent:"#1d4ed8",layout:"ocean-wave",font:"Arial",header:"#dbeafe",variant:103},
+    "Tidal Wave Editorial":{accent:"#155e75",layout:"ocean-wave",font:"Georgia",header:"#cffafe",variant:104},
+    "Coastal Wave Portfolio":{accent:"#0e7490",layout:"ocean-wave",font:"Arial",header:"#ecfeff",variant:105},
 
   };
   const [template,setTemplate]=useState("Classic Blue");
@@ -2161,59 +2167,83 @@ function PdfEditorTool({t,back}) {
   };
 
   const downloadEdited = async (editsOverride = edits, stylesOverride = editStyles) => {
-    if(!file) return;
-    setBusy(true); setStatus('Creating edited PDF…');
+    if(!file || !pdfDoc) return;
+    setBusy(true); setStatus('Preparing edited PDF pages…');
     try {
       const {PDFDocument,StandardFonts,rgb}=await loadLib('pdf-lib');
-      const doc=await PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true,updateMetadata:false});
-      const fontCache = new Map();
-      const getDrawFont = async (item, style) => {
-        const hint = (String(item.fontName||"")+" "+String(item.fontFamily||"")).toLowerCase();
-        const family = /times|serif|georgia|cambria|garamond/.test(hint) ? "Times" :
-          /courier|mono|console/.test(hint) ? "Courier" : "Helvetica";
-        const face = style.bold && style.italic ? "BoldOblique" :
-          style.bold ? "Bold" : style.italic ? "Oblique" : "Regular";
-        const key = family+face;
-        if(!fontCache.has(key)) {
-          const names = family==="Times"
-            ? {Regular:StandardFonts.TimesRoman,Bold:StandardFonts.TimesRomanBold,Oblique:StandardFonts.TimesRomanItalic,BoldOblique:StandardFonts.TimesRomanBoldItalic}
-            : family==="Courier"
-            ? {Regular:StandardFonts.Courier,Bold:StandardFonts.CourierBold,Oblique:StandardFonts.CourierOblique,BoldOblique:StandardFonts.CourierBoldOblique}
-            : {Regular:StandardFonts.Helvetica,Bold:StandardFonts.HelveticaBold,Oblique:StandardFonts.HelveticaOblique,BoldOblique:StandardFonts.HelveticaBoldOblique};
-          fontCache.set(key, await doc.embedFont(names[face]));
+      const sourceDoc=await PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true,updateMetadata:false});
+      const output=await PDFDocument.create();
+      const fontCache=new Map();
+      const getDrawFont=async(item,style)=>{
+        const hint=(String(item.fontName||"")+" "+String(item.fontFamily||"")).toLowerCase();
+        const family=/times|serif|georgia|cambria|garamond/.test(hint)?"Times":/courier|mono|console/.test(hint)?"Courier":"Helvetica";
+        const face=style.bold&&style.italic?"BoldOblique":style.bold?"Bold":style.italic?"Oblique":"Regular";
+        const key=family+face;
+        if(!fontCache.has(key)){
+          const names=family==="Times"
+            ?{Regular:StandardFonts.TimesRoman,Bold:StandardFonts.TimesRomanBold,Oblique:StandardFonts.TimesRomanItalic,BoldOblique:StandardFonts.TimesRomanBoldItalic}
+            :family==="Courier"
+            ?{Regular:StandardFonts.Courier,Bold:StandardFonts.CourierBold,Oblique:StandardFonts.CourierOblique,BoldOblique:StandardFonts.CourierBoldOblique}
+            :{Regular:StandardFonts.Helvetica,Bold:StandardFonts.HelveticaBold,Oblique:StandardFonts.HelveticaOblique,BoldOblique:StandardFonts.HelveticaBoldOblique};
+          fontCache.set(key,await output.embedFont(names[face]));
         }
         return fontCache.get(key);
       };
-      const pdfPages=doc.getPages();
-      for(const item of Object.values(allItems)){
-        if(!Object.prototype.hasOwnProperty.call(editsOverride,item.id)) continue;
-        const replacement=String(editsOverride[item.id] ?? '');
-        const style=stylesOverride[item.id] || {};
-        const pg=pdfPages[Math.max(0,item.page-1)];
-        const px=item.pdfX;
-        const py=item.pdfY;
-        const size=Math.max(7,Math.min(96,Number(style.fontSize)||item.pdfHeight));
-        const drawFont = await getDrawFont(item,style);
-        const coverW=Math.max(item.pdfWidth, drawFont.widthOfTextAtSize(item.text,size)+4);
-        const bg=String(item.backgroundColor||"#ffffff").replace("#","");
-        const br=parseInt(bg.slice(0,2)||"ff",16)/255, bgc=parseInt(bg.slice(2,4)||"ff",16)/255, bb=parseInt(bg.slice(4,6)||"ff",16)/255;
-        pg.drawRectangle({x:px-1,y:py-size*0.18,width:coverW+3,height:size*1.25,color:rgb(br,bgc,bb),opacity:1,borderWidth:0});
-        if(replacement) {
-          const hex=String(style.textColor||'#111827').replace('#','');
-          const rr=parseInt(hex.slice(0,2)||'11',16)/255, gg=parseInt(hex.slice(2,4)||'18',16)/255, bb=parseInt(hex.slice(4,6)||'27',16)/255;
-          pg.drawText(replacement,{x:px,y:py-size*0.05,size,color:rgb(rr,gg,bb),font:drawFont});
-          if(style.underline){
-            const uw=Math.max(8,drawFont.widthOfTextAtSize(replacement,size));
-            pg.drawLine({start:{x:px,y:py-size*0.22},end:{x:px+uw,y:py-size*0.22},thickness:Math.max(0.5,size/14),color:rgb(rr,gg,bb)});
+      const pageCount=sourceDoc.getPageCount();
+      for(let pageIndex=0;pageIndex<pageCount;pageIndex++){
+        const pageNumber=pageIndex+1;
+        const pageEdits=Object.values(allItems).filter(item=>item.page===pageNumber&&Object.prototype.hasOwnProperty.call(editsOverride,item.id));
+        if(!pageEdits.length){
+          const [copied]=await output.copyPages(sourceDoc,[pageIndex]);
+          output.addPage(copied);
+          continue;
+        }
+        setStatus('Rebuilding edited page '+pageNumber+' of '+pageCount+'…');
+        const sourcePage=await pdfDoc.getPage(pageNumber);
+        const viewport=sourcePage.getViewport({scale:2});
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.ceil(viewport.width); canvas.height=Math.ceil(viewport.height);
+        const ctx=canvas.getContext('2d',{alpha:false});
+        if(!ctx) throw new Error('Could not prepare the PDF page image.');
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        await sourcePage.render({canvasContext:ctx,viewport}).promise;
+        const pngBlob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('Could not render the edited page.')),'image/png'));
+        const pngBytes=new Uint8Array(await pngBlob.arrayBuffer());
+        const pageSize=sourceDoc.getPages()[pageIndex];
+        const pageWidth=pageSize.getWidth(),pageHeight=pageSize.getHeight();
+        const outPage=output.addPage([pageWidth,pageHeight]);
+        const pageImage=await output.embedPng(pngBytes);
+        outPage.drawImage(pageImage,{x:0,y:0,width:pageWidth,height:pageHeight});
+        for(const item of pageEdits){
+          const replacement=String(editsOverride[item.id]??'');
+          const style=stylesOverride[item.id]||{};
+          const px=Number(item.pdfX)||0,py=Number(item.pdfY)||0;
+          const size=Math.max(7,Math.min(96,Number(style.fontSize)||Number(item.pdfHeight)||12));
+          const drawFont=await getDrawFont(item,style);
+          const coverW=Math.max(8,Number(item.pdfWidth)||drawFont.widthOfTextAtSize(item.text,size));
+          const hex=String(item.backgroundColor||'#ffffff').replace('#','');
+          const channel=n=>Math.max(0,Math.min(255,parseInt(hex.slice(n,n+2)||'ff',16)))/255;
+          const bgColor=rgb(channel(0),channel(2),channel(4));
+          const baseH=Math.max(8,Number(item.pdfHeight)||size);
+          outPage.drawRectangle({x:px-1,y:py-baseH*.32,width:coverW+3,height:baseH*1.42,color:bgColor,opacity:1,borderWidth:0});
+          if(replacement){
+            const textHex=String(style.textColor||'#111827').replace('#','');
+            const tc=n=>Math.max(0,Math.min(255,parseInt(textHex.slice(n,n+2)||'11',16)))/255;
+            outPage.drawText(replacement,{x:px,y:py-size*.05,size,color:rgb(tc(0),tc(2),tc(4)),font:drawFont});
+            if(style.underline){
+              const uw=Math.max(8,drawFont.widthOfTextAtSize(replacement,size));
+              outPage.drawLine({start:{x:px,y:py-baseH*.22},end:{x:px+uw,y:py-baseH*.22},thickness:Math.max(.5,size/14),color:rgb(tc(0),tc(2),tc(4))});
+            }
           }
         }
+        canvas.width=1;canvas.height=1;
       }
-      const bytes=await doc.save();
-      const safeBytes = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-      const pdfBlob = new Blob([new Uint8Array(safeBytes)],{type:'application/pdf'}); downloadBlob(pdfBlob,file.name.replace(/\.pdf$/i,'')+'-edited.pdf');
-      setStatus('Edited PDF downloaded successfully.');
-    } catch(e) { setStatus(`Could not create edited PDF: ${e?.message||String(e)}`); }
-    finally { setBusy(false); }
+      const bytes=await output.save();
+      const pdfBlob=new Blob([bytes],{type:'application/pdf'});
+      downloadBlob(pdfBlob,file.name.replace(/\.pdf$/i,'')+'-edited.pdf');
+      setStatus('Edited PDF downloaded. Edited pages have been flattened to prevent the original text from appearing underneath.');
+    }catch(e){setStatus(`Could not create edited PDF: ${e?.message||String(e)}`);}
+    finally{setBusy(false);}
   };
 
   const reset=()=>{setFile(null);setPdfDoc(null);setItems([]);setAllItems({});setEdits({});setEditStyles({});setSelected(null);setEditing(false);setDraft('');setHasApplied(false);setFontSize(16);setBold(false);setItalic(false);setUnderline(false);setTextColor('#111827');setViewport({width:0,height:0});setPage(1);setScale(1);setStatus('');if(uploadRef.current)uploadRef.current.value='';};
