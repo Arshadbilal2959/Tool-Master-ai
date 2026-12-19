@@ -2036,12 +2036,21 @@ function PdfEditorTool({t,back}) {
     requestAnimationFrame(()=>editInputRef.current?.focus());
   };
 
-  const saveCurrentEdit = (message='Text change prepared. Press Apply Changes, then Download PDF.') => {
+  const stageCurrentDraft = () => {
+    if(!selected || !editing) return;
+    setEdits(prev=>({...prev,[selected.id]:draft}));
+    setEditStyles(prev=>({...prev,[selected.id]:{
+      fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
+      bold,italic,underline,textColor
+    }}));
+    setEditing(false);
+  };
+
+  const saveCurrentEdit = (message='Text change prepared. Press Apply All Changes once when finished.') => {
     if(!selected) return false;
     setEdits(prev=>({...prev,[selected.id]:draft}));
     setEditStyles(prev=>({...prev,[selected.id]:{fontSize:Number(fontSize)||16,bold,italic,underline,textColor}}));
     setEditing(false);
-    setHasApplied(true);
     setStatus(message);
     return true;
   };
@@ -2155,7 +2164,7 @@ function PdfEditorTool({t,back}) {
   };
 
   const reset=()=>{setFile(null);setPdfDoc(null);setItems([]);setAllItems({});setEdits({});setEditStyles({});setSelected(null);setEditing(false);setDraft('');setHasApplied(false);setFontSize(16);setBold(false);setItalic(false);setUnderline(false);setTextColor('#111827');setViewport({width:0,height:0});setPage(1);setScale(1);setStatus('');if(uploadRef.current)uploadRef.current.value='';};
-  const changeScale=v=>setScale(Math.max(.6,Math.min(2,Number(v)||1)));
+  const changeScale=v=>{stageCurrentDraft();setScale(Math.max(.6,Math.min(2,Number(v)||1)));};
 
   if(!file) return <Shell back={back} t={['Edit & Sign PDF','PDF Tools','Edit existing PDF text by clicking directly on the text. Add text, images, links, annotations and signatures.','']} status={status}>
     <div className="pdfEmptyState" onClick={()=>uploadRef.current?.click()}>
@@ -2177,7 +2186,7 @@ function PdfEditorTool({t,back}) {
         ['edit','Edit Text',FileText],['add-text','Add Text',FileText],['image','Add Image',ImageIcon],['link','Create Link',ExternalLink],['annotate','Annotate',Eye],['sign','Sign',Printer],['forms','Fill Forms',CheckCircle2]
       ].map(([v,l,I])=><button type="button" key={v} className={active===v?'pdfAction active':'pdfAction'} onClick={()=>setActive(v)}><I size={18}/><span>{l}</span></button>)}<div className="spacer"/><button type="button" className="pdfAction dangerAction" onClick={reset}><Trash2 size={18}/><span>Clear</span></button></div>
 
-      <div className="pdfControlBar"><div className="pageControl"><span>Page:</span><input type="number" min="1" max={pdfDoc?.numPages||1} value={page} onChange={e=>setPage(Math.max(1,Math.min(pdfDoc?.numPages||1,Number(e.target.value)||1)))}/><span>/ {pdfDoc?.numPages||1}</span></div><div className="zoomControl"><button type="button" className="iconBtn" onClick={()=>changeScale(scale-.1)}>−</button><select value={String(Math.round(scale*100))} onChange={e=>changeScale(Number(e.target.value)/100)}><option value="75">75%</option><option value="90">90%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select><button type="button" className="iconBtn" onClick={()=>changeScale(scale+.1)}>+</button></div></div>
+      <div className="pdfControlBar"><div className="pageControl"><span>Page:</span><input type="number" min="1" max={pdfDoc?.numPages||1} value={page} onChange={e=>{stageCurrentDraft();setPage(Math.max(1,Math.min(pdfDoc?.numPages||1,Number(e.target.value)||1)));}}/><span>/ {pdfDoc?.numPages||1}</span></div><div className="zoomControl"><button type="button" className="iconBtn" onClick={()=>changeScale(scale-.1)}>−</button><select value={String(Math.round(scale*100))} onChange={e=>changeScale(Number(e.target.value)/100)}><option value="75">75%</option><option value="90">90%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select><button type="button" className="iconBtn" onClick={()=>changeScale(scale+.1)}>+</button></div></div>
 
       <div className="pdfWorkspace"><aside className="pdfToolsPanel">
         {active==='edit' ? <>
