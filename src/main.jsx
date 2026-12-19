@@ -1405,7 +1405,11 @@ function CVMaker({back}) {
     "Global Mobility","European Classic","Modern Graphite","Oceanic Professional","Emerald Leadership",
     "Premium Consultant","Digital Marketer","Cloud Architect","Public Sector Pro","Luxury Editorial","Ocean Wave Graphic",
     "Arctic Tide","Turquoise Current","Midnight Coast","Azure Horizon","Teal Crest",
-    "Sapphire Flow","Coral Bay","Emerald Shore","Silver Surf","Royal Blue Wave"
+    "Sapphire Flow","Coral Bay","Emerald Shore","Silver Surf","Royal Blue Wave",
+    "Nordic Minimal","Vertex Executive","Atlas Consultant","Monogram Classic","Gridline Analyst",
+    "Cobalt Modern","Rosewood Editorial","Studio Portfolio","Summit Leadership","Metro Professional",
+    "Aurora Creative","Graphite Timeline","Harbor Two-Column","Pinnacle Corporate","Luxe Serif",
+    "Nova Technology","Terra Healthcare","Prism Marketing","Crescent Academic","Elevate Manager"
   ];
   const themes = {
     "Classic Blue":{accent:"#2563eb",layout:"classic",font:"Arial",header:"#eff6ff"},
@@ -1468,7 +1472,27 @@ function CVMaker({back}) {
     "Coral Bay":{accent:"#be5360",layout:"photo-rail",font:"Arial",header:"#fff1f2",variant:38},
     "Emerald Shore":{accent:"#047857",layout:"coastal-timeline",font:"Arial",header:"#ecfdf5",variant:39},
     "Silver Surf":{accent:"#475569",layout:"three-column",font:"Arial",header:"#f1f5f9",variant:40},
-    "Royal Blue Wave":{accent:"#1e3a8a",layout:"signature-space",font:"Georgia",header:"#eff6ff",variant:41}
+    "Royal Blue Wave":{accent:"#1e3a8a",layout:"signature-space",font:"Georgia",header:"#eff6ff",variant:41},
+    "Nordic Minimal":{accent:"#334155",layout:"minimal-lines",font:"Arial",header:"#f8fafc",variant:42},
+    "Vertex Executive":{accent:"#172554",layout:"dark-rail",font:"Georgia",header:"#e0e7ff",variant:43},
+    "Atlas Consultant":{accent:"#0f766e",layout:"left-rail",font:"Arial",header:"#ccfbf1",variant:44},
+    "Monogram Classic":{accent:"#7c2d12",layout:"circle-crest",font:"Georgia",header:"#fff7ed",variant:45},
+    "Gridline Analyst":{accent:"#0369a1",layout:"three-column",font:"Arial",header:"#e0f2fe",variant:46},
+    "Cobalt Modern":{accent:"#1d4ed8",layout:"split-header",font:"Arial",header:"#dbeafe",variant:47},
+    "Rosewood Editorial":{accent:"#9f1239",layout:"blue-editorial",font:"Georgia",header:"#fff1f2",variant:48},
+    "Studio Portfolio":{accent:"#6d28d9",layout:"portfolio",font:"Arial",header:"#f5f3ff",variant:49},
+    "Summit Leadership":{accent:"#065f46",layout:"coastal-timeline",font:"Georgia",header:"#ecfdf5",variant:50},
+    "Metro Professional":{accent:"#475569",layout:"contact-cards",font:"Arial",header:"#f1f5f9",variant:51},
+    "Aurora Creative":{accent:"#a21caf",layout:"diagonal-banner",font:"Arial",header:"#fae8ff",variant:52},
+    "Graphite Timeline":{accent:"#27272a",layout:"timeline",font:"Arial",header:"#f4f4f5",variant:53},
+    "Harbor Two-Column":{accent:"#155e75",layout:"ocean-columns",font:"Arial",header:"#cffafe",variant:54},
+    "Pinnacle Corporate":{accent:"#1e40af",layout:"top-band",font:"Arial",header:"#dbeafe",variant:55},
+    "Luxe Serif":{accent:"#854d0e",layout:"signature-space",font:"Georgia",header:"#fefce8",variant:56},
+    "Nova Technology":{accent:"#0f766e",layout:"midnight-panel",font:"Arial",header:"#ccfbf1",variant:57},
+    "Terra Healthcare":{accent:"#0e7490",layout:"photo-rail",font:"Arial",header:"#ecfeff",variant:58},
+    "Prism Marketing":{accent:"#be123c",layout:"centered",font:"Arial",header:"#ffe4e6",variant:59},
+    "Crescent Academic":{accent:"#4338ca",layout:"editorial",font:"Georgia",header:"#eef2ff",variant:60},
+    "Elevate Manager":{accent:"#166534",layout:"split-panel",font:"Arial",header:"#dcfce7",variant:61}
   };
   const [template,setTemplate]=useState("Classic Blue");
   const [accentOverride,setAccentOverride]=useState("");
@@ -1523,7 +1547,11 @@ function CVMaker({back}) {
     }
   };
   const layout=theme.layout;
-  const designVariant=theme.variant||0;
+  // Use the actual template position so every one of the 81 templates receives
+  // its own header/body composition, not merely a different accent colour.
+  const designVariant=Math.max(0,templateNames.indexOf(template));
+  const headerMode=designVariant%9;
+  const bodyMode=Math.floor(designVariant/9);
   const railWidth=designVariant%3===0?184:designVariant%3===1?204:224;
   const articleStyle={
     fontFamily:theme.font,color:"#1e293b",fontSize:11,lineHeight:1.45,position:"relative",
@@ -1542,7 +1570,7 @@ function CVMaker({back}) {
     justifyContent:layout==="executive"||layout==="serif"?"center":"flex-start"
   };
   const contentStyle={padding:layout==="sidebar"?"0 34px 34px":18,position:"relative",zIndex:1};
-  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 61 professional designs and PDF export.",""]} status={status}>
+  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 81 professional designs and PDF export.",""]} status={status}>
     <style>{`
       .cv-maker-layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start;max-width:1400px;margin:0 auto}
       .cv-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -1563,8 +1591,8 @@ function CVMaker({back}) {
     `}</style>
     <div className="cv-maker-layout">
       <div className="panel no-print" style={{padding:18,maxHeight:"82vh",overflowY:"auto"}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">61 templates</span></div>
-        <p className="muted" style={{fontSize:13}}>Choose from 51 CV designs inspired by modern professional resumes: photo banners, dark sidebars, split headers, profile cards, editorial layouts, timelines and clean ATS formats.</p>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">81 templates</span></div>
+        <p className="muted" style={{fontSize:13}}>Choose from 81 professional CV designs, including 20 additional modern layout and colour variations for executive, creative, technical, academic and healthcare roles.</p>
         <h3>Choose a CV template</h3>
         <div className="cv-template-grid">{templateNames.map((n,i)=><button key={n} className={`cv-template-btn ${template===n?"active":""}`} onClick={()=>{setTemplate(n);setAccentOverride("");}}><b>{String(i+1).padStart(2,"0")}. {n}</b><small>{themes[n].layout.replaceAll("-"," ").toUpperCase()} · {themes[n].font}</small></button>)}</div>
         <label style={{display:"block",fontSize:12,fontWeight:700,marginTop:12}}>Custom accent colour<input aria-label="Accent colour" type="color" value={accent} onChange={e=>setAccentOverride(e.target.value)} style={{display:"block",width:70,height:38,marginTop:5}}/></label>
@@ -1604,6 +1632,29 @@ function CVMaker({back}) {
             const main=<div style={{position:"relative",zIndex:1}}>{summaryBlock}{experienceBlock}{educationBlock}{projectsBlock}{layout==="minimal-lines"?extras:null}</div>;
             const side=<aside style={{background:layout==="dark-rail"?"#111827":["left-rail","right-rail","split-panel"].includes(layout)?`${accent}0D`:"transparent",color:layout==="dark-rail"?"#ffffff":"#1e293b",padding:["left-rail","right-rail","split-panel","dark-rail"].includes(layout)?"24px 20px":0,borderRight:layout==="right-rail"?`1px solid ${accent}35`:0,borderLeft:layout==="left-rail"?`1px solid ${accent}35`:0,position:"relative",zIndex:1}}>{skillsBlock}{extras}</aside>;
             const header=<header style={{display:"flex",gap:18,alignItems:"center",borderBottom:`${designVariant%3===0?3:1}px ${designVariant%2===0?"solid":"double"} #dbe2ea`,padding:layout==="top-band"?`${26+(designVariant%4)*3}px ${30+(designVariant%3)*5}px`:layout==="centered"?"32px 24px":"20px 24px",background:layout==="top-band"?accent:theme.header,color:layout==="top-band"?"#fff":"#1e293b",flexDirection:layout==="centered"?"column":"row",textAlign:layout==="centered"||layout==="editorial"?"center":"left",justifyContent:layout==="centered"?"center":"flex-start",position:"relative",zIndex:1}}>{photoNode}<div style={{flex:1}}>{layout==="top-band"?<><h1 style={{fontSize:32,margin:"0 0 5px",color:"#fff"}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:700,color:"#fff",marginBottom:7}}>{personal.title}</div><div style={{fontSize:10,color:"#fff"}}>{contact.join("  •  ")}</div></>:nameNode}</div></header>;
+            const distinctHeaders = [
+              <header style={{display:"flex",alignItems:"center",gap:22,padding:"28px 34px",background:theme.header,borderBottom:`7px solid ${accent}`,position:"relative",zIndex:1}}>{photoNode}<div style={{flex:1}}>{nameNode}</div></header>,
+              <header style={{textAlign:"center",padding:"34px 42px",background:theme.header,borderBottom:`3px double ${accent}`,position:"relative",zIndex:1}}>{photoNode}<div style={{marginTop:10}}>{nameNode}</div></header>,
+              <header style={{display:"grid",gridTemplateColumns:"1fr auto",alignItems:"center",gap:20,padding:"30px 38px",background:accent,color:"#fff",position:"relative",zIndex:1}}><div><h1 style={{fontSize:34,color:"#fff",margin:"0 0 6px"}}>{personal.name||"Your Name"}</h1><div style={{fontWeight:800}}>{personal.title}</div><div style={{fontSize:10,marginTop:12,lineHeight:1.8}}>{contact.join("  •  ")}</div></div>{photoNode&&<div style={{padding:5,border:"2px solid #ffffff99",borderRadius:"50%"}}>{photoNode}</div>}</header>,
+              <header style={{display:"grid",gridTemplateColumns:"auto 1fr",gap:22,alignItems:"center",padding:"24px 32px",background:theme.header,borderLeft:`16px solid ${accent}`,position:"relative",zIndex:1}}>{photoNode}<div>{nameNode}</div></header>,
+              <header style={{padding:"32px 38px",background:`linear-gradient(115deg,${accent},${accent}dd 55%,${theme.header})`,color:"#fff",position:"relative",zIndex:1}}><div style={{display:"flex",alignItems:"center",gap:20}}>{photoNode}<div><h1 style={{fontSize:32,color:"#fff",margin:0}}>{personal.name||"Your Name"}</h1><div style={{fontSize:14,fontWeight:800,marginTop:6}}>{personal.title}</div><div style={{fontSize:10,marginTop:12,lineHeight:1.8}}>{contact.join("  |  ")}</div></div></div></header>,
+              <header style={{padding:"14px 30px 26px",borderTop:`18px solid ${accent}`,borderBottom:`1px solid ${accent}55`,position:"relative",zIndex:1}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"end",gap:18}}><div><div style={{fontSize:9,letterSpacing:4,color:accent,textTransform:"uppercase"}}>Curriculum Vitae</div><h1 style={{fontFamily:"Georgia,serif",fontSize:38,margin:"8px 0 3px"}}>{personal.name||"Your Name"}</h1><div>{personal.title}</div></div>{photoNode}</div><div style={{fontSize:10,marginTop:16}}>{contact.join("     •     ")}</div></header>,
+              <header style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:12,padding:"30px 36px",background:theme.header,borderBottom:`2px solid ${accent}`,position:"relative",zIndex:1}}><div style={{width:54,height:5,background:accent}}/>{photoNode}{nameNode}</header>,
+              <header style={{display:"grid",gridTemplateColumns:"1.2fr .8fr",gap:20,alignItems:"center",padding:"28px 34px",background:theme.header,position:"relative",zIndex:1}}><div><h1 style={{fontSize:36,margin:"0 0 5px",color:accent}}>{personal.name||"Your Name"}</h1><div style={{fontWeight:800}}>{personal.title}</div></div><div style={{borderLeft:`3px solid ${accent}`,paddingLeft:14,fontSize:10,lineHeight:2}}>{contact.map((c,i)=><div key={i}>{c}</div>)}</div></header>,
+              <header style={{padding:"36px 42px 24px",position:"relative",zIndex:1,background:theme.header}}><div style={{display:"flex",alignItems:"center",gap:18}}><div style={{width:8,height:92,background:accent,borderRadius:8}}/ ><div style={{flex:1}}>{nameNode}</div>{photoNode}</div><div style={{height:1,background:accent,marginTop:22}}/></header>
+            ];
+            const distinctBodies = [
+              <div style={{padding:"24px 36px",position:"relative",zIndex:1}}>{summaryBlock}{experienceBlock}{educationBlock}{projectsBlock}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:22}}>{skillsBlock}{extras}</div></div>,
+              <div style={{padding:"24px 34px",display:"grid",gridTemplateColumns:"1.35fr .65fr",gap:28,position:"relative",zIndex:1}}><main>{summaryBlock}{experienceBlock}{projectsBlock}</main><aside style={{paddingLeft:20,borderLeft:`2px solid ${accent}35`}}>{skillsBlock}{educationBlock}{extras}</aside></div>,
+              <div style={{padding:"24px 24px",display:"grid",gridTemplateColumns:"0.8fr 1.25fr 0.85fr",gap:18,position:"relative",zIndex:1}}><aside>{skillsBlock}{extras}</aside><main style={{padding:"0 16px",borderLeft:`1px solid ${accent}35`,borderRight:`1px solid ${accent}35`}}>{summaryBlock}{experienceBlock}</main><aside>{educationBlock}{projectsBlock}</aside></div>,
+              <div style={{display:"grid",gridTemplateColumns:"31% 69%",position:"relative",zIndex:1}}><aside style={{padding:"24px 20px",background:theme.header,borderRight:`5px solid ${accent}`}}>{skillsBlock}{educationBlock}{extras}</aside><main style={{padding:"24px 28px"}}>{summaryBlock}{experienceBlock}{projectsBlock}</main></div>,
+              <div style={{display:"grid",gridTemplateColumns:"69% 31%",position:"relative",zIndex:1}}><main style={{padding:"24px 28px"}}>{summaryBlock}{experienceBlock}{projectsBlock}</main><aside style={{padding:"24px 20px",background:theme.header,borderLeft:`5px solid ${accent}`}}>{skillsBlock}{educationBlock}{extras}</aside></div>,
+              <div style={{padding:"24px 30px",display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:14,position:"relative",zIndex:1}}>{[summaryBlock,skillsBlock,experienceBlock,educationBlock,projectsBlock,extras].map((block,i)=><div key={i} style={{padding:14,border:`1px solid ${accent}44`,borderTop:`4px solid ${accent}`,borderRadius:7,background:i%2?theme.header:"#fff",minWidth:0}}>{block}</div>)}</div>,
+              <div style={{padding:"26px 38px",position:"relative",zIndex:1}}><div style={{display:"grid",gridTemplateColumns:"160px 1fr",gap:22}}><aside style={{borderRight:`2px dashed ${accent}66`,paddingRight:16}}>{skillsBlock}{educationBlock}{extras}</aside><main>{summaryBlock}{experienceBlock}{projectsBlock}</main></div></div>,
+              <div style={{padding:"22px 34px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}><div>{experienceBlock}{educationBlock}</div><div>{skillsBlock}{projectsBlock}{extras}</div></div></div>,
+              <div style={{padding:"28px 42px",position:"relative",zIndex:1}}><div style={{maxWidth:570,margin:"0 auto"}}>{summaryBlock}<div style={{borderTop:`2px solid ${accent}`,paddingTop:18}}>{experienceBlock}</div><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:28,marginTop:12}}><div>{educationBlock}{extras}</div><div>{skillsBlock}{projectsBlock}</div></div></div></div>
+            ];
+            return <>{distinctHeaders[headerMode]}{distinctBodies[bodyMode]}</>;
             if(layout==="diagonal-banner") return <>
               <header style={{position:"relative",padding:"34px 34px 42px",background:accent,color:"white",overflow:"hidden",zIndex:1}}>
                 <div style={{position:"absolute",right:-40,top:-82,width:"58%",height:240,background:theme.header,transform:"rotate(-17deg)",borderRadius:28,opacity:.95}}/>
@@ -1840,6 +1891,7 @@ function PdfEditorTool({t,back}) {
   const [scale,setScale] = useState(1);
   const [viewport,setViewport] = useState({width:0,height:0});
   const [items,setItems] = useState([]);
+  const [allItems,setAllItems] = useState({});
   const [edits,setEdits] = useState({});
   const [selected,setSelected] = useState(null);
   const [editing,setEditing] = useState(false);
@@ -1878,8 +1930,11 @@ function PdfEditorTool({t,back}) {
       const rawWidth = Math.abs(Number(it.width||value.length*(rawHeight||12)*.52))*vp.scale;
       const width = Math.min(420,Math.max(18,rawWidth),Math.max(18,vp.width-Math.max(0,x)-2));
       const top = Math.max(0,yBaseline-height*0.9);
+      const textStyle = (tc.styles || {})[it.fontName] || {};
       list.push({
-        id:i,
+        id:String(page)+":"+String(i),
+        fontName:String(it.fontName || ""),
+        fontFamily:String(textStyle.fontFamily || ""),
         text:value,
         x:Math.max(0,Math.min(vp.width-1,x)),
         y:top,
@@ -1913,6 +1968,7 @@ function PdfEditorTool({t,back}) {
     const extracted = await extractText(pg,vp);
     setViewport({width:vp.width,height:vp.height});
     setItems(extracted);
+    setAllItems(prev=>({...prev,...Object.fromEntries(extracted.map(item=>[item.id,item]))}));
     setSelected(null);
     setEditing(false);
     setDraft('');
@@ -1944,6 +2000,7 @@ function PdfEditorTool({t,back}) {
       setEdits({});
       setSelected(null);
       setItems([]);
+      setAllItems({});
       setStatus(`${doc.numPages} page${doc.numPages===1?'':'s'} loaded.`);
     } catch(e) {
       setFile(null); setPdfDoc(null); setStatus(`Could not open this PDF: ${e?.message||String(e)}`);
@@ -1959,24 +2016,41 @@ function PdfEditorTool({t,back}) {
   const selectItem = item => {
     if(active!=='edit') return;
     const current = Object.prototype.hasOwnProperty.call(edits,item.id) ? edits[item.id] : item.text;
+    if(editing && selected && selected.id !== item.id) {
+      setEdits(prev=>({...prev,[selected.id]:draft}));
+      setEditStyles(prev=>({...prev,[selected.id]:{
+        fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
+        bold,italic,underline,textColor
+      }}));
+    }
     setSelected(item);
     setDraft(current);
     const style = editStyles[item.id] || {};
-    setFontSize(Number(style.fontSize) || Math.max(9, Math.round(item.height * 0.72)));
-    setBold(Boolean(style.bold));
-    setItalic(Boolean(style.italic));
+    const fontHint = String(item.fontName||"")+" "+String(item.fontFamily||"");
+    setFontSize(Number(style.fontSize) || Math.max(7, Math.round(item.pdfHeight || item.height / 1.2)));
+    setBold(style.bold ?? /bold|black|heavy|demi/i.test(fontHint));
+    setItalic(style.italic ?? /italic|oblique/i.test(fontHint));
     setUnderline(Boolean(style.underline));
     setTextColor(style.textColor || '#111827');
     setEditing(true);
     requestAnimationFrame(()=>editInputRef.current?.focus());
   };
 
-  const saveCurrentEdit = (message='Text change prepared. Press Apply Changes, then Download PDF.') => {
+  const stageCurrentDraft = () => {
+    if(!selected || !editing) return;
+    setEdits(prev=>({...prev,[selected.id]:draft}));
+    setEditStyles(prev=>({...prev,[selected.id]:{
+      fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
+      bold,italic,underline,textColor
+    }}));
+    setEditing(false);
+  };
+
+  const saveCurrentEdit = (message='Text change prepared. Press Apply All Changes once when finished.') => {
     if(!selected) return false;
     setEdits(prev=>({...prev,[selected.id]:draft}));
     setEditStyles(prev=>({...prev,[selected.id]:{fontSize:Number(fontSize)||16,bold,italic,underline,textColor}}));
     setEditing(false);
-    setHasApplied(true);
     setStatus(message);
     return true;
   };
@@ -1986,31 +2060,48 @@ function PdfEditorTool({t,back}) {
   };
 
   const applyChanges = () => {
-    if(!selected) {
-      setStatus('Click the exact PDF text you want to edit first.');
+    const nextEdits = {...edits};
+    const nextStyles = {...editStyles};
+    if(selected && editing) {
+      nextEdits[selected.id] = draft;
+      nextStyles[selected.id] = {
+        fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
+        bold,italic,underline,textColor
+      };
+    }
+    if(!Object.keys(nextEdits).length) {
+      setStatus('Select and edit at least one PDF text item first.');
       return;
     }
-    const nextEdits = {...edits,[selected.id]:draft};
-    const nextStyles = {...editStyles,[selected.id]:{fontSize:Number(fontSize)||16,bold,italic,underline,textColor}};
     setEdits(nextEdits);
     setEditStyles(nextStyles);
     setHasApplied(true);
     setEditing(false);
-    setStatus('Changes applied successfully. The edited text is now visible.');
+    setSelected(null);
+    setDraft('');
+    setStatus("Applied "+Object.keys(nextEdits).length+" text change(s). You can now download the PDF.");
   };
 
   const applyAndDownload = async () => {
-    if(!selected) {
-      setStatus('Click the exact PDF text you want to edit first.');
+    const nextEdits={...edits};
+    const nextStyles={...editStyles};
+    if(selected && editing) {
+      nextEdits[selected.id]=draft;
+      nextStyles[selected.id]={
+        fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
+        bold,italic,underline,textColor
+      };
+    }
+    if(!Object.keys(nextEdits).length) {
+      setStatus('Select and edit at least one PDF text item first.');
       return;
     }
-    const nextEdits={...edits,[selected.id]:draft};
-    const nextStyles={...editStyles,[selected.id]:{fontSize:Number(fontSize)||16,bold,italic,underline,textColor}};
     setEdits(nextEdits);
     setEditStyles(nextStyles);
     setHasApplied(true);
     setEditing(false);
-    setStatus('Applying the text change and creating your edited PDF…');
+    setSelected(null);
+    setStatus('Applying all staged changes and creating your edited PDF…');
     await downloadEdited(nextEdits,nextStyles);
   };
 
@@ -2024,12 +2115,26 @@ function PdfEditorTool({t,back}) {
     try {
       const {PDFDocument,StandardFonts,rgb}=await loadLib('pdf-lib');
       const doc=await PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true,updateMetadata:false});
-      const regularFont=await doc.embedFont(StandardFonts.Helvetica);
-      const boldFont=await doc.embedFont(StandardFonts.HelveticaBold);
-      const italicFont=await doc.embedFont(StandardFonts.HelveticaOblique);
-      const boldItalicFont=await doc.embedFont(StandardFonts.HelveticaBoldOblique);
+      const fontCache = new Map();
+      const getDrawFont = async (item, style) => {
+        const hint = (String(item.fontName||"")+" "+String(item.fontFamily||"")).toLowerCase();
+        const family = /times|serif|georgia|cambria|garamond/.test(hint) ? "Times" :
+          /courier|mono|console/.test(hint) ? "Courier" : "Helvetica";
+        const face = style.bold && style.italic ? "BoldOblique" :
+          style.bold ? "Bold" : style.italic ? "Oblique" : "Regular";
+        const key = family+face;
+        if(!fontCache.has(key)) {
+          const names = family==="Times"
+            ? {Regular:StandardFonts.TimesRoman,Bold:StandardFonts.TimesRomanBold,Oblique:StandardFonts.TimesRomanItalic,BoldOblique:StandardFonts.TimesRomanBoldItalic}
+            : family==="Courier"
+            ? {Regular:StandardFonts.Courier,Bold:StandardFonts.CourierBold,Oblique:StandardFonts.CourierOblique,BoldOblique:StandardFonts.CourierBoldOblique}
+            : {Regular:StandardFonts.Helvetica,Bold:StandardFonts.HelveticaBold,Oblique:StandardFonts.HelveticaOblique,BoldOblique:StandardFonts.HelveticaBoldOblique};
+          fontCache.set(key, await doc.embedFont(names[face]));
+        }
+        return fontCache.get(key);
+      };
       const pdfPages=doc.getPages();
-      for(const item of items){
+      for(const item of Object.values(allItems)){
         if(!Object.prototype.hasOwnProperty.call(editsOverride,item.id)) continue;
         const replacement=String(editsOverride[item.id] ?? '');
         const style=stylesOverride[item.id] || {};
@@ -2037,7 +2142,7 @@ function PdfEditorTool({t,back}) {
         const px=item.pdfX;
         const py=item.pdfY;
         const size=Math.max(7,Math.min(96,Number(style.fontSize)||item.pdfHeight));
-        const drawFont = style.bold && style.italic ? boldItalicFont : style.bold ? boldFont : style.italic ? italicFont : regularFont;
+        const drawFont = await getDrawFont(item,style);
         const coverW=Math.max(item.pdfWidth, drawFont.widthOfTextAtSize(item.text,size)+4);
         pg.drawRectangle({x:px-1,y:py-size*0.18,width:coverW+3,height:size*1.25,color:rgb(1,1,1),opacity:1,borderWidth:0});
         if(replacement) {
@@ -2058,8 +2163,8 @@ function PdfEditorTool({t,back}) {
     finally { setBusy(false); }
   };
 
-  const reset=()=>{setFile(null);setPdfDoc(null);setItems([]);setEdits({});setEditStyles({});setSelected(null);setEditing(false);setDraft('');setHasApplied(false);setFontSize(16);setBold(false);setItalic(false);setUnderline(false);setTextColor('#111827');setViewport({width:0,height:0});setPage(1);setScale(1);setStatus('');if(uploadRef.current)uploadRef.current.value='';};
-  const changeScale=v=>setScale(Math.max(.6,Math.min(2,Number(v)||1)));
+  const reset=()=>{setFile(null);setPdfDoc(null);setItems([]);setAllItems({});setEdits({});setEditStyles({});setSelected(null);setEditing(false);setDraft('');setHasApplied(false);setFontSize(16);setBold(false);setItalic(false);setUnderline(false);setTextColor('#111827');setViewport({width:0,height:0});setPage(1);setScale(1);setStatus('');if(uploadRef.current)uploadRef.current.value='';};
+  const changeScale=v=>{stageCurrentDraft();setScale(Math.max(.6,Math.min(2,Number(v)||1)));};
 
   if(!file) return <Shell back={back} t={['Edit & Sign PDF','PDF Tools','Edit existing PDF text by clicking directly on the text. Add text, images, links, annotations and signatures.','']} status={status}>
     <div className="pdfEmptyState" onClick={()=>uploadRef.current?.click()}>
@@ -2075,13 +2180,13 @@ function PdfEditorTool({t,back}) {
 
   return <Shell back={back} t={['Edit & Sign PDF','PDF Tools','Click any text directly in the document, change it inline, then download your edited PDF.','']} status={status}>
     <div className="pdfEditor">
-      <div className="pdfEditorTop"><div className="pdfTopTitle"><h2>Online PDF editor <span className="beta">BETA</span></h2><p>Edit PDF files. Click text to change it.</p></div><div className="pdfTopActions"><button type="button" className="btn" onClick={()=>uploadRef.current?.click()}><Upload size={16}/> Replace PDF</button><button type="button" className="btn primary" onClick={applyChanges} disabled={busy || !selected}><Check size={16}/> Apply Changes</button><button type="button" className="btn primary" onClick={()=>downloadEdited()} disabled={busy || !hasApplied || !Object.keys(edits).length}> <Download size={16}/> Download PDF</button><input ref={uploadRef} type="file" accept="application/pdf,.pdf" onChange={onUpload} style={{display:'none'}}/></div></div>
+      <div className="pdfEditorTop"><div className="pdfTopTitle"><h2>Online PDF editor <span className="beta">BETA</span></h2><p>Edit PDF files. Click text to change it.</p></div><div className="pdfTopActions"><button type="button" className="btn" onClick={()=>uploadRef.current?.click()}><Upload size={16}/> Replace PDF</button><button type="button" className="btn primary" onClick={applyChanges} disabled={busy || (!selected && !Object.keys(edits).length)}><Check size={16}/> Apply All Changes</button><button type="button" className="btn primary" onClick={()=>downloadEdited()} disabled={busy || !hasApplied || !Object.keys(edits).length}> <Download size={16}/> Download PDF</button><input ref={uploadRef} type="file" accept="application/pdf,.pdf" onChange={onUpload} style={{display:'none'}}/></div></div>
 
       <div className="pdfEditorToolbar">{[
         ['edit','Edit Text',FileText],['add-text','Add Text',FileText],['image','Add Image',ImageIcon],['link','Create Link',ExternalLink],['annotate','Annotate',Eye],['sign','Sign',Printer],['forms','Fill Forms',CheckCircle2]
       ].map(([v,l,I])=><button type="button" key={v} className={active===v?'pdfAction active':'pdfAction'} onClick={()=>setActive(v)}><I size={18}/><span>{l}</span></button>)}<div className="spacer"/><button type="button" className="pdfAction dangerAction" onClick={reset}><Trash2 size={18}/><span>Clear</span></button></div>
 
-      <div className="pdfControlBar"><div className="pageControl"><span>Page:</span><input type="number" min="1" max={pdfDoc?.numPages||1} value={page} onChange={e=>setPage(Math.max(1,Math.min(pdfDoc?.numPages||1,Number(e.target.value)||1)))}/><span>/ {pdfDoc?.numPages||1}</span></div><div className="zoomControl"><button type="button" className="iconBtn" onClick={()=>changeScale(scale-.1)}>−</button><select value={String(Math.round(scale*100))} onChange={e=>changeScale(Number(e.target.value)/100)}><option value="75">75%</option><option value="90">90%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select><button type="button" className="iconBtn" onClick={()=>changeScale(scale+.1)}>+</button></div></div>
+      <div className="pdfControlBar"><div className="pageControl"><span>Page:</span><input type="number" min="1" max={pdfDoc?.numPages||1} value={page} onChange={e=>{stageCurrentDraft();setPage(Math.max(1,Math.min(pdfDoc?.numPages||1,Number(e.target.value)||1)));}}/><span>/ {pdfDoc?.numPages||1}</span></div><div className="zoomControl"><button type="button" className="iconBtn" onClick={()=>changeScale(scale-.1)}>−</button><select value={String(Math.round(scale*100))} onChange={e=>changeScale(Number(e.target.value)/100)}><option value="75">75%</option><option value="90">90%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select><button type="button" className="iconBtn" onClick={()=>changeScale(scale+.1)}>+</button></div></div>
 
       <div className="pdfWorkspace"><aside className="pdfToolsPanel">
         {active==='edit' ? <>
@@ -2100,10 +2205,10 @@ function PdfEditorTool({t,back}) {
             </div>
           </div>
           <div className="fileBadge">✓ {items.length} text items detected on this page</div>
-          <div className="advancedHint">Advanced: click text → edit → choose size, color, bold, italic or underline → Apply Changes.</div>
+          <div className="advancedHint">Advanced: edit multiple text items; previous edits are kept. Press Apply All Changes once when finished.</div>
           <div className="detectedList"><b>Click a text item</b>{items.length?items.map(item=><button type="button" key={item.id} className="detected" onClick={()=>selectItem(item)}>{edits[item.id] ?? item.text}</button>):<span>No selectable text found. Use Add Text for scanned/image PDFs.</span>}</div>
           <div className="applyActions">
-            <button type="button" className="btn primary applyBtn" onClick={applyChanges} disabled={busy || !selected}><Check size={16}/> Apply Changes</button>
+            <button type="button" className="btn primary applyBtn" onClick={applyChanges} disabled={busy || (!selected && !Object.keys(edits).length)}><Check size={16}/> Apply All Changes</button>
             <button type="button" className="btn" onClick={applyAndDownload} disabled={busy || !selected}><Download size={16}/> Apply & Download</button>
             <button type="button" className="btn secondary" onClick={cancelDraft} disabled={!selected}>Cancel</button>
           </div>
