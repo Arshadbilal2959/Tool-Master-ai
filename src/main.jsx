@@ -2037,7 +2037,11 @@ function PdfEditorTool({t,back}) {
         grouped.push({...item,duplicateIds:[item.id]});
       }
     }
-    return grouped;
+    const sourceItems=list.map(item=>{
+      const group=grouped.find(g=>(g.duplicateIds||[g.id]).includes(item.id));
+      return {...item,groupId:group?.id||item.id};
+    });
+    return {items:grouped,sourceItems};
   };
 
   const renderCurrentPage = async (doc, pageNum, s) => {
@@ -2056,8 +2060,10 @@ function PdfEditorTool({t,back}) {
     await pg.render({canvasContext:ctx,viewport:vp}).promise;
     const extracted = await extractText(pg,vp);
     setViewport({width:vp.width,height:vp.height});
-    setItems(extracted);
-    setAllItems(prev=>({...prev,...Object.fromEntries(extracted.map(item=>[item.id,item]))}));
+    setItems(extracted.items);
+    // Keep every original PDF text operator for export, even when the UI groups
+    // overlapping OCR/visible layers into one selectable control.
+    setAllItems(prev=>({...prev,...Object.fromEntries(extracted.sourceItems.map(item=>[item.id,item]))}));
     setSelected(null);
     setEditing(false);
     setDraft('');
@@ -2248,7 +2254,9 @@ function PdfEditorTool({t,back}) {
         const outPage=output.addPage([pageWidth,pageHeight]);
         const pageImage=await output.embedPng(pngBytes);
         outPage.drawImage(pageImage,{x:0,y:0,width:pageWidth,height:pageHeight});
+        const drawnGroups=new Set();
         for(const item of pageEdits){
+          const groupId=item.groupId||item.id;
           const replacement=String(editsOverride[item.id]??'');
           const style=stylesOverride[item.id]||{};
           const px=Number(item.pdfX)||0,py=Number(item.pdfY)||0;
@@ -2259,14 +2267,19 @@ function PdfEditorTool({t,back}) {
           const channel=n=>Math.max(0,Math.min(255,parseInt(hex.slice(n,n+2)||'ff',16)))/255;
           const bgColor=rgb(channel(0),channel(2),channel(4));
           const baseH=Math.max(8,Number(item.pdfHeight)||size);
+          // Mask every original overlapping text layer at its own exact source box.
           outPage.drawRectangle({x:px-1,y:py-baseH*.32,width:coverW+3,height:baseH*1.42,color:bgColor,opacity:1,borderWidth:0});
-          if(replacement){
+          // Draw the replacement only once per grouped visual text item.
+          if(replacement && !drawnGroups.has(groupId)){
+            drawnGroups.add(groupId);
             const textHex=String(style.textColor||'#111827').replace('#','');
             const tc=n=>Math.max(0,Math.min(255,parseInt(textHex.slice(n,n+2)||'11',16)))/255;
-            outPage.drawText(replacement,{x:px,y:py-size*.05,size,color:rgb(tc(0),tc(2),tc(4)),font:drawFont});
+            const anchor=items.find(g=>g.id===groupId)||item;
+            const ax=Number(anchor.pdfX)||px, ay=Number(anchor.pdfY)||py;
+            outPage.drawText(replacement,{x:ax,y:ay-size*.05,size,color:rgb(tc(0),tc(2),tc(4)),font:drawFont});
             if(style.underline){
               const uw=Math.max(8,drawFont.widthOfTextAtSize(replacement,size));
-              outPage.drawLine({start:{x:px,y:py-baseH*.22},end:{x:px+uw,y:py-baseH*.22},thickness:Math.max(.5,size/14),color:rgb(tc(0),tc(2),tc(4))});
+              outPage.drawLine({start:{x:ax,y:ay-baseH*.22},end:{x:ax+uw,y:ay-baseH*.22},thickness:Math.max(.5,size/14),color:rgb(tc(0),tc(2),tc(4))});
             }
           }
         }
