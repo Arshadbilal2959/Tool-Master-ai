@@ -1864,6 +1864,7 @@ function PdfEditorTool({t,back}) {
   const [scale,setScale] = useState(1);
   const [viewport,setViewport] = useState({width:0,height:0});
   const [items,setItems] = useState([]);
+  const [allItems,setAllItems] = useState({});
   const [edits,setEdits] = useState({});
   const [selected,setSelected] = useState(null);
   const [editing,setEditing] = useState(false);
@@ -1940,6 +1941,7 @@ function PdfEditorTool({t,back}) {
     const extracted = await extractText(pg,vp);
     setViewport({width:vp.width,height:vp.height});
     setItems(extracted);
+    setAllItems(prev=>({...prev,...Object.fromEntries(extracted.map(item=>[item.id,item]))}));
     setSelected(null);
     setEditing(false);
     setDraft('');
@@ -1971,6 +1973,7 @@ function PdfEditorTool({t,back}) {
       setEdits({});
       setSelected(null);
       setItems([]);
+      setAllItems({});
       setStatus(`${doc.numPages} page${doc.numPages===1?'':'s'} loaded.`);
     } catch(e) {
       setFile(null); setPdfDoc(null); setStatus(`Could not open this PDF: ${e?.message||String(e)}`);
@@ -2095,7 +2098,7 @@ function PdfEditorTool({t,back}) {
         return fontCache.get(key);
       };
       const pdfPages=doc.getPages();
-      for(const item of items){
+      for(const item of Object.values(allItems)){
         if(!Object.prototype.hasOwnProperty.call(editsOverride,item.id)) continue;
         const replacement=String(editsOverride[item.id] ?? '');
         const style=stylesOverride[item.id] || {};
@@ -2124,7 +2127,7 @@ function PdfEditorTool({t,back}) {
     finally { setBusy(false); }
   };
 
-  const reset=()=>{setFile(null);setPdfDoc(null);setItems([]);setEdits({});setEditStyles({});setSelected(null);setEditing(false);setDraft('');setHasApplied(false);setFontSize(16);setBold(false);setItalic(false);setUnderline(false);setTextColor('#111827');setViewport({width:0,height:0});setPage(1);setScale(1);setStatus('');if(uploadRef.current)uploadRef.current.value='';};
+  const reset=()=>{setFile(null);setPdfDoc(null);setItems([]);setAllItems({});setEdits({});setEditStyles({});setSelected(null);setEditing(false);setDraft('');setHasApplied(false);setFontSize(16);setBold(false);setItalic(false);setUnderline(false);setTextColor('#111827');setViewport({width:0,height:0});setPage(1);setScale(1);setStatus('');if(uploadRef.current)uploadRef.current.value='';};
   const changeScale=v=>setScale(Math.max(.6,Math.min(2,Number(v)||1)));
 
   if(!file) return <Shell back={back} t={['Edit & Sign PDF','PDF Tools','Edit existing PDF text by clicking directly on the text. Add text, images, links, annotations and signatures.','']} status={status}>
