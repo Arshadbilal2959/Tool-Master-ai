@@ -2018,7 +2018,26 @@ function PdfEditorTool({t,back}) {
         source:'pdf'
       });
     }
-    return list;
+    // Some PDFs contain two selectable text layers at the same coordinates
+    // (commonly visible text plus an OCR/accessibility layer). Treat near-identical
+    // boxes as one editable item so changing it updates every overlapping source item.
+    const grouped=[];
+    for(const item of list){
+      const match=grouped.find(base=>{
+        const dx=Math.abs(base.x-item.x),dy=Math.abs(base.y-item.y);
+        const dw=Math.abs(base.width-item.width),dh=Math.abs(base.height-item.height);
+        const sameBox=dx<=2.5 && dy<=2.5 &&
+          dw<=Math.max(4,Math.min(base.width,item.width)*0.08) &&
+          dh<=Math.max(3,Math.min(base.height,item.height)*0.18);
+        return sameBox;
+      });
+      if(match){
+        match.duplicateIds=[...(match.duplicateIds||[match.id]),item.id];
+      }else{
+        grouped.push({...item,duplicateIds:[item.id]});
+      }
+    }
+    return grouped;
   };
 
   const renderCurrentPage = async (doc, pageNum, s) => {
@@ -2087,12 +2106,12 @@ function PdfEditorTool({t,back}) {
     if(active!=='edit') return;
     const current = Object.prototype.hasOwnProperty.call(edits,item.id) ? edits[item.id] : item.text;
     if(editing && selected && selected.id !== item.id) {
-      setEdits(prev=>({...prev,[selected.id]:draft}));
-      setEditStyles(prev=>({...prev,[selected.id]:{
+      setEdits(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,draft]))}));
+      setEditStyles(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,{
         fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
         fontFamily:selected.fontFamily||'sans-serif',
         bold,italic,underline,textColor
-      }}));
+      }]))}));
     }
     setSelected(item);
     setDraft(current);
@@ -2109,7 +2128,7 @@ function PdfEditorTool({t,back}) {
 
   const stageCurrentDraft = () => {
     if(!selected || !editing) return;
-    setEdits(prev=>({...prev,[selected.id]:draft}));
+    setEdits(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,draft]))}));
     setEditStyles(prev=>({...prev,[selected.id]:{
       fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
       bold,italic,underline,textColor
@@ -2120,7 +2139,7 @@ function PdfEditorTool({t,back}) {
   const saveCurrentEdit = (message='Text change prepared. Press Apply All Changes once when finished.') => {
     if(!selected) return false;
     setEdits(prev=>({...prev,[selected.id]:draft}));
-    setEditStyles(prev=>({...prev,[selected.id]:{fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),fontFamily:selected.fontFamily||'sans-serif',bold,italic,underline,textColor}}));
+    setEditStyles(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,{fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),fontFamily:selected.fontFamily||'sans-serif',bold,italic,underline,textColor}]))}));
     setEditing(false);
     setStatus(message);
     return true;
