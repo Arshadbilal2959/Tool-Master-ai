@@ -312,7 +312,7 @@ a{color:inherit;text-decoration:none}.app{min-height:100vh}
 .profileMenu{position:relative}.profileCard{position:absolute;right:0;top:50px;width:260px;background:#fff;border:1px solid #e2e4eb;border-radius:14px;padding:14px;box-shadow:var(--shadow);z-index:70}.profileCard b{display:block}.profileCard small{display:block;color:#7f8999;margin:3px 0 12px}.mobileOnly{display:none}
 
 .pdfProEditor{border:1px solid #e3e5ed;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 16px 45px rgba(50,43,110,.08)}
-.pdfEditorTop{padding:18px 20px;border-bottom:1px solid #eceef4;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.pdfTopTitle h2{margin:0;font-size:27px;letter-spacing:-.03em}.pdfTopTitle p{margin:5px 0 0;color:#8992a3}.pdfTopActions{display:flex;align-items:center;gap:9px}.pdfEditorToolbar{display:flex;align-items:stretch;gap:8px;padding:10px 12px;border-bottom:1px solid #e6e8ee;overflow:auto;background:#fff}.pdfAction{min-width:94px;border:1px solid #dfe3ec;background:#fff;border-radius:11px;padding:10px 11px;color:#58647a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:800}.pdfAction:hover{border-color:#bfb8f9;background:#faf9ff}.pdfAction.active{color:#6648ef;border-color:#8e77fa;background:#f6f2ff;box-shadow:inset 0 0 0 1px rgba(108,76,245,.08)}.pdfAction span{white-space:nowrap}.dangerAction{color:#dc4451}.spacer{flex:1;min-width:12px}.pdfControlBar{padding:9px 14px;border-bottom:1px solid #e8eaf0;background:#fbfbfd;display:flex;justify-content:space-between;align-items:center;gap:12px}.pageControl,.zoomControl{display:flex;align-items:center;gap:8px;color:#5c6678;font-size:13px}.pageControl input,.zoomControl select{height:34px;border:1px solid #dfe2e9;border-radius:8px;padding:6px 8px;background:#fff}.zoomControl select{width:82px}.pdfWorkspace{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:750px;background:#f1f2f6}.pdfToolsPanel{background:#fff;border-right:1px solid #e2e5eb;padding:18px;overflow:auto}.pdfToolsPanel h3{margin:0 0 8px;font-size:17px}.panelHint,.emptyHint{font-size:12px;line-height:1.55;color:#8891a2}.pdfToolsPanel label{display:grid;gap:6px;margin-top:13px;font-size:12px;font-weight:800;color:#566176}.pdfToolsPanel input,.pdfToolsPanel textarea,.pdfToolsPanel select{width:100%;border:1px solid #dfe2ea;border-radius:9px;padding:9px 10px;background:#fff;color:#1b2435;outline:none}.pdfToolsPanel textarea{min-height:82px;resize:vertical}.twoFields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.inlineButtons{display:flex;gap:8px;margin-top:10px}.toggle{width:38px;height:38px;border:1px solid #dfe2ea;background:#fff;border-radius:9px}.toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.selectionInfo{display:grid;gap:5px;padding:10px;margin-top:12px;background:#faf8ff;border:1px solid #e3ddff;border-radius:10px;color:#6447ed;font-size:12px}.selectionInfo span{color:#6f7788;line-height:1.45}.detectedList{display:grid;gap:6px;margin-top:14px}.detectedList>b{font-size:12px;color:#5d6779}.detected{border:1px solid #e5e7ed;background:#fff;border-radius:8px;padding:8px;text-align:left;font-size:11px;color:#586477;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.detected.active{border-color:#8e79f6;background:#f7f4ff;color:#6142e7}.editControls{display:grid;gap:10px;margin-top:13px}.formatButtons{display:flex;gap:8px}.formatButtons .toggle{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dfe2ea;background:#fff;border-radius:9px;padding:9px 8px;color:#596477;font-weight:700}.formatButtons .toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.downloadBtn{width:100%;justify-content:center;margin-top:8px}.fileBadge{margin-top:9px;padding:8px;border-radius:8px;background:#effaf5;color:#15966a;font-size:11px}.applyBtn{width:100%;justify-content:center;margin-top:18px}.pdfViewer{padding:24px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}.pdfPaperLive{position:relative;background:#fff;box-shadow:0 10px 34px rgba(30,35,50,.16);border:1px solid #d9dce4;flex:none}.pdfPaperLive canvas{display:block;width:100%;height:100%}.pdfTextOverlay{position:absolute;left:0;top:0;z-index:6;pointer-events:none}.textEditItem{position:absolute;pointer-events:auto;max-width:100%;overflow:visible;box-sizing:border-box}.textHotspot{width:100%;height:100%;max-width:100%;display:block;box-sizing:border-box;padding:0 1px;pointer-events:auto;border:1px solid transparent;background:transparent;color:transparent;cursor:text;text-align:left;overflow:hidden;border-radius:3px}.textHotspot:hover{background:rgba(112,82,245,.10);border:1px dashed rgba(112,82,245,.75)}.textHotspot.selected{background:rgba(112,82,245,.14);border:2px solid #8062f4;color:transparent}.editedPreviewText{display:block;box-sizing:border-box;line-height:1.05;position:relative;z-index:18}.inlinePdfInput{position:absolute;left:0;top:-2px;z-index:20;box-sizing:border-box;min-width:52px;max-width:min(360px,calc(100vw - 80px));border:2px solid #7050f5;border-radius:4px;padding:2px 5px;background:#fff;color:#111827;font-family:Arial,sans-serif;outline:none;box-shadow:0 6px 18px rgba(67,50,170,.18)}.liveGhost{position:absolute;padding:2px 3px;background:rgba(255,255,255,.78);border:1px dashed rgba(108,76,245,.65);font-weight:500;pointer-events:none;white-space:pre-wrap;max-width:75%}.signGhost{font-family:cursive;color:#1c2a58;border-bottom:1px solid #1c2a58;background:rgba(255,255,255,.7)}.pdfFileBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #e7e9ef;flex-wrap:wrap}.pdfFileBar>div:first-child{display:flex;flex-direction:column;gap:3px}.pdfFileBar span{color:#8991a1;font-size:12px}.pdfPrivacy{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px;background:#fbfbfd;border-top:1px solid #eef0f4;color:#7f8899;font-size:12px}.pdfEmptyState{margin:28px;border:2px dashed #dcd8fb;border-radius:18px;background:linear-gradient(180deg,#fcfbff,#f8f7ff);min-height:420px;display:grid;place-items:center;text-align:center;padding:50px 20px;cursor:pointer}.pdfUploadIcon{width:74px;height:74px;border-radius:20px;display:grid;place-items:center;color:#6c4cf5;background:#eeeaff;box-shadow:0 12px 28px rgba(108,76,245,.13)}.pdfEmptyState h3{margin:0;font-size:25px}.pdfEmptyState p{margin:0;color:#858ea0}.pdfEmptyState small{color:#9299a8}
+.pdfEditorTop{padding:18px 20px;border-bottom:1px solid #eceef4;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.pdfTopTitle h2{margin:0;font-size:27px;letter-spacing:-.03em}.pdfTopTitle p{margin:5px 0 0;color:#8992a3}.pdfTopActions{display:flex;align-items:center;gap:9px}.pdfEditorToolbar{display:flex;align-items:stretch;gap:8px;padding:10px 12px;border-bottom:1px solid #e6e8ee;overflow:auto;background:#fff}.pdfAction{min-width:94px;border:1px solid #dfe3ec;background:#fff;border-radius:11px;padding:10px 11px;color:#58647a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:800}.pdfAction:hover{border-color:#bfb8f9;background:#faf9ff}.pdfAction.active{color:#6648ef;border-color:#8e77fa;background:#f6f2ff;box-shadow:inset 0 0 0 1px rgba(108,76,245,.08)}.pdfAction span{white-space:nowrap}.dangerAction{color:#dc4451}.spacer{flex:1;min-width:12px}.pdfControlBar{padding:9px 14px;border-bottom:1px solid #e8eaf0;background:#fbfbfd;display:flex;justify-content:space-between;align-items:center;gap:12px}.pageControl,.zoomControl{display:flex;align-items:center;gap:8px;color:#5c6678;font-size:13px}.pageControl input,.zoomControl select{height:34px;border:1px solid #dfe2e9;border-radius:8px;padding:6px 8px;background:#fff}.zoomControl select{width:82px}.pdfWorkspace{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:750px;background:#f1f2f6}.pdfToolsPanel{background:#fff;border-right:1px solid #e2e5eb;padding:18px;overflow:auto}.pdfToolsPanel h3{margin:0 0 8px;font-size:17px}.panelHint,.emptyHint{font-size:12px;line-height:1.55;color:#8891a2}.pdfToolsPanel label{display:grid;gap:6px;margin-top:13px;font-size:12px;font-weight:800;color:#566176}.pdfToolsPanel input,.pdfToolsPanel textarea,.pdfToolsPanel select{width:100%;border:1px solid #dfe2ea;border-radius:9px;padding:9px 10px;background:#fff;color:#1b2435;outline:none}.pdfToolsPanel textarea{min-height:82px;resize:vertical}.twoFields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.inlineButtons{display:flex;gap:8px;margin-top:10px}.toggle{width:38px;height:38px;border:1px solid #dfe2ea;background:#fff;border-radius:9px}.toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.selectionInfo{display:grid;gap:5px;padding:10px;margin-top:12px;background:#faf8ff;border:1px solid #e3ddff;border-radius:10px;color:#6447ed;font-size:12px}.selectionInfo span{color:#6f7788;line-height:1.45}.detectedList{display:grid;gap:6px;margin-top:14px}.detectedList>b{font-size:12px;color:#5d6779}.detected{border:1px solid #e5e7ed;background:#fff;border-radius:8px;padding:8px;text-align:left;font-size:11px;color:#586477;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.detected.active{border-color:#8e79f6;background:#f7f4ff;color:#6142e7}.editControls{display:grid;gap:10px;margin-top:13px}.formatButtons{display:flex;gap:8px}.formatButtons .toggle{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dfe2ea;background:#fff;border-radius:9px;padding:9px 8px;color:#596477;font-weight:700}.formatButtons .toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.downloadBtn{width:100%;justify-content:center;margin-top:8px}.fileBadge{margin-top:9px;padding:8px;border-radius:8px;background:#effaf5;color:#15966a;font-size:11px}.applyBtn{width:100%;justify-content:center;margin-top:18px}.pdfViewer{padding:24px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}.pdfPaperLive{position:relative;background:#fff;box-shadow:0 10px 34px rgba(30,35,50,.16);border:1px solid #d9dce4;flex:none}.pdfPaperLive canvas{display:block;width:100%;height:100%}.pdfTextOverlay{position:absolute;left:0;top:0;z-index:6;pointer-events:none}.textEditItem{position:absolute;pointer-events:auto;max-width:100%;overflow:visible;box-sizing:border-box}.textHotspot{width:100%;height:100%;max-width:100%;display:block;box-sizing:border-box;padding:0 1px;pointer-events:auto;border:1px solid transparent;background:transparent;color:transparent;cursor:text;text-align:left;overflow:hidden;border-radius:3px}.textHotspot:hover{background:rgba(112,82,245,.10);border:1px dashed rgba(112,82,245,.75)}.textHotspot.selected{background:rgba(112,82,245,.14);border:2px solid #8062f4;color:transparent}.editedPreviewText{display:block;box-sizing:border-box;line-height:1.05;position:relative;z-index:18}.inlinePdfInput{position:absolute;left:0;top:-2px;z-index:20;box-sizing:border-box;min-width:52px;max-width:min(360px,calc(100vw - 80px));border:1px dashed #7050f5;border-radius:2px;padding:0;background:transparent!important;color:inherit;font-family:inherit;outline:none;box-shadow:none}.liveGhost{position:absolute;padding:2px 3px;background:rgba(255,255,255,.78);border:1px dashed rgba(108,76,245,.65);font-weight:500;pointer-events:none;white-space:pre-wrap;max-width:75%}.signGhost{font-family:cursive;color:#1c2a58;border-bottom:1px solid #1c2a58;background:rgba(255,255,255,.7)}.pdfFileBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #e7e9ef;flex-wrap:wrap}.pdfFileBar>div:first-child{display:flex;flex-direction:column;gap:3px}.pdfFileBar span{color:#8991a1;font-size:12px}.pdfPrivacy{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px;background:#fbfbfd;border-top:1px solid #eef0f4;color:#7f8899;font-size:12px}.pdfEmptyState{margin:28px;border:2px dashed #dcd8fb;border-radius:18px;background:linear-gradient(180deg,#fcfbff,#f8f7ff);min-height:420px;display:grid;place-items:center;text-align:center;padding:50px 20px;cursor:pointer}.pdfUploadIcon{width:74px;height:74px;border-radius:20px;display:grid;place-items:center;color:#6c4cf5;background:#eeeaff;box-shadow:0 12px 28px rgba(108,76,245,.13)}.pdfEmptyState h3{margin:0;font-size:25px}.pdfEmptyState p{margin:0;color:#858ea0}.pdfEmptyState small{color:#9299a8}
 .pdfEditorShell{border:1px solid #e2e4eb;border-radius:16px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
 .pdfEditorHeader{padding:16px 18px;border-bottom:1px solid #e6e8ef;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .pdfEditorTitle h2{margin:0;font-size:26px}.pdfEditorTitle p{margin:5px 0 0;color:#8790a2}.beta{font-size:11px;color:#704ff3;background:#f1edff;padding:4px 7px;border-radius:6px;margin-left:7px;vertical-align:middle}
@@ -1409,7 +1409,11 @@ function CVMaker({back}) {
     "Nordic Minimal","Vertex Executive","Atlas Consultant","Monogram Classic","Gridline Analyst",
     "Cobalt Modern","Rosewood Editorial","Studio Portfolio","Summit Leadership","Metro Professional",
     "Aurora Creative","Graphite Timeline","Harbor Two-Column","Pinnacle Corporate","Luxe Serif",
-    "Nova Technology","Terra Healthcare","Prism Marketing","Crescent Academic","Elevate Manager"
+    "Nova Technology","Terra Healthcare","Prism Marketing","Crescent Academic","Elevate Manager",
+    "Arctic Aurora","Glacier Executive","Polar Editorial","Tidal Signature","Blue Lagoon Pro",
+    "Nordic Wave","Ocean Crest Elite","Aqua Horizon","Deep Sea Modern","Coastal Luxe",
+    "Marine Atlas","Frostline Corporate","Pacific Portfolio","Azure Monogram","Tidepool Creative",
+    "Atlantic Timeline","Iceberg Minimal","Coral Reef Studio","Northstar Leadership"
   ];
   const themes = {
     "Classic Blue":{accent:"#2563eb",layout:"classic",font:"Arial",header:"#eff6ff"},
@@ -1492,7 +1496,27 @@ function CVMaker({back}) {
     "Terra Healthcare":{accent:"#0e7490",layout:"photo-rail",font:"Arial",header:"#ecfeff",variant:58},
     "Prism Marketing":{accent:"#be123c",layout:"centered",font:"Arial",header:"#ffe4e6",variant:59},
     "Crescent Academic":{accent:"#4338ca",layout:"editorial",font:"Georgia",header:"#eef2ff",variant:60},
-    "Elevate Manager":{accent:"#166534",layout:"split-panel",font:"Arial",header:"#dcfce7",variant:61}
+    "Elevate Manager":{accent:"#166534",layout:"split-panel",font:"Arial",header:"#dcfce7",variant:61},
+    "Arctic Aurora":{accent:"#075985",layout:"circle-crest",font:"Arial",header:"#e0f2fe",variant:82},
+    "Glacier Executive":{accent:"#172554",layout:"midnight-panel",font:"Georgia",header:"#e0e7ff",variant:83},
+    "Polar Editorial":{accent:"#0e7490",layout:"contact-cards",font:"Arial",header:"#cffafe",variant:84},
+    "Tidal Signature":{accent:"#155e75",layout:"blue-editorial",font:"Georgia",header:"#ecfeff",variant:85},
+    "Blue Lagoon Pro":{accent:"#0284c7",layout:"photo-rail",font:"Arial",header:"#e0f2fe",variant:86},
+    "Nordic Wave":{accent:"#164e63",layout:"coastal-timeline",font:"Georgia",header:"#cffafe",variant:87},
+    "Ocean Crest Elite":{accent:"#1d4ed8",layout:"three-column",font:"Arial",header:"#dbeafe",variant:88},
+    "Aqua Horizon":{accent:"#0f766e",layout:"signature-space",font:"Arial",header:"#ccfbf1",variant:89},
+    "Deep Sea Modern":{accent:"#0c4a6e",layout:"ocean-wave",font:"Georgia",header:"#e0f2fe",variant:90},
+    "Coastal Luxe":{accent:"#0369a1",layout:"centered",font:"Georgia",header:"#f0f9ff",variant:91},
+    "Marine Atlas":{accent:"#1e40af",layout:"compact-grid",font:"Arial",header:"#dbeafe",variant:92},
+    "Frostline Corporate":{accent:"#334155",layout:"portfolio",font:"Arial",header:"#f1f5f9",variant:93},
+    "Pacific Portfolio":{accent:"#0891b2",layout:"editorial",font:"Arial",header:"#ecfeff",variant:94},
+    "Azure Monogram":{accent:"#1e3a8a",layout:"timeline",font:"Georgia",header:"#eef2ff",variant:95},
+    "Tidepool Creative":{accent:"#0d9488",layout:"photo-banner",font:"Arial",header:"#ccfbf1",variant:96},
+    "Atlantic Timeline":{accent:"#1e293b",layout:"split-header",font:"Georgia",header:"#e2e8f0",variant:97},
+    "Iceberg Minimal":{accent:"#475569",layout:"profile-card",font:"Arial",header:"#f8fafc",variant:98},
+    "Coral Reef Studio":{accent:"#be123c",layout:"top-left",font:"Arial",header:"#fff1f2",variant:99},
+    "Northstar Leadership":{accent:"#4338ca",layout:"minimal-lines",font:"Georgia",header:"#eef2ff",variant:100},
+
   };
   const [template,setTemplate]=useState("Classic Blue");
   const [accentOverride,setAccentOverride]=useState("");
@@ -1659,7 +1683,8 @@ function CVMaker({back}) {
               <div style={{padding:"22px 34px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}><div>{experienceBlock}{educationBlock}</div><div>{skillsBlock}{projectsBlock}{extras}</div></div></div>,
               <div style={{padding:"28px 42px",position:"relative",zIndex:1}}><div style={{maxWidth:570,margin:"0 auto"}}>{summaryBlock}<div style={{borderTop:`2px solid ${accent}`,paddingTop:18}}>{experienceBlock}</div><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:28,marginTop:12}}><div>{educationBlock}{extras}</div><div>{skillsBlock}{projectsBlock}</div></div></div></div>
             ];
-            return <>{distinctHeaders[headerMode]}{distinctBodies[bodyMode]}</>;
+            const dedicatedLayouts=["diagonal-banner","ocean-columns","circle-crest","midnight-panel","contact-cards","blue-editorial","photo-rail","coastal-timeline","three-column","signature-space","ocean-wave","centered","compact-grid","portfolio","editorial","timeline","photo-banner","split-header","profile-card","top-left","minimal-lines"];
+            if(!dedicatedLayouts.includes(layout)) return <>{distinctHeaders[headerMode]}{distinctBodies[bodyMode]}</>;
             if(layout==="diagonal-banner") return <>
               <header style={{position:"relative",padding:"34px 34px 42px",background:accent,color:"white",overflow:"hidden",zIndex:1}}>
                 <div style={{position:"absolute",right:-40,top:-82,width:"58%",height:240,background:theme.header,transform:"rotate(-17deg)",borderRadius:28,opacity:.95}}/>
@@ -1935,6 +1960,26 @@ function PdfEditorTool({t,back}) {
       const rawWidth = Math.abs(Number(it.width||value.length*(rawHeight||12)*.52))*vp.scale;
       const width = Math.min(420,Math.max(18,rawWidth),Math.max(18,vp.width-Math.max(0,x)-2));
       const top = Math.max(0,yBaseline-height*0.9);
+      // Sample the rendered page around the text, so edited text can blend with
+      // the real page background instead of always painting a white correction box.
+      let backgroundColor="#ffffff";
+      try {
+        const canvas=canvasRef.current,ctx=canvas?.getContext("2d",{willReadFrequently:true});
+        if(ctx){
+          const points=[[x-3,top-3],[x+width+3,top-3],[x-3,top+height+3],[x+width+3,top+height+3],[x+width/2,top-4],[x+width/2,top+height+4]];
+          const samples=[];
+          for(const [sx,sy] of points){
+            const ix=Math.max(0,Math.min(canvas.width-1,Math.round(sx)));
+            const iy=Math.max(0,Math.min(canvas.height-1,Math.round(sy)));
+            const d=ctx.getImageData(ix,iy,1,1).data;
+            if(d[3]>0)samples.push([d[0],d[1],d[2]]);
+          }
+          if(samples.length){
+            const channel=n=>samples.map(v=>v[n]).sort((a,b)=>a-b)[Math.floor(samples.length/2)];
+            backgroundColor="#"+[channel(0),channel(1),channel(2)].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
+          }
+        }
+      } catch {}
       const textStyle = (tc.styles || {})[it.fontName] || {};
       list.push({
         id:String(page)+":"+String(i),
@@ -1949,6 +1994,7 @@ function PdfEditorTool({t,back}) {
         pdfY:Number(tr[5]||0),
         pdfWidth:Math.max(10,Number(it.width||value.length*height*.52)),
         pdfHeight:Math.max(8,Math.abs(Number(tr[3]||height/vp.scale))),
+        backgroundColor,
         page,
         source:'pdf'
       });
@@ -2149,7 +2195,9 @@ function PdfEditorTool({t,back}) {
         const size=Math.max(7,Math.min(96,Number(style.fontSize)||item.pdfHeight));
         const drawFont = await getDrawFont(item,style);
         const coverW=Math.max(item.pdfWidth, drawFont.widthOfTextAtSize(item.text,size)+4);
-        pg.drawRectangle({x:px-1,y:py-size*0.18,width:coverW+3,height:size*1.25,color:rgb(1,1,1),opacity:1,borderWidth:0});
+        const bg=String(item.backgroundColor||"#ffffff").replace("#","");
+        const br=parseInt(bg.slice(0,2)||"ff",16)/255, bgc=parseInt(bg.slice(2,4)||"ff",16)/255, bb=parseInt(bg.slice(4,6)||"ff",16)/255;
+        pg.drawRectangle({x:px-1,y:py-size*0.18,width:coverW+3,height:size*1.25,color:rgb(br,bgc,bb),opacity:1,borderWidth:0});
         if(replacement) {
           const hex=String(style.textColor||'#111827').replace('#','');
           const rr=parseInt(hex.slice(0,2)||'11',16)/255, gg=parseInt(hex.slice(2,4)||'18',16)/255, bb=parseInt(hex.slice(4,6)||'27',16)/255;
@@ -2232,7 +2280,7 @@ function PdfEditorTool({t,back}) {
             const value=edits[item.id] ?? item.text;
             const isSelected=selected?.id===item.id;
             return <div key={item.id} className="textEditItem" style={{left:item.x,top:item.y,width:Math.max(12,item.width),height:Math.max(12,item.height)}} onClick={e=>{e.stopPropagation();selectItem(item)}}>
-              {isSelected && editing ? <input ref={editInputRef} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();applyChanges()}if(e.key==='Escape'){e.preventDefault();cancelDraft()}}} className="inlinePdfInput" style={{fontSize:Number(fontSize)||14,fontWeight:bold?'700':'400',fontStyle:italic?'italic':'normal',textDecoration:underline?'underline':'none',color:textColor,width:Math.min(Math.max(64,item.width+12),Math.max(64,viewport.width-item.x-8),360),height:Math.min(54,Math.max(24,(Number(fontSize)||14)+10))}} /> : edits[item.id] ? <div className="editedPreviewText" style={{fontSize:Number(editStyles[item.id]?.fontSize)||Math.max(9,Math.round(item.height*.72)),fontWeight:editStyles[item.id]?.bold?'700':'400',fontStyle:editStyles[item.id]?.italic?'italic':'normal',textDecoration:editStyles[item.id]?.underline?'underline':'none',color:editStyles[item.id]?.textColor||'#111827',minHeight:Math.max(12,item.height),minWidth:Math.max(12,item.width),background:'#fff',border:'1px solid rgba(108,76,245,.45)',borderRadius:3,padding:'1px 2px',whiteSpace:'nowrap',overflow:'visible'}}>{value}</div> : <button type="button" className={isSelected?'textHotspot selected':'textHotspot'}>{value}</button>}
+              {isSelected && editing ? <input ref={editInputRef} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();applyChanges()}if(e.key==='Escape'){e.preventDefault();cancelDraft()}}} className="inlinePdfInput" style={{fontSize:Number(fontSize)||14,fontWeight:bold?'700':'400',fontStyle:italic?'italic':'normal',textDecoration:underline?'underline':'none',color:textColor,background:'transparent',caretColor:textColor,width:Math.min(Math.max(64,item.width+12),Math.max(64,viewport.width-item.x-8),360),height:Math.min(54,Math.max(24,(Number(fontSize)||14)+10))}} /> : edits[item.id] ? <div className="editedPreviewText" style={{fontSize:Number(editStyles[item.id]?.fontSize)||Math.max(9,Math.round(item.height*.72)),fontWeight:editStyles[item.id]?.bold?'700':'400',fontStyle:editStyles[item.id]?.italic?'italic':'normal',textDecoration:editStyles[item.id]?.underline?'underline':'none',color:editStyles[item.id]?.textColor||'#111827',minHeight:Math.max(12,item.height),minWidth:Math.max(12,item.width),background:item.backgroundColor||'#fff',border:'none',borderRadius:0,padding:'0',whiteSpace:'nowrap',overflow:'visible'}}>{value}</div> : <button type="button" className={isSelected?'textHotspot selected':'textHotspot'}>{value}</button>}
             </div>
           })}
         </div>}
@@ -2516,6 +2564,7 @@ function BackgroundRemoverTool({t,back}) {
   const [bgColor,setBgColor] = useState("#ffffff");
   const [bgImage,setBgImage] = useState("");
   const [bgCategory,setBgCategory] = useState("photo");
+  const [selectedGradient,setSelectedGradient] = useState("premium-gradient-1");
   const [effect,setEffect] = useState("none");
   const [brightness,setBrightness] = useState(100);
   const [contrast,setContrast] = useState(100);
@@ -2603,6 +2652,7 @@ function BackgroundRemoverTool({t,back}) {
   const allPhotoBackgrounds = [...modernNaturalBackgrounds.map(x=>x.src), ...photoBackgrounds];
   const photoBackgroundLabels = [...modernNaturalBackgrounds.map(x=>x.name), ...photoBackgrounds.map((_,i)=>`Classic Background ${i+1}`)];
   const colorBackgrounds = ["#ffffff","#f3f4f6","#111827","#000000","#fde68a","#fecdd3","#bfdbfe","#c7d2fe","#bbf7d0","#ddd6fe"];
+  const premiumGradientBackgrounds = [{"id":"premium-gradient-1","name":"Arctic Dawn","from":"#dbeafe","to":"#f0f9ff"},{"id":"premium-gradient-2","name":"Glacier Blue","from":"#0f4c81","to":"#8ecae6"},{"id":"premium-gradient-3","name":"Polar Night","from":"#0f172a","to":"#334155"},{"id":"premium-gradient-4","name":"Aurora Mint","from":"#064e3b","to":"#6ee7b7"},{"id":"premium-gradient-5","name":"Northern Lights","from":"#312e81","to":"#22d3ee"},{"id":"premium-gradient-6","name":"Ocean Glass","from":"#164e63","to":"#67e8f9"},{"id":"premium-gradient-7","name":"Deep Atlantic","from":"#082f49","to":"#1d4ed8"},{"id":"premium-gradient-8","name":"Seafoam Luxe","from":"#0f766e","to":"#ccfbf1"},{"id":"premium-gradient-9","name":"Royal Tide","from":"#172554","to":"#6366f1"},{"id":"premium-gradient-10","name":"Coral Sunrise","from":"#9f1239","to":"#fb7185"},{"id":"premium-gradient-11","name":"Sunset Coast","from":"#7c2d12","to":"#fbbf24"},{"id":"premium-gradient-12","name":"Sapphire Silk","from":"#1e3a8a","to":"#60a5fa"},{"id":"premium-gradient-13","name":"Emerald Mist","from":"#064e3b","to":"#a7f3d0"},{"id":"premium-gradient-14","name":"Lavender Ice","from":"#4c1d95","to":"#ddd6fe"},{"id":"premium-gradient-15","name":"Rose Quartz","from":"#881337","to":"#fbcfe8"},{"id":"premium-gradient-16","name":"Silver Frost","from":"#334155","to":"#e2e8f0"},{"id":"premium-gradient-17","name":"Golden Hour","from":"#78350f","to":"#fde68a"},{"id":"premium-gradient-18","name":"Desert Mirage","from":"#92400e","to":"#fed7aa"},{"id":"premium-gradient-19","name":"Midnight Violet","from":"#2e1065","to":"#7c3aed"},{"id":"premium-gradient-20","name":"Cyber Aqua","from":"#164e63","to":"#06b6d4"},{"id":"premium-gradient-21","name":"Peach Cloud","from":"#9a3412","to":"#fed7aa"},{"id":"premium-gradient-22","name":"Blush Champagne","from":"#9d174d","to":"#fce7f3"},{"id":"premium-gradient-23","name":"Forest Canopy","from":"#14532d","to":"#86efac"},{"id":"premium-gradient-24","name":"Jade Horizon","from":"#065f46","to":"#5eead4"},{"id":"premium-gradient-25","name":"Blue Steel","from":"#1e293b","to":"#94a3b8"},{"id":"premium-gradient-26","name":"Cobalt Energy","from":"#1e40af","to":"#38bdf8"},{"id":"premium-gradient-27","name":"Indigo Bloom","from":"#312e81","to":"#a5b4fc"},{"id":"premium-gradient-28","name":"Orchid Dream","from":"#701a75","to":"#f0abfc"},{"id":"premium-gradient-29","name":"Ruby Glow","from":"#7f1d1d","to":"#f87171"},{"id":"premium-gradient-30","name":"Amber Glow","from":"#78350f","to":"#f59e0b"},{"id":"premium-gradient-31","name":"Lemon Sorbet","from":"#854d0e","to":"#fef08a"},{"id":"premium-gradient-32","name":"Mint Breeze","from":"#065f46","to":"#a7f3d0"},{"id":"premium-gradient-33","name":"Aqua Pearl","from":"#155e75","to":"#a5f3fc"},{"id":"premium-gradient-34","name":"Cloud Nine","from":"#64748b","to":"#f8fafc"},{"id":"premium-gradient-35","name":"Graphite Luxe","from":"#111827","to":"#6b7280"},{"id":"premium-gradient-36","name":"Berry Smoothie","from":"#831843","to":"#e879f9"},{"id":"premium-gradient-37","name":"Mango Splash","from":"#9a3412","to":"#fcd34d"},{"id":"premium-gradient-38","name":"Palm Lagoon","from":"#064e3b","to":"#2dd4bf"},{"id":"premium-gradient-39","name":"Rainforest Dew","from":"#166534","to":"#bef264"},{"id":"premium-gradient-40","name":"Twilight Bay","from":"#1e1b4b","to":"#0ea5e9"},{"id":"premium-gradient-41","name":"Neon Horizon","from":"#581c87","to":"#ec4899"},{"id":"premium-gradient-42","name":"Electric Ocean","from":"#0c4a6e","to":"#22d3ee"},{"id":"premium-gradient-43","name":"Vintage Rose","from":"#881337","to":"#fda4af"},{"id":"premium-gradient-44","name":"Mocha Cream","from":"#44403c","to":"#d6bfa8"},{"id":"premium-gradient-45","name":"Copper Sunset","from":"#7c2d12","to":"#fb923c"},{"id":"premium-gradient-46","name":"Ice Crystal","from":"#0e7490","to":"#e0f2fe"},{"id":"premium-gradient-47","name":"Sage Serenity","from":"#365314","to":"#d9f99d"},{"id":"premium-gradient-48","name":"Blueberry Frost","from":"#3730a3","to":"#bfdbfe"},{"id":"premium-gradient-49","name":"Crimson Velvet","from":"#7f1d1d","to":"#fda4af"},{"id":"premium-gradient-50","name":"Pearl Champagne","from":"#78716c","to":"#fef3c7"}];
 
   useEffect(()=>()=>{
     if(originalUrl) URL.revokeObjectURL(originalUrl);
@@ -2722,6 +2772,8 @@ function BackgroundRemoverTool({t,back}) {
       const nextBgMode=overrides.bgMode ?? bgMode;
       const nextBgColor=overrides.bgColor ?? bgColor;
       const nextBgImage=overrides.bgImage ?? bgImage;
+      const nextGradientId=overrides.bgGradient ?? selectedGradient;
+      const nextGradient=premiumGradientBackgrounds.find(x=>x.id===nextGradientId)||premiumGradientBackgrounds[0];
       const nextDesign=overrides.design ?? design;
       const nextEffect=overrides.effect ?? effect;
       const nextBrightness=Number(overrides.brightness ?? brightness) || 100;
@@ -2742,6 +2794,7 @@ function BackgroundRemoverTool({t,back}) {
       }else if(nextBgMode==="white"){ctx.fillStyle="#fff";ctx.fillRect(0,0,cw,ch);}
       else if(nextBgMode==="black"){ctx.fillStyle="#000";ctx.fillRect(0,0,cw,ch);}
       else if(nextBgMode==="color"){ctx.fillStyle=nextBgColor;ctx.fillRect(0,0,cw,ch);}
+      else if(nextBgMode==="gradient"){const g=ctx.createLinearGradient(0,0,cw,ch);g.addColorStop(0,nextGradient.from);g.addColorStop(1,nextGradient.to);ctx.fillStyle=g;ctx.fillRect(0,0,cw,ch);}
       else {ctx.clearRect(0,0,cw,ch);}
 
       ctx.save();
@@ -2763,9 +2816,10 @@ function BackgroundRemoverTool({t,back}) {
   const chooseBackground = async (mode, value="") => {
     setBgMode(mode);
     setBgImage(mode==="image"?value:"");
+    if(mode==="gradient"){setSelectedGradient(value);}
     if(mode==="image") setStatus("Background selected. Applying it to your cutout…");
     setTab("background");
-    if(lastCutoutReady || resultBlob || cutoutBlob) await renderComposite({bgMode:mode,bgImage:mode==="image"?value:"" , bgColor: mode==="color" ? (value || bgColor) : bgColor});
+    if(lastCutoutReady || resultBlob || cutoutBlob) await renderComposite({bgMode:mode,bgImage:mode==="image"?value:"",bgGradient:mode==="gradient"?value:selectedGradient,bgColor:mode==="color"?(value||bgColor):bgColor});
   };
 
   const uploadWallpaper = async e => {
@@ -2799,7 +2853,7 @@ function BackgroundRemoverTool({t,back}) {
     <div>
       <div style={{fontSize:14,fontWeight:700,color:"#2563eb",marginBottom:12}}>AI PHOTO EDITOR</div>
       <h2 style={{fontSize:"clamp(34px,5vw,58px)",lineHeight:1.04,margin:"0 0 14px",fontWeight:800,color:"#20242b"}}>Remove Image Background</h2>
-      <p style={{fontSize:18,lineHeight:1.6,color:"#586174",maxWidth:560,margin:"0 0 22px"}}>100% automatic background removal, then replace it with a photo, color or transparent canvas.</p>
+      <p style={{fontSize:18,lineHeight:1.6,color:"#586174",maxWidth:560,margin:"0 0 22px"}}>100% automatic background removal, then choose from photo, solid-color and 50 premium gradient backgrounds.</p>
       <button type="button" className="btn primary" style={{fontSize:18,padding:"14px 26px",borderRadius:999}} onClick={()=>inputRef.current?.click()}><Upload size={20}/> Upload Image</button>
       <p style={{margin:"14px 0 0",fontSize:13,color:"#8993a6"}}>or drop a file · PNG, JPG or WebP</p>
     </div>
@@ -2850,17 +2904,25 @@ function BackgroundRemoverTool({t,back}) {
               <div className="bgTopControls" style={{marginBottom:14,borderBottom:"1px solid #eceef4",paddingBottom:10}}>
                 <button type="button" className={bgCategory==="photo"?"btn primary":"btn"} onClick={()=>setBgCategory("photo")}>Magic</button>
                 <button type="button" className={bgCategory==="color"?"btn primary":"btn"} onClick={()=>setBgCategory("color")}>Color</button>
+                <button type="button" className={bgCategory==="gradient"?"btn primary":"btn"} onClick={()=>setBgCategory("gradient")}>50 Designs</button>
                 <label className="btn bgUploadBtn" style={{cursor:"pointer"}}><Upload size={15}/> Upload Wallpaper<input className="bgUploadInline" type="file" accept="image/png,image/jpeg,image/webp" onChange={uploadWallpaper}/></label>
               </div>
               {bgCategory==="photo" && <>
                 <p style={{fontWeight:700,margin:"0 0 5px"}}>Choose a background</p>
-                <p className="bgCount">20 new Modern &amp; Natural designs plus classic wallpapers · or upload your own</p>
+                <p className="bgCount">20 Modern &amp; Natural photos plus classic wallpapers · 50 premium gradient designs</p>
                 <div className="bgGallery">
                   {allPhotoBackgrounds.map((src,i)=><button key={`${src}-${i}`} type="button" className={bgImage===src?"selected":""} onClick={()=>chooseBackground("image",src)}><img loading="lazy" src={src} alt={photoBackgroundLabels[i] || `Background ${i+1}`}/><span>{photoBackgroundLabels[i] || `Background ${i+1}`}</span></button>)}
                 </div>
                 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:8,marginTop:12}}>
                   <button type="button" className={bgMode==="transparent"&&!bgImage?"btn primary":"btn"} onClick={()=>chooseBackground("transparent")}>Transparent</button>
                   <button type="button" className={bgMode==="white"&&!bgImage?"btn primary":"btn"} onClick={()=>chooseBackground("white")}>White</button>
+                </div>
+              </>}
+              {bgCategory==="gradient" && <>
+                <p style={{fontWeight:700,margin:"0 0 5px"}}>50 Premium Gradient Designs</p>
+                <p className="bgCount">Choose a professionally paired background. Your cutout stays transparent around the subject.</p>
+                <div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:10}}>
+                  {premiumGradientBackgrounds.map(g=><button key={g.id} type="button" onClick={()=>chooseBackground("gradient",g.id)} style={{border:selectedGradient===g.id&&bgMode==="gradient"?"2px solid #2563eb":"1px solid #dbe2ea",borderRadius:10,overflow:"hidden",padding:0,background:"#fff",cursor:"pointer"}}><span style={{display:"block",height:76,background:"linear-gradient(135deg,"+g.from+","+g.to+")"}}/><span style={{display:"block",padding:8,fontSize:12,fontWeight:700}}>{g.name}</span></button>)}
                 </div>
               </>}
               {bgCategory==="color" && <>
