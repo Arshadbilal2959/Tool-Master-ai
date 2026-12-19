@@ -2135,10 +2135,11 @@ function PdfEditorTool({t,back}) {
   const stageCurrentDraft = () => {
     if(!selected || !editing) return;
     setEdits(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,draft]))}));
-    setEditStyles(prev=>({...prev,[selected.id]:{
+    setEditStyles(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,{
       fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
+      fontFamily:selected.fontFamily||'sans-serif',
       bold,italic,underline,textColor
-    }}));
+    }]))}));
     setEditing(false);
   };
 
@@ -2159,8 +2160,9 @@ function PdfEditorTool({t,back}) {
     const nextEdits = {...edits};
     const nextStyles = {...editStyles};
     if(selected && editing) {
-      nextEdits[selected.id] = draft;
-      nextStyles[selected.id] = {
+      const ids=selected.duplicateIds||[selected.id];
+      for(const id of ids) nextEdits[id]=draft;
+      for(const id of ids) nextStyles[id]={
         fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
         fontFamily:selected.fontFamily||'sans-serif',
         bold,italic,underline,textColor
@@ -2183,9 +2185,11 @@ function PdfEditorTool({t,back}) {
     const nextEdits={...edits};
     const nextStyles={...editStyles};
     if(selected && editing) {
-      nextEdits[selected.id]=draft;
-      nextStyles[selected.id]={
+      const ids=selected.duplicateIds||[selected.id];
+      for(const id of ids) nextEdits[id]=draft;
+      for(const id of ids) nextStyles[id]={
         fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
+        fontFamily:selected.fontFamily||'sans-serif',
         bold,italic,underline,textColor
       };
     }
