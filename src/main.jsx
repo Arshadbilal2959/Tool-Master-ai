@@ -1496,7 +1496,7 @@ function CVMaker({back}) {
     "Terra Healthcare":{accent:"#0e7490",layout:"photo-rail",font:"Arial",header:"#ecfeff",variant:58},
     "Prism Marketing":{accent:"#be123c",layout:"centered",font:"Arial",header:"#ffe4e6",variant:59},
     "Crescent Academic":{accent:"#4338ca",layout:"editorial",font:"Georgia",header:"#eef2ff",variant:60},
-    "Elevate Manager":{accent:"#166534",layout:"split-panel",font:"Arial",header:"#dcfce7",variant:61}
+    "Elevate Manager":{accent:"#166534",layout:"split-panel",font:"Arial",header:"#dcfce7",variant:61},
     "Arctic Aurora":{accent:"#075985",layout:"circle-crest",font:"Arial",header:"#e0f2fe",variant:82},
     "Glacier Executive":{accent:"#172554",layout:"midnight-panel",font:"Georgia",header:"#e0e7ff",variant:83},
     "Polar Editorial":{accent:"#0e7490",layout:"contact-cards",font:"Arial",header:"#cffafe",variant:84},
