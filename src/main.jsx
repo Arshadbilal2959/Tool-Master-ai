@@ -1659,7 +1659,8 @@ function CVMaker({back}) {
               <div style={{padding:"22px 34px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}><div>{experienceBlock}{educationBlock}</div><div>{skillsBlock}{projectsBlock}{extras}</div></div></div>,
               <div style={{padding:"28px 42px",position:"relative",zIndex:1}}><div style={{maxWidth:570,margin:"0 auto"}}>{summaryBlock}<div style={{borderTop:`2px solid ${accent}`,paddingTop:18}}>{experienceBlock}</div><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:28,marginTop:12}}><div>{educationBlock}{extras}</div><div>{skillsBlock}{projectsBlock}</div></div></div></div>
             ];
-            return <>{distinctHeaders[headerMode]}{distinctBodies[bodyMode]}</>;
+            const dedicatedLayouts=["diagonal-banner","ocean-columns","circle-crest","midnight-panel","contact-cards","blue-editorial","photo-rail","coastal-timeline","three-column","signature-space","ocean-wave","centered","compact-grid","portfolio","editorial","timeline","photo-banner","split-header","profile-card","top-left","minimal-lines"];
+            if(!dedicatedLayouts.includes(layout)) return <>{distinctHeaders[headerMode]}{distinctBodies[bodyMode]}</>;
             if(layout==="diagonal-banner") return <>
               <header style={{position:"relative",padding:"34px 34px 42px",background:accent,color:"white",overflow:"hidden",zIndex:1}}>
                 <div style={{position:"absolute",right:-40,top:-82,width:"58%",height:240,background:theme.header,transform:"rotate(-17deg)",borderRadius:28,opacity:.95}}/>
