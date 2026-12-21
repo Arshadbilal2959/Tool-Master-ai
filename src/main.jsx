@@ -2269,10 +2269,23 @@ function PdfEditorTool({t,back}) {
           const bottom=Math.min(canvas.height-2,Math.ceil((pageHeightPx-(py-bh*.35))*sy));
           if(right<=left+1||bottom<=top)continue;
           for(let yy=top;yy<=bottom;yy++){
-            const li=(yy*canvas.width+left-1)*4,ri=(yy*canvas.width+right+1)*4;
-            const span=Math.max(1,right-left);
+            const li=(yy*canvas.width+Math.max(0,left-4))*4;
+            const ri=(yy*canvas.width+Math.min(canvas.width-1,right+4))*4;
+            const span=Math.max(1,right-left+8);
+            // A horizontal rule is continuous beyond both sides of the text box.
+            const leftRule=pixelData[li]+pixelData[li+1]+pixelData[li+2]<570;
+            const rightRule=pixelData[ri]+pixelData[ri+1]+pixelData[ri+2]<570;
+            const horizontalRule=leftRule&&rightRule;
             for(let xx=left;xx<=right;xx++){
-              const t=(xx-left)/span,di=(yy*canvas.width+xx)*4;
+              const di=(yy*canvas.width+xx)*4;
+              const luminance=(pixelData[di]+pixelData[di+1]+pixelData[di+2])/3;
+              if(luminance>238||horizontalRule)continue;
+              const above=(Math.max(0,yy-4)*canvas.width+xx)*4;
+              const below=(Math.min(canvas.height-1,yy+4)*canvas.width+xx)*4;
+              const verticalRule=(pixelData[above]+pixelData[above+1]+pixelData[above+2]<570)&&
+                (pixelData[below]+pixelData[below+1]+pixelData[below+2]<570);
+              if(verticalRule)continue;
+              const t=(xx-left+4)/span;
               for(let c=0;c<3;c++)pixelData[di+c]=Math.round(pixelData[li+c]*(1-t)+pixelData[ri+c]*t);
               pixelData[di+3]=255;
             }
