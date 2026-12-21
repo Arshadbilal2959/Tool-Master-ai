@@ -1506,7 +1506,7 @@ function CVMaker({back}) {
     "Nordic Wave":{accent:"#164e63",layout:"coastal-timeline",font:"Georgia",header:"#cffafe",variant:87},
     "Ocean Crest Elite":{accent:"#1d4ed8",layout:"three-column",font:"Arial",header:"#dbeafe",variant:88},
     "Aqua Horizon":{accent:"#0f766e",layout:"signature-space",font:"Arial",header:"#ccfbf1",variant:89},
-    "Deep Sea Modern":{accent:"#0c4a6e",layout:"ocean-wave",font:"Georgia",header:"#e0f2fe",variant:90},
+    "Deep Sea Modern":{accent:"#0b2942",layout:"deep-sea-split",font:"Arial",header:"#e8f2f5",variant:90},
     "Coastal Luxe":{accent:"#0369a1",layout:"centered",font:"Georgia",header:"#f0f9ff",variant:91},
     "Marine Atlas":{accent:"#1e40af",layout:"compact-grid",font:"Arial",header:"#dbeafe",variant:92},
     "Frostline Corporate":{accent:"#334155",layout:"portfolio",font:"Arial",header:"#f1f5f9",variant:93},
@@ -1546,7 +1546,7 @@ function CVMaker({back}) {
   const inputStyle={width:"100%",padding:"10px 12px",border:"1px solid #d7deea",borderRadius:9,fontSize:14,background:"#fff",color:"#172033",boxSizing:"border-box"};
   const field=(label,value,onChange,placeholder="",type="text")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} style={{...inputStyle,display:"block",marginTop:5}}/></label>;
   const area=(label,value,onChange,placeholder="")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={3} style={{...inputStyle,display:"block",marginTop:5,resize:"vertical"}}/></label>;
-  const sectionTitle=(title)=><h3 className="cv-section-title" style={{fontSize:designVariant%4===0?14:designVariant%4===1?12:13,letterSpacing:[0.4,1.2,2.1,0.8,1.6,0.2][designVariant%6],textTransform:designVariant%5===0?"none":"uppercase",fontFamily:designVariant%7===0?"Georgia,serif":theme.font,color:theme.layout==="dark-rail"?"#ffffff":accent,borderBottom:designVariant%6===0?`3px double ${accent}`:designVariant%6===1?`1px dashed ${accent}88`:designVariant%6===2?"1px solid #cbd5e1":`2px solid ${accent}`,borderLeft:designVariant%4===2?`4px solid ${accent}`:0,padding:designVariant%4===2?"3px 0 5px 9px":"0 0 5px",margin:"18px 0 9px"}}>{title}</h3>;
+  const sectionTitle=(title)=><h3 className="cv-section-title" style={{fontSize:designVariant%4===0?14:designVariant%4===1?12:13,letterSpacing:[0.4,1.2,2.1,0.8,1.6,0.2][designVariant%6],textTransform:designVariant%5===0?"none":"uppercase",fontFamily:designVariant%7===0?"Georgia,serif":theme.font,color:["dark-rail","deep-sea-split"].includes(theme.layout)?"#9ce5ec":accent,borderBottom:designVariant%6===0?`3px double ${accent}`:designVariant%6===1?`1px dashed ${accent}88`:designVariant%6===2?"1px solid #cbd5e1":`2px solid ${accent}`,borderLeft:designVariant%4===2?`4px solid ${accent}`:0,padding:designVariant%4===2?"3px 0 5px 9px":"0 0 5px",margin:"18px 0 9px"}}>{title}</h3>;
   const downloadHtml=()=>{
     const node=document.getElementById("cv-print");
     if(!node){setStatus("CV preview is not ready.");return;}
@@ -1600,7 +1600,7 @@ function CVMaker({back}) {
     justifyContent:layout==="executive"||layout==="serif"?"center":"flex-start"
   };
   const contentStyle={padding:layout==="sidebar"?"0 34px 34px":18,position:"relative",zIndex:1};
-  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with 81 professional designs and PDF export.",""]} status={status}>
+  return <Shell back={back} t={["CV Maker","Utility Tools",`Create a professional CV with ${templateNames.length} professional designs and PDF export.`,""]} status={status}>
     <style>{`
       .cv-maker-layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start;max-width:1400px;margin:0 auto}
       .cv-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -1626,8 +1626,8 @@ function CVMaker({back}) {
     `}</style>
     <div className="cv-maker-layout">
       <div className="panel no-print" style={{padding:18,maxHeight:"82vh",overflowY:"auto"}}>
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">81 templates</span></div>
-        <p className="muted" style={{fontSize:13}}>Choose from 81 professional CV designs, including 20 additional modern layout and colour variations for executive, creative, technical, academic and healthcare roles.</p>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8,flexWrap:"wrap"}}><h2 style={{margin:0}}>Build your CV</h2><span className="badge">{templateNames.length} templates</span></div>
+        <p className="muted" style={{fontSize:13}}>Choose from {templateNames.length} professional CV designs, with distinct layouts for executive, creative, technical, academic and healthcare roles.</p>
         <h3>Choose a CV template</h3>
         <div className="cv-template-grid">{templateNames.map((n,i)=><button key={n} className={`cv-template-btn ${template===n?"active":""}`} onClick={()=>{setTemplate(n);setAccentOverride("");}}><b>{String(i+1).padStart(2,"0")}. {n}</b><small>{themes[n].layout.replaceAll("-"," ").toUpperCase()} · {themes[n].font}</small></button>)}</div>
         <label style={{display:"block",fontSize:12,fontWeight:700,marginTop:12}}>Custom accent colour<input aria-label="Accent colour" type="color" value={accent} onChange={e=>setAccentOverride(e.target.value)} style={{display:"block",width:70,height:38,marginTop:5}}/></label>
@@ -1656,7 +1656,7 @@ function CVMaker({back}) {
           <img className="cv-watermark" src="/toolmasterpro-logo.png" alt="" />
           {(() => {
             const contact=[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean);
-            const photoNode=photo?<img src={photo} alt="Profile" style={{width:layout==="ocean-wave"?142:88,height:layout==="ocean-wave"?142:88,borderRadius:["designer","portfolio","centered","ocean-wave"].includes(layout)?"50%":layout==="executive"?0:8,objectFit:"cover",border:layout==="ocean-wave"?`8px solid ${accent}`:`2px solid ${accent}`,flexShrink:0}}/>:null;
+            const photoNode=photo?<img src={photo} alt="Profile" style={{width:["ocean-wave","deep-sea-split"].includes(layout)?142:88,height:["ocean-wave","deep-sea-split"].includes(layout)?142:88,borderRadius:["designer","portfolio","centered","ocean-wave","deep-sea-split"].includes(layout)?"50%":layout==="executive"?0:8,objectFit:"cover",border:["ocean-wave","deep-sea-split"].includes(layout)?`8px solid ${accent}`:`2px solid ${accent}`,flexShrink:0}}/>:null;
             const nameNode=<><h1 style={{fontSize:["executive","top-band","centered","editorial"].includes(layout)?(designVariant%3===0?36:32):designVariant%4===0?30:27,margin:"0 0 6px",color:accent,letterSpacing:[-0.8,0,0.6,1.4,2][designVariant%5],fontFamily:designVariant%3===1?"Georgia,serif":theme.font,fontWeight:designVariant%4===2?600:800,lineHeight:1.08}}>{personal.name||"Your Name"}</h1><div style={{fontSize:designVariant%3===0?15:13,fontWeight:700,color:"#334155",marginBottom:8,letterSpacing:designVariant%4===1?1:0}}>{personal.title}</div><div style={{color:"#475569",fontSize:designVariant%3===2?9:10,display:"flex",flexWrap:"wrap",gap:"5px 12px",lineHeight:1.7}}>{contact.join("  •  ")}</div></>;
             const summaryBlock=personal.summary&&<section>{sectionTitle("Professional Summary")}<p style={{margin:"0 0 8px",whiteSpace:"pre-wrap"}}>{personal.summary}</p></section>;
             const skillsBlock=skillList.length>0&&<section>{sectionTitle("Core Skills")}<div style={{display:"flex",flexWrap:"wrap",gap:6}}>{skillList.map((sk,i)=><span key={i} style={{background:["minimal","minimal-lines","mono"].includes(layout)?"transparent":`${accent}12`,border:["minimal","minimal-lines","mono"].includes(layout)?"none":`1px solid ${accent}40`,borderRadius:["designer","portfolio"].includes(layout)?18:4,padding:"4px 8px",fontSize:10}}>{sk}</span>)}</div></section>;
@@ -1689,7 +1689,7 @@ function CVMaker({back}) {
               <div style={{padding:"22px 34px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}><div>{experienceBlock}{educationBlock}</div><div>{skillsBlock}{projectsBlock}{extras}</div></div></div>,
               <div style={{padding:"28px 42px",position:"relative",zIndex:1}}><div style={{maxWidth:570,margin:"0 auto"}}>{summaryBlock}<div style={{borderTop:`2px solid ${accent}`,paddingTop:18}}>{experienceBlock}</div><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:28,marginTop:12}}><div>{educationBlock}{extras}</div><div>{skillsBlock}{projectsBlock}</div></div></div></div>
             ];
-            const dedicatedLayouts=["diagonal-banner","ocean-columns","circle-crest","midnight-panel","contact-cards","blue-editorial","photo-rail","coastal-timeline","three-column","signature-space","ocean-wave","centered","compact-grid","portfolio","editorial","timeline","photo-banner","split-header","profile-card","top-left","minimal-lines"];
+            const dedicatedLayouts=["diagonal-banner","ocean-columns","circle-crest","midnight-panel","contact-cards","blue-editorial","photo-rail","coastal-timeline","three-column","signature-space","ocean-wave","deep-sea-split","centered","compact-grid","portfolio","editorial","timeline","photo-banner","split-header","profile-card","top-left","minimal-lines"];
             if(!dedicatedLayouts.includes(layout)) return <>{distinctHeaders[headerMode]}{distinctBodies[bodyMode]}</>;
             if(layout==="diagonal-banner") return <>
               <header style={{position:"relative",padding:"34px 34px 42px",background:accent,color:"white",overflow:"hidden",zIndex:1}}>
@@ -1763,6 +1763,34 @@ function CVMaker({back}) {
               <div style={{height:44,position:"relative",background:"linear-gradient(120deg,${theme.header},${accent})",overflow:"hidden",zIndex:1}}>
                 <svg viewBox="0 0 794 60" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%"}} aria-hidden="true"><path d="M0 0C120 50 220 10 330 18C470 28 540 66 660 32C720 15 760 6 794 0V60H0Z" fill={accent}/><path d="M0 0C120 42 220 3 330 11C470 21 540 59 660 25C720 8 760 0 794 0" fill="none" stroke="#d7e8f3" strokeWidth="5"/></svg>
               </div>
+            </>;
+            if(layout==="deep-sea-split") return <>
+              <header style={{height:190,position:"relative",overflow:"hidden",background:"#0b2942",color:"#fff",zIndex:1}}>
+                <div style={{position:"absolute",inset:0,background:"linear-gradient(132deg,transparent 0 54%,#0f6175 54% 58%,transparent 58%),linear-gradient(132deg,transparent 0 69%,#e8f2f5 69% 73%,transparent 73%)"}}/>
+                <div style={{position:"absolute",left:0,top:0,width:"100%",height:12,background:"#36b7c5"}}/>
+                <div style={{position:"absolute",left:40,top:28,width:158,height:158,borderRadius:"50%",padding:7,background:"#36b7c5",boxShadow:"0 8px 24px #061b2b88",display:"grid",placeItems:"center"}}>{photoNode||<div style={{width:144,height:144,borderRadius:"50%",background:"#d8e8ee",display:"grid",placeItems:"center",fontSize:46,fontWeight:800,color:"#0b2942"}}>{(personal.name||"Y").trim().charAt(0).toUpperCase()}</div>}</div>
+                <div style={{position:"absolute",left:226,right:34,top:58,zIndex:2,borderLeft:"5px solid #36b7c5",paddingLeft:20}}>
+                  <h1 style={{fontSize:32,lineHeight:1.08,margin:"0 0 7px",color:"#fff",fontWeight:900,letterSpacing:.2}}>{personal.name||"Your Name"}</h1>
+                  <div style={{fontSize:13,letterSpacing:1.7,color:"#9ce5ec",fontWeight:800,textTransform:"uppercase"}}>{personal.title}</div>
+                  <div style={{height:2,width:"72%",background:"#36b7c5",marginTop:14}}/>
+                </div>
+              </header>
+              <div style={{display:"grid",gridTemplateColumns:"31% 69%",minHeight:900,position:"relative",zIndex:1}}>
+                <aside style={{background:"linear-gradient(160deg,#0b2942 0%,#104c63 100%)",color:"#fff",padding:"30px 20px 28px",position:"relative",overflow:"hidden"}}>
+                  <div style={{position:"absolute",left:0,bottom:0,width:"100%",height:62,background:"linear-gradient(135deg,transparent 0 42%,#36b7c5 42% 48%,transparent 48%),linear-gradient(135deg,transparent 0 66%,#e8f2f5 66% 71%,transparent 71%)",opacity:.9}}/>
+                  <div style={{position:"relative",zIndex:1}}>
+                    <section><h3 style={{fontSize:14,letterSpacing:1.5,color:"#9ce5ec",borderBottom:"2px solid #36b7c5",paddingBottom:7,margin:"0 0 12px"}}>CONTACT</h3><div style={{fontSize:10,lineHeight:2.1,overflowWrap:"anywhere"}}>{contact.map((c,i)=><div key={i} style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:5}}><span style={{width:18,height:18,flexShrink:0,borderRadius:4,background:"#36b7c5",color:"#0b2942",display:"inline-grid",placeItems:"center",fontWeight:900,fontSize:9}}>{["@","☎","⌖","↗","in"][i]}</span><span>{c}</span></div>)}</div></section>
+                    <div style={{marginTop:24}}>{skillsBlock}</div>
+                    {languages.trim()&&<section style={{marginTop:22}}><h3 style={{fontSize:14,letterSpacing:1.5,color:"#9ce5ec",borderBottom:"2px solid #36b7c5",paddingBottom:7,margin:"0 0 10px"}}>LANGUAGES</h3><p style={{fontSize:10,lineHeight:1.8,margin:0,whiteSpace:"pre-wrap"}}>{languages}</p></section>}
+                    {certs.trim()&&<section style={{marginTop:22}}><h3 style={{fontSize:14,letterSpacing:1.5,color:"#9ce5ec",borderBottom:"2px solid #36b7c5",paddingBottom:7,margin:"0 0 10px"}}>CERTIFICATIONS</h3><p style={{fontSize:10,lineHeight:1.7,margin:0,whiteSpace:"pre-wrap"}}>{certs}</p></section>}
+                  </div>
+                </aside>
+                <main style={{background:"#f7fafb",padding:"28px 30px 36px",minWidth:0,position:"relative"}}>
+                  <div style={{position:"absolute",right:0,top:0,width:76,height:76,background:"linear-gradient(135deg,transparent 0 48%,#d8e8ee 48% 56%,transparent 56%)"}}/>
+                  <div style={{position:"relative",zIndex:1}}>{summaryBlock}{educationBlock}{experienceBlock}{projectsBlock}</div>
+                </main>
+              </div>
+              <div style={{height:18,background:"linear-gradient(110deg,#0b2942 0 68%,#36b7c5 68% 72%,#e8f2f5 72% 100%)"}}/>
             </>;
             if(["left-rail","right-rail","split-panel","dark-rail"].includes(layout)) return <>{header}<div style={{display:"grid",gridTemplateColumns:layout==="right-rail"?`minmax(0,1fr) ${railWidth}px`:`${railWidth}px minmax(0,1fr)`,gap:0,padding:0}}>{layout==="right-rail"?<>{main}{side}</>:<>{side}<div style={{padding:"22px 28px"}}>{main}</div></>}</div></>;
             if(layout==="centered") return <>{header}<div style={{padding:"18px 34px",position:"relative",zIndex:1}}>{summaryBlock}{skillsBlock}<div style={{display:"grid",gridTemplateColumns:"1.2fr .8fr",gap:22}}><div>{experienceBlock}{projectsBlock}</div><div>{educationBlock}{extras}</div></div></div></>;
