@@ -1525,7 +1525,7 @@ function CVMaker({back}) {
     "Coastal Wave Portfolio":{accent:"#0e7490",layout:"ocean-wave",font:"Arial",header:"#ecfeff",variant:105},
 
   };
-  const [template,setTemplate]=useState("Classic Blue");
+  const [template,setTemplate]=useState("Tidal Gold Executive");
   const [accentOverride,setAccentOverride]=useState("");
   const [photo,setPhoto]=useState("");
   const [personal,setPersonal]=useState({name:"Your Name",title:"Professional Job Title",email:"you@example.com",phone:"+92 300 0000000",location:"City, Pakistan",website:"",linkedin:"",summary:"Write a short professional summary highlighting your experience, strengths and career goals."});
@@ -1536,7 +1536,7 @@ function CVMaker({back}) {
   const [certs,setCerts]=useState("Certification Name — Issuing Organization");
   const [languages,setLanguages]=useState("English, Urdu");
   const [status,setStatus]=useState("");
-  const theme=themes[template]||themes["Classic Blue"];
+  const theme=themes[template]||themes[templateNames[0]]||{accent:"#174b4a",layout:"tidal-gold-wave",font:"Arial",header:"#e8f0ed"};
   const accent=accentOverride||theme.accent;
   const setP=(k,v)=>setPersonal(p=>({...p,[k]:v}));
   const update=(setter,index,key,value)=>setter(items=>items.map((x,i)=>i===index?{...x,[key]:value}:x));
