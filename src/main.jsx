@@ -1546,7 +1546,7 @@ function CVMaker({back}) {
   const inputStyle={width:"100%",padding:"10px 12px",border:"1px solid #d7deea",borderRadius:9,fontSize:14,background:"#fff",color:"#172033",boxSizing:"border-box"};
   const field=(label,value,onChange,placeholder="",type="text")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} style={{...inputStyle,display:"block",marginTop:5}}/></label>;
   const area=(label,value,onChange,placeholder="")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={3} style={{...inputStyle,display:"block",marginTop:5,resize:"vertical"}}/></label>;
-  const sectionTitle=(title)=><h3 className="cv-section-title" style={{fontSize:designVariant%4===0?14:designVariant%4===1?12:13,letterSpacing:[0.4,1.2,2.1,0.8,1.6,0.2][designVariant%6],textTransform:designVariant%5===0?"none":"uppercase",fontFamily:designVariant%7===0?"Georgia,serif":theme.font,color:["dark-rail","deep-sea-split"].includes(theme.layout)?"#9ce5ec":accent,borderBottom:designVariant%6===0?`3px double ${accent}`:designVariant%6===1?`1px dashed ${accent}88`:designVariant%6===2?"1px solid #cbd5e1":`2px solid ${accent}`,borderLeft:designVariant%4===2?`4px solid ${accent}`:0,padding:designVariant%4===2?"3px 0 5px 9px":"0 0 5px",margin:"18px 0 9px"}}>{title}</h3>;
+  const sectionTitle=(title)=><h3 className="cv-section-title" style={{fontSize:designVariant%4===0?14:designVariant%4===1?12:13,letterSpacing:[0.4,1.2,2.1,0.8,1.6,0.2][designVariant%6],textTransform:designVariant%5===0?"none":"uppercase",fontFamily:designVariant%7===0?"Georgia,serif":theme.font,color:theme.layout==="deep-sea-split"?"#17191c":theme.layout==="dark-rail"?"#ffffff":accent,borderBottom:designVariant%6===0?`3px double ${accent}`:designVariant%6===1?`1px dashed ${accent}88`:designVariant%6===2?"1px solid #cbd5e1":`2px solid ${accent}`,borderLeft:designVariant%4===2?`4px solid ${accent}`:0,padding:designVariant%4===2?"3px 0 5px 9px":"0 0 5px",margin:"18px 0 9px"}}>{title}</h3>;
   const downloadHtml=()=>{
     const node=document.getElementById("cv-print");
     if(!node){setStatus("CV preview is not ready.");return;}
@@ -1652,7 +1652,7 @@ function CVMaker({back}) {
       </div>
       <div className="cv-preview-sticky" style={{position:"sticky",top:12}}>
         <div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}><div><b>Live CV Preview</b><div className="muted" style={{fontSize:12,marginTop:3}}>A4 · {template}</div></div><button type="button" className="btn primary" onClick={printPdf} style={{padding:"11px 16px",fontWeight:900}}><Download size={16}/> Download CV PDF</button></div>
-        <article id="cv-print" style={{...articleStyle,display:"block",padding:layout==="left-rail"||layout==="right-rail"||layout==="split-panel"||layout==="dark-rail"||layout==="ocean-wave"?0:articleStyle.padding,borderTop:["minimal","mono","legal","minimal-lines","ocean-wave"].includes(layout)?"none":`8px solid ${accent}`}}>
+        <article id="cv-print" style={{...articleStyle,display:"block",padding:layout==="left-rail"||layout==="right-rail"||layout==="split-panel"||layout==="dark-rail"||layout==="ocean-wave"?0:articleStyle.padding,borderTop:["minimal","mono","legal","minimal-lines","ocean-wave","deep-sea-split"].includes(layout)?"none":`8px solid ${accent}`}}>
           <img className="cv-watermark" src="/toolmasterpro-logo.png" alt="" />
           {(() => {
             const contact=[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean);
@@ -1765,32 +1765,33 @@ function CVMaker({back}) {
               </div>
             </>;
             if(layout==="deep-sea-split") return <>
-              <header style={{height:190,position:"relative",overflow:"hidden",background:"#0b2942",color:"#fff",zIndex:1}}>
-                <div style={{position:"absolute",inset:0,background:"linear-gradient(132deg,transparent 0 54%,#0f6175 54% 58%,transparent 58%),linear-gradient(132deg,transparent 0 69%,#e8f2f5 69% 73%,transparent 73%)"}}/>
-                <div style={{position:"absolute",left:0,top:0,width:"100%",height:12,background:"#36b7c5"}}/>
-                <div style={{position:"absolute",left:40,top:28,width:158,height:158,borderRadius:"50%",padding:7,background:"#36b7c5",boxShadow:"0 8px 24px #061b2b88",display:"grid",placeItems:"center"}}>{photoNode||<div style={{width:144,height:144,borderRadius:"50%",background:"#d8e8ee",display:"grid",placeItems:"center",fontSize:46,fontWeight:800,color:"#0b2942"}}>{(personal.name||"Y").trim().charAt(0).toUpperCase()}</div>}</div>
-                <div style={{position:"absolute",left:226,right:34,top:58,zIndex:2,borderLeft:"5px solid #36b7c5",paddingLeft:20}}>
-                  <h1 style={{fontSize:32,lineHeight:1.08,margin:"0 0 7px",color:"#fff",fontWeight:900,letterSpacing:.2}}>{personal.name||"Your Name"}</h1>
-                  <div style={{fontSize:13,letterSpacing:1.7,color:"#9ce5ec",fontWeight:800,textTransform:"uppercase"}}>{personal.title}</div>
-                  <div style={{height:2,width:"72%",background:"#36b7c5",marginTop:14}}/>
+              <div style={{position:"relative",height:205,overflow:"hidden",background:"#f1f1ef",zIndex:1}}>
+                <div style={{position:"absolute",inset:0,background:"linear-gradient(132deg,transparent 0 48%,#17191c 48% 59%,transparent 59%),linear-gradient(132deg,transparent 0 65%,#f4c400 65% 68%,transparent 68%),linear-gradient(132deg,transparent 0 71%,#17191c 71% 76%,transparent 76%)"}}/>
+                <div style={{position:"absolute",left:0,top:0,width:12,height:"100%",background:"#f4c400"}}/>
+                <div style={{position:"absolute",left:34,top:12,width:158,height:170,background:"#f4c400",padding:6,clipPath:"polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)",filter:"drop-shadow(0 5px 7px #0005)"}}>
+                  {photo?<img src={photo} alt="Profile" style={{width:"100%",height:"100%",objectFit:"cover",clipPath:"polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)"}}/>:<div style={{width:"100%",height:"100%",display:"grid",placeItems:"center",background:"#d9e1e3",color:"#17212a",fontSize:46,fontWeight:800,clipPath:"polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)"}}>{(personal.name||"Y").trim().charAt(0).toUpperCase()}</div>}
                 </div>
-              </header>
+                <div style={{position:"absolute",left:220,right:34,top:65,zIndex:2,color:"#fff",padding:"12px 18px 14px",background:"#17191c",borderBottom:"7px solid #f4c400"}}>
+                  <h1 style={{fontSize:30,lineHeight:1.08,margin:"0 0 6px",color:"#fff",fontWeight:900,letterSpacing:.2}}>{personal.name||"Your Name"}</h1>
+                  <div style={{fontSize:12,letterSpacing:1.1,color:"#f4d84d",fontWeight:800,textTransform:"uppercase"}}>{personal.title}</div>
+                </div>
+              </div>
               <div style={{display:"grid",gridTemplateColumns:"31% 69%",minHeight:900,position:"relative",zIndex:1}}>
-                <aside style={{background:"linear-gradient(160deg,#0b2942 0%,#104c63 100%)",color:"#fff",padding:"30px 20px 28px",position:"relative",overflow:"hidden"}}>
-                  <div style={{position:"absolute",left:0,bottom:0,width:"100%",height:62,background:"linear-gradient(135deg,transparent 0 42%,#36b7c5 42% 48%,transparent 48%),linear-gradient(135deg,transparent 0 66%,#e8f2f5 66% 71%,transparent 71%)",opacity:.9}}/>
+                <aside style={{background:"#f4c400",color:"#17191c",padding:"28px 19px 34px",position:"relative",overflow:"hidden"}}>
+                  <div style={{position:"absolute",left:0,bottom:0,width:"100%",height:80,background:"linear-gradient(135deg,transparent 0 35%,#17191c 35% 47%,transparent 47%),linear-gradient(135deg,transparent 0 65%,#fff 65% 70%,transparent 70%)"}}/>
                   <div style={{position:"relative",zIndex:1}}>
-                    <section><h3 style={{fontSize:14,letterSpacing:1.5,color:"#9ce5ec",borderBottom:"2px solid #36b7c5",paddingBottom:7,margin:"0 0 12px"}}>CONTACT</h3><div style={{fontSize:10,lineHeight:2.1,overflowWrap:"anywhere"}}>{contact.map((c,i)=><div key={i} style={{display:"flex",gap:8,alignItems:"flex-start",marginBottom:5}}><span style={{width:18,height:18,flexShrink:0,borderRadius:4,background:"#36b7c5",color:"#0b2942",display:"inline-grid",placeItems:"center",fontWeight:900,fontSize:9}}>{["@","☎","⌖","↗","in"][i]}</span><span>{c}</span></div>)}</div></section>
-                    <div style={{marginTop:24}}>{skillsBlock}</div>
-                    {languages.trim()&&<section style={{marginTop:22}}><h3 style={{fontSize:14,letterSpacing:1.5,color:"#9ce5ec",borderBottom:"2px solid #36b7c5",paddingBottom:7,margin:"0 0 10px"}}>LANGUAGES</h3><p style={{fontSize:10,lineHeight:1.8,margin:0,whiteSpace:"pre-wrap"}}>{languages}</p></section>}
-                    {certs.trim()&&<section style={{marginTop:22}}><h3 style={{fontSize:14,letterSpacing:1.5,color:"#9ce5ec",borderBottom:"2px solid #36b7c5",paddingBottom:7,margin:"0 0 10px"}}>CERTIFICATIONS</h3><p style={{fontSize:10,lineHeight:1.7,margin:0,whiteSpace:"pre-wrap"}}>{certs}</p></section>}
+                    <section><h3 style={{fontSize:14,letterSpacing:1.2,color:"#17191c",borderBottom:"2px solid #17191c",paddingBottom:7,margin:"0 0 12px"}}>CONTACTS</h3><div style={{fontSize:10,lineHeight:2.05,overflowWrap:"anywhere"}}>{contact.map((c,i)=><div key={i} style={{display:"flex",gap:7,alignItems:"flex-start",marginBottom:5}}><span style={{width:17,height:17,flexShrink:0,border:"1px solid #17191c",color:"#17191c",display:"inline-grid",placeItems:"center",fontWeight:900,fontSize:9}}>{["@","☎","⌖","↗","in"][i]}</span><span>{c}</span></div>)}</div></section>
+                    <div style={{marginTop:26}}>{skillsBlock}</div>
+                    {languages.trim()&&<section style={{marginTop:22}}><h3 style={{fontSize:14,letterSpacing:1.2,color:"#17191c",borderBottom:"2px solid #17191c",paddingBottom:7,margin:"0 0 10px"}}>LANGUAGES</h3><p style={{fontSize:10,lineHeight:1.8,margin:0,whiteSpace:"pre-wrap"}}>{languages}</p></section>}
                   </div>
                 </aside>
-                <main style={{background:"#f7fafb",padding:"28px 30px 36px",minWidth:0,position:"relative"}}>
-                  <div style={{position:"absolute",right:0,top:0,width:76,height:76,background:"linear-gradient(135deg,transparent 0 48%,#d8e8ee 48% 56%,transparent 56%)"}}/>
-                  <div style={{position:"relative",zIndex:1}}>{summaryBlock}{educationBlock}{experienceBlock}{projectsBlock}</div>
+                <main style={{background:"#f7f7f5",padding:"27px 30px 36px",minWidth:0,position:"relative",overflow:"hidden"}}>
+                  <div style={{position:"absolute",right:0,top:0,width:82,height:100,background:"linear-gradient(135deg,transparent 0 47%,#17191c 47% 61%,transparent 61%),linear-gradient(135deg,transparent 0 68%,#f4c400 68% 76%,transparent 76%)"}}/>
+                  <div style={{position:"relative",zIndex:1}}>{summaryBlock}{educationBlock}{experienceBlock}{projectsBlock}{extras}</div>
+                  <div style={{position:"absolute",right:0,bottom:0,width:"75%",height:70,background:"linear-gradient(135deg,transparent 0 42%,#17191c 42% 53%,transparent 53%),linear-gradient(135deg,transparent 0 64%,#f4c400 64% 71%,transparent 71%),linear-gradient(135deg,transparent 0 78%,#17191c 78% 85%,transparent 85%)"}}/>
                 </main>
               </div>
-              <div style={{height:18,background:"linear-gradient(110deg,#0b2942 0 68%,#36b7c5 68% 72%,#e8f2f5 72% 100%)"}}/>
+              <div style={{height:14,background:"#17191c",borderTop:"5px solid #f4c400"}}/>
             </>;
             if(["left-rail","right-rail","split-panel","dark-rail"].includes(layout)) return <>{header}<div style={{display:"grid",gridTemplateColumns:layout==="right-rail"?`minmax(0,1fr) ${railWidth}px`:`${railWidth}px minmax(0,1fr)`,gap:0,padding:0}}>{layout==="right-rail"?<>{main}{side}</>:<>{side}<div style={{padding:"22px 28px"}}>{main}</div></>}</div></>;
             if(layout==="centered") return <>{header}<div style={{padding:"18px 34px",position:"relative",zIndex:1}}>{summaryBlock}{skillsBlock}<div style={{display:"grid",gridTemplateColumns:"1.2fr .8fr",gap:22}}><div>{experienceBlock}{projectsBlock}</div><div>{educationBlock}{extras}</div></div></div></>;
