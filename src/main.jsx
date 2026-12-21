@@ -1394,10 +1394,11 @@ function KeywordResearch({back}) {
 
 function CVMaker({back}) {
   const templateNames = [
-    "Classic Blue","Executive Navy","Modern Sidebar","Minimal ATS","Creative Split",
-    "Elegant Serif","Corporate Gray","Tech Green","Bold Burgundy","Academic",
-    "Marketing Coral","Finance Black","Healthcare Teal","Engineering Slate","Designer Violet",
-    "Two Column Gold","Clean Monochrome","Startup Orange","Legal Formal","International",
+    "Tidal Gold Executive","Golden Edge Professional","Obsidian Executive","Nordic Editorial",
+    "Sapphire Consultant","Emerald Leadership Pro","Modern Portfolio Pro","Cobalt Split",
+    "Graphite Timeline Pro","Arctic Photo Rail","Monogram Elite","Blue Editorial Prime",
+    "Three Column Analyst","Contact Card Executive","Ocean Columns Elite","Coastal Timeline Pro",
+    "Premium Diagonal","Studio Creative Pro","Executive Profile","Modern Top Left",
     "Royal Executive","Swiss Minimal","Product Manager","Data Analyst","Cybersecurity Pro",
     "UX Portfolio","Creative Studio","Clinical Specialist","Nursing Professional","Civil Engineer",
     "Mechanical Engineer","Project Leader","Sales Director","HR Specialist","Operations Manager",
@@ -1417,26 +1418,26 @@ function CVMaker({back}) {
     "Pacific Wave Signature","Lagoon Wave Modern","Azure Wave Executive","Tidal Wave Editorial","Coastal Wave Portfolio"
   ];
   const themes = {
-    "Classic Blue":{accent:"#2563eb",layout:"classic",font:"Arial",header:"#eff6ff"},
-    "Executive Navy":{accent:"#102a56",layout:"executive",font:"Georgia",header:"#e8eef7"},
-    "Modern Sidebar":{accent:"#0f766e",layout:"sidebar",font:"Arial",header:"#e6fffb"},
-    "Minimal ATS":{accent:"#334155",layout:"minimal",font:"Arial",header:"#ffffff"},
-    "Creative Split":{accent:"#7c3aed",layout:"split",font:"Arial",header:"#f3e8ff"},
-    "Elegant Serif":{accent:"#854d0e",layout:"serif",font:"Georgia",header:"#fefce8"},
-    "Corporate Gray":{accent:"#475569",layout:"corporate",font:"Arial",header:"#f1f5f9"},
-    "Tech Green":{accent:"#15803d",layout:"tech",font:"Arial",header:"#f0fdf4"},
-    "Bold Burgundy":{accent:"#9f1239",layout:"bold",font:"Arial",header:"#fff1f2"},
-    "Academic":{accent:"#1e40af",layout:"academic",font:"Georgia",header:"#eff6ff"},
-    "Marketing Coral":{accent:"#e11d48",layout:"marketing",font:"Arial",header:"#fff1f2"},
-    "Finance Black":{accent:"#111827",layout:"finance",font:"Arial",header:"#f3f4f6"},
-    "Healthcare Teal":{accent:"#0f766e",layout:"health",font:"Arial",header:"#ecfeff"},
-    "Engineering Slate":{accent:"#334155",layout:"engineering",font:"Arial",header:"#e2e8f0"},
-    "Designer Violet":{accent:"#6d28d9",layout:"designer",font:"Arial",header:"#f5f3ff"},
-    "Two Column Gold":{accent:"#a16207",layout:"gold",font:"Georgia",header:"#fef9c3"},
-    "Clean Monochrome":{accent:"#18181b",layout:"mono",font:"Arial",header:"#fafafa"},
-    "Startup Orange":{accent:"#c2410c",layout:"startup",font:"Arial",header:"#fff7ed"},
-    "Legal Formal":{accent:"#1e293b",layout:"legal",font:"Georgia",header:"#f8fafc"},
-    "International":{accent:"#0369a1",layout:"international",font:"Arial",header:"#f0f9ff"},
+    "Tidal Gold Executive":{accent:"#b89550",layout:"tidal-gold-wave",font:"Arial",header:"#e8f0ed",variant:106},
+    "Golden Edge Professional":{accent:"#e6ad00",layout:"golden-edge",font:"Arial",header:"#f4f4f2",variant:107},
+    "Obsidian Executive":{accent:"#172554",layout:"midnight-panel",font:"Georgia",header:"#e0e7ff",variant:108},
+    "Nordic Editorial":{accent:"#334155",layout:"editorial",font:"Georgia",header:"#f8fafc",variant:109},
+    "Sapphire Consultant":{accent:"#075985",layout:"signature-space",font:"Georgia",header:"#eff6ff",variant:110},
+    "Emerald Leadership Pro":{accent:"#065f46",layout:"coastal-timeline",font:"Georgia",header:"#ecfdf5",variant:111},
+    "Modern Portfolio Pro":{accent:"#6d28d9",layout:"portfolio",font:"Arial",header:"#f5f3ff",variant:112},
+    "Cobalt Split":{accent:"#1d4ed8",layout:"split-header",font:"Arial",header:"#dbeafe",variant:113},
+    "Graphite Timeline Pro":{accent:"#27272a",layout:"timeline",font:"Arial",header:"#f4f4f5",variant:114},
+    "Arctic Photo Rail":{accent:"#075985",layout:"photo-rail",font:"Arial",header:"#e0f2fe",variant:115},
+    "Monogram Elite":{accent:"#7c2d12",layout:"circle-crest",font:"Georgia",header:"#fff7ed",variant:116},
+    "Blue Editorial Prime":{accent:"#0e7490",layout:"blue-editorial",font:"Georgia",header:"#ecfeff",variant:117},
+    "Three Column Analyst":{accent:"#0369a1",layout:"three-column",font:"Arial",header:"#e0f2fe",variant:118},
+    "Contact Card Executive":{accent:"#475569",layout:"contact-cards",font:"Arial",header:"#f1f5f9",variant:119},
+    "Ocean Columns Elite":{accent:"#155e75",layout:"ocean-columns",font:"Arial",header:"#cffafe",variant:120},
+    "Coastal Timeline Pro":{accent:"#047857",layout:"coastal-timeline",font:"Georgia",header:"#ecfdf5",variant:121},
+    "Premium Diagonal":{accent:"#a21caf",layout:"diagonal-banner",font:"Arial",header:"#fae8ff",variant:122},
+    "Studio Creative Pro":{accent:"#6d28d9",layout:"compact-grid",font:"Arial",header:"#f5f3ff",variant:123},
+    "Executive Profile":{accent:"#0f766e",layout:"profile-card",font:"Arial",header:"#f0fdfa",variant:124},
+    "Modern Top Left":{accent:"#be123c",layout:"top-left",font:"Arial",header:"#fff1f2",variant:125},
     "Royal Executive":{accent:"#4338ca",layout:"left-rail",font:"Georgia",header:"#eef2ff",variant:1},
     "Swiss Minimal":{accent:"#b91c1c",layout:"right-rail",font:"Arial",header:"#fffafa",variant:2},
     "Product Manager":{accent:"#0369a1",layout:"top-band",font:"Arial",header:"#e0f2fe",variant:3},
@@ -1656,7 +1657,7 @@ function CVMaker({back}) {
           <img className="cv-watermark" src="/toolmasterpro-logo.png" alt="" />
           {(() => {
             const contact=[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean);
-            const photoNode=photo?<img src={photo} alt="Profile" style={{width:["ocean-wave","deep-sea-split"].includes(layout)?142:88,height:["ocean-wave","deep-sea-split"].includes(layout)?142:88,borderRadius:["designer","portfolio","centered","ocean-wave","deep-sea-split"].includes(layout)?"50%":layout==="executive"?0:8,objectFit:"cover",border:["ocean-wave","deep-sea-split"].includes(layout)?`8px solid ${accent}`:`2px solid ${accent}`,flexShrink:0}}/>:null;
+            const photoNode=photo?<img src={photo} alt="Profile" style={{width:["ocean-wave","deep-sea-split","tidal-gold-wave"].includes(layout)?142:88,height:["ocean-wave","deep-sea-split"].includes(layout)?142:88,borderRadius:["designer","portfolio","centered","ocean-wave","deep-sea-split","tidal-gold-wave"].includes(layout)?"50%":layout==="executive"?0:8,objectFit:"cover",border:["ocean-wave","deep-sea-split","tidal-gold-wave"].includes(layout)?`8px solid ${accent}`:`2px solid ${accent}`,flexShrink:0}}/>:null;
             const nameNode=<><h1 style={{fontSize:["executive","top-band","centered","editorial"].includes(layout)?(designVariant%3===0?36:32):designVariant%4===0?30:27,margin:"0 0 6px",color:accent,letterSpacing:[-0.8,0,0.6,1.4,2][designVariant%5],fontFamily:designVariant%3===1?"Georgia,serif":theme.font,fontWeight:designVariant%4===2?600:800,lineHeight:1.08}}>{personal.name||"Your Name"}</h1><div style={{fontSize:designVariant%3===0?15:13,fontWeight:700,color:"#334155",marginBottom:8,letterSpacing:designVariant%4===1?1:0}}>{personal.title}</div><div style={{color:"#475569",fontSize:designVariant%3===2?9:10,display:"flex",flexWrap:"wrap",gap:"5px 12px",lineHeight:1.7}}>{contact.join("  •  ")}</div></>;
             const summaryBlock=personal.summary&&<section>{sectionTitle("Professional Summary")}<p style={{margin:"0 0 8px",whiteSpace:"pre-wrap"}}>{personal.summary}</p></section>;
             const skillsBlock=skillList.length>0&&<section>{sectionTitle("Core Skills")}<div style={{display:"flex",flexWrap:"wrap",gap:6}}>{skillList.map((sk,i)=><span key={i} style={{background:["minimal","minimal-lines","mono"].includes(layout)?"transparent":`${accent}12`,border:["minimal","minimal-lines","mono"].includes(layout)?"none":`1px solid ${accent}40`,borderRadius:["designer","portfolio"].includes(layout)?18:4,padding:"4px 8px",fontSize:10}}>{sk}</span>)}</div></section>;
@@ -1689,7 +1690,7 @@ function CVMaker({back}) {
               <div style={{padding:"22px 34px",position:"relative",zIndex:1}}>{summaryBlock}<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24}}><div>{experienceBlock}{educationBlock}</div><div>{skillsBlock}{projectsBlock}{extras}</div></div></div>,
               <div style={{padding:"28px 42px",position:"relative",zIndex:1}}><div style={{maxWidth:570,margin:"0 auto"}}>{summaryBlock}<div style={{borderTop:`2px solid ${accent}`,paddingTop:18}}>{experienceBlock}</div><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:28,marginTop:12}}><div>{educationBlock}{extras}</div><div>{skillsBlock}{projectsBlock}</div></div></div></div>
             ];
-            const dedicatedLayouts=["diagonal-banner","ocean-columns","circle-crest","midnight-panel","contact-cards","blue-editorial","photo-rail","coastal-timeline","three-column","signature-space","ocean-wave","deep-sea-split","centered","compact-grid","portfolio","editorial","timeline","photo-banner","split-header","profile-card","top-left","minimal-lines"];
+            const dedicatedLayouts=["diagonal-banner","ocean-columns","circle-crest","midnight-panel","contact-cards","blue-editorial","photo-rail","coastal-timeline","three-column","signature-space","ocean-wave","deep-sea-split","tidal-gold-wave","golden-edge","centered","compact-grid","portfolio","editorial","timeline","photo-banner","split-header","profile-card","top-left","minimal-lines"];
             if(!dedicatedLayouts.includes(layout)) return <>{distinctHeaders[headerMode]}{distinctBodies[bodyMode]}</>;
             if(layout==="diagonal-banner") return <>
               <header style={{position:"relative",padding:"34px 34px 42px",background:accent,color:"white",overflow:"hidden",zIndex:1}}>
@@ -1792,6 +1793,63 @@ function CVMaker({back}) {
                 </main>
               </div>
               <div style={{height:14,background:"#17191c",borderTop:"5px solid #f4c400"}}/>
+            </>;
+            if(layout==="tidal-gold-wave") return <>
+              <header style={{height:230,position:"relative",overflow:"hidden",background:"#174b4a",color:"#fff",borderRadius:"0 0 42% 7%",zIndex:1}}>
+                <div style={{position:"absolute",inset:"auto 0 0",height:68,background:"#b89550",clipPath:"polygon(0 0,28% 55%,58% 74%,100% 35%,100% 72%,58% 100%,28% 80%,0 28%)"}}/>
+                <div style={{position:"absolute",left:24,top:18,width:142,height:142,borderRadius:"50%",padding:5,background:"#c5aa70",boxShadow:"0 5px 18px #001b1b66",zIndex:2}}>
+                  {photo?<img src={photo} alt="Profile" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"50%",border:"3px solid #fff"}}/>:<div style={{width:"100%",height:"100%",borderRadius:"50%",background:"#dce7e2",display:"grid",placeItems:"center",fontSize:46,fontWeight:800,color:"#174b4a"}}>{(personal.name||"Y").trim().charAt(0).toUpperCase()}</div>}
+                </div>
+                <div style={{position:"absolute",left:190,right:28,top:34,zIndex:2}}>
+                  <h1 style={{fontSize:30,lineHeight:1.05,margin:"0 0 7px",color:"#d7bd7e",fontWeight:900,letterSpacing:1}}>{personal.name||"Your Name"}</h1>
+                  <div style={{fontSize:12,letterSpacing:2,color:"#fff",fontWeight:800}}>{personal.title}</div>
+                  <p style={{fontSize:10,lineHeight:1.65,color:"#e6efec",margin:"12px 0 0",maxWidth:470}}>{personal.summary}</p>
+                </div>
+              </header>
+              <div style={{display:"grid",gridTemplateColumns:"34% 66%",minHeight:890,position:"relative",zIndex:1}}>
+                <aside style={{background:"#174b4a",color:"#fff",padding:"28px 18px 32px",position:"relative",overflow:"hidden"}}>
+                  <div style={{position:"absolute",inset:"auto 0 0",height:35,background:"#b89550"}}/>
+                  <div style={{position:"relative",zIndex:1}}>
+                    <section><h3 style={{fontSize:13,letterSpacing:2,color:"#d7bd7e",borderBottom:"1px solid #b89550",paddingBottom:7,margin:"0 0 12px"}}>CONTACT</h3><div style={{fontSize:10,lineHeight:2.1,overflowWrap:"anywhere"}}>{contact.map((v,i)=><div key={i} style={{display:"flex",gap:8,marginBottom:5}}><span style={{color:"#d7bd7e",fontWeight:900,width:15}}>{["☎","✉","⌖","in","↗"][i]}</span>{v}</div>)}</div></section>
+                    <section style={{marginTop:24}}><h3 style={{fontSize:13,letterSpacing:2,color:"#d7bd7e",border:"2px solid #b89550",borderRadius:18,textAlign:"center",padding:"5px 8px",margin:"0 0 10px"}}>SKILLS</h3><ul style={{fontSize:10,lineHeight:1.9,paddingLeft:15,margin:0}}>{skillList.map((s,i)=><li key={i}>{s}</li>)}</ul></section>
+                    {languages.trim()&&<section style={{marginTop:22}}><h3 style={{fontSize:13,letterSpacing:2,color:"#d7bd7e",border:"2px solid #b89550",borderRadius:18,textAlign:"center",padding:"5px 8px",margin:"0 0 10px"}}>LANGUAGES</h3><p style={{fontSize:10,lineHeight:1.8,whiteSpace:"pre-wrap",margin:0}}>{languages}</p></section>}
+                    {certs.trim()&&<section style={{marginTop:22}}><h3 style={{fontSize:13,letterSpacing:2,color:"#d7bd7e",border:"2px solid #b89550",borderRadius:18,textAlign:"center",padding:"5px 8px",margin:"0 0 10px"}}>HIGHLIGHTS</h3><p style={{fontSize:10,lineHeight:1.8,whiteSpace:"pre-wrap",margin:0}}>{certs}</p></section>}
+                  </div>
+                </aside>
+                <main style={{background:"#fff",padding:"25px 28px 34px",minWidth:0}}>
+                  <div style={{background:"#b89550",color:"#fff",borderRadius:18,textAlign:"center",padding:"7px 14px",fontSize:12,fontWeight:900,letterSpacing:3,margin:"0 0 14px"}}>EXPERIENCE</div>
+                  {experience.map((x,i)=><section key={i} style={{marginBottom:16}}><h3 style={{fontSize:12,letterSpacing:1.5,margin:"0 0 5px",color:"#174b4a",textTransform:"uppercase"}}>{x.role}</h3><div style={{fontSize:10,fontWeight:700}}>{x.company}{x.location?" · "+x.location:""} <span style={{float:"right",color:"#64748b"}}>{[x.start,x.end].filter(Boolean).join(" – ")}</span></div><p style={{fontSize:10,lineHeight:1.65,margin:"5px 0",whiteSpace:"pre-wrap"}}>{x.details}</p></section>)}
+                  <div style={{background:"#b89550",color:"#fff",borderRadius:18,textAlign:"center",padding:"7px 14px",fontSize:12,fontWeight:900,letterSpacing:3,margin:"20px 0 14px"}}>EDUCATION</div>
+                  {educationBlock}{projectsBlock}
+                </main>
+              </div>
+            </>;
+            if(layout==="golden-edge") return <>
+              <div style={{display:"grid",gridTemplateColumns:"34% 66%",minHeight:1123,position:"relative",zIndex:1}}>
+                <aside style={{background:"#202326",color:"#fff",padding:"28px 18px 32px",position:"relative",overflow:"hidden"}}>
+                  <div style={{position:"absolute",left:0,top:0,width:"100%",height:160,background:"#efb900",clipPath:"polygon(0 0,100% 0,100% 5%,0 100%)"}}/>
+                  <div style={{position:"absolute",left:0,top:0,width:12,height:"100%",background:"#efb900"}}/>
+                  <div style={{position:"relative",zIndex:1}}>
+                    <div style={{width:124,height:124,borderRadius:"50%",padding:5,background:"#f5f5f4",margin:"4px auto 25px",boxShadow:"0 4px 12px #0008"}}>
+                      {photo?<img src={photo} alt="Profile" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"50%"}}/>:<div style={{width:"100%",height:"100%",borderRadius:"50%",background:"#e5e7eb",display:"grid",placeItems:"center",fontSize:42,fontWeight:800,color:"#202326"}}>{(personal.name||"Y").trim().charAt(0).toUpperCase()}</div>}
+                    </div>
+                    <section><h3 style={{fontSize:12,letterSpacing:1.4,color:"#fff",borderBottom:"1px solid #efb900",paddingBottom:7,margin:"0 0 10px"}}>CONTACT ME</h3><div style={{fontSize:9,lineHeight:1.9,overflowWrap:"anywhere"}}>{contact.map((v,i)=><div key={i} style={{display:"flex",gap:7,marginBottom:6}}><span style={{color:"#efb900",fontWeight:900}}>{["☎","✉","⌖","in","↗"][i]}</span>{v}</div>)}</div></section>
+                    {certs.trim()&&<section style={{marginTop:22}}><h3 style={{fontSize:12,letterSpacing:1.4,color:"#fff",borderBottom:"1px solid #efb900",paddingBottom:7,margin:"0 0 10px"}}>REFERENCES / CERTIFICATIONS</h3><p style={{fontSize:9,lineHeight:1.8,whiteSpace:"pre-wrap",margin:0}}>{certs}</p></section>}
+                    <section style={{marginTop:22}}><h3 style={{fontSize:12,letterSpacing:1.4,color:"#fff",borderBottom:"1px solid #efb900",paddingBottom:7,margin:"0 0 10px"}}>EDUCATION</h3>{education.map((x,i)=><div key={i} style={{fontSize:9,lineHeight:1.65,marginBottom:12}}><b>{x.school}</b><div>{x.degree}</div><div style={{color:"#efb900"}}>{x.year}</div></div>)}</section>
+                  </div>
+                </aside>
+                <main style={{background:"#fff",minWidth:0,position:"relative",padding:"35px 28px 34px"}}>
+                  <div style={{position:"absolute",left:0,top:0,right:0,height:92,background:"#f1f1ef"}}/>
+                  <div style={{position:"absolute",left:0,top:36,width:5,height:52,background:"#efb900"}}/>
+                  <div style={{position:"relative",zIndex:1,margin:"0 0 34px 14px"}}>
+                    <h1 style={{fontSize:29,lineHeight:1.1,margin:"0 0 7px",color:"#202326",fontWeight:900}}>{personal.name||"Your Name"}</h1>
+                    <div style={{fontSize:11,letterSpacing:1.4,fontWeight:800,color:"#64748b"}}>{personal.title}</div>
+                  </div>
+                  <section style={{marginBottom:23}}><h3 style={{fontSize:13,letterSpacing:1.3,color:"#202326",margin:"0 0 9px",borderLeft:"4px solid #efb900",paddingLeft:9}}>ABOUT ME</h3><p style={{fontSize:10,lineHeight:1.7,margin:0,whiteSpace:"pre-wrap"}}>{personal.summary}</p></section>
+                  <section style={{marginBottom:22}}><h3 style={{fontSize:13,letterSpacing:1.3,color:"#202326",margin:"0 0 11px",borderLeft:"4px solid #efb900",paddingLeft:9}}>JOB EXPERIENCE</h3>{experience.map((x,i)=><div key={i} style={{marginBottom:16}}><div style={{display:"flex",justifyContent:"space-between",gap:8}}><b style={{fontSize:11}}>{x.role}</b><span style={{fontSize:9,color:"#64748b"}}>{[x.start,x.end].filter(Boolean).join(" – ")}</span></div><div style={{fontSize:9,color:"#64748b",margin:"4px 0"}}>{x.company}{x.location?" · "+x.location:""}</div><p style={{fontSize:9,lineHeight:1.6,margin:0,whiteSpace:"pre-wrap"}}>{x.details}</p></div>)}</section>
+                  {skillsBlock}{projectsBlock}
+                </main>
+              </div>
             </>;
             if(["left-rail","right-rail","split-panel","dark-rail"].includes(layout)) return <>{header}<div style={{display:"grid",gridTemplateColumns:layout==="right-rail"?`minmax(0,1fr) ${railWidth}px`:`${railWidth}px minmax(0,1fr)`,gap:0,padding:0}}>{layout==="right-rail"?<>{main}{side}</>:<>{side}<div style={{padding:"22px 28px"}}>{main}</div></>}</div></>;
             if(layout==="centered") return <>{header}<div style={{padding:"18px 34px",position:"relative",zIndex:1}}>{summaryBlock}{skillsBlock}<div style={{display:"grid",gridTemplateColumns:"1.2fr .8fr",gap:22}}><div>{experienceBlock}{projectsBlock}</div><div>{educationBlock}{extras}</div></div></div></>;
