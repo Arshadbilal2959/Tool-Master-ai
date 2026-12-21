@@ -467,6 +467,7 @@ function App() {
         <a href="#about" onClick={()=>{setTool(null);setAdmin(false)}}>About</a>
         <a href="#contact" onClick={()=>{setTool(null);setAdmin(false)}}>Contact</a>
         <a href="#terms" onClick={()=>{setTool(null);setAdmin(false)}}>Terms</a>
+        <a href="#privacy" onClick={()=>{setTool(null);setAdmin(false)}}>Privacy</a>
         <a href="#notes" onClick={()=>{setTool(null);setAdmin(false)}}>Notes</a>
         <a href="#seo-genius" onClick={()=>{const x=tools.find(t=>t[3]==="seo-genius");if(x)openTool(x)}} style={{fontWeight:900,color:"#ef2b2d"}}>SEO Genius AI</a>
       </nav>
@@ -561,7 +562,7 @@ function App() {
                 document.getElementById("contact-name").value="";document.getElementById("contact-email").value="";document.getElementById("contact-message").value="";
                 alert("Message sent successfully. Thank you!");
               }catch(e){
-                window.location.href=`mailto:support@toolmasterpro.com?subject=${encodeURIComponent("ToolMaster Pro Contact")}&body=${encodeURIComponent(message+"\n\nName: "+name+"\nEmail: "+email)}`;
+                window.location.href=`mailto:arshadjani2959@gmail.com?subject=${encodeURIComponent("ToolMaster Pro Contact")}&body=${encodeURIComponent(message+"\n\nName: "+name+"\nEmail: "+email)}`;
               }
             }}><Mail size={16}/> Send Message</button>
           </div>
@@ -587,6 +588,25 @@ function App() {
         </div>
       </div>
     </section>
+    <section id="privacy" className="container" style={{padding:"20px 24px 30px"}}>
+      <div className="panel" style={{padding:"28px"}}>
+        <div className="pill"><ShieldCheck size={14}/> Privacy Policy</div>
+        <h2>How ToolMaster Pro handles information</h2>
+        <p style={{color:"#7c879a"}}>Last updated: December 21, 2026</p>
+        <div style={{display:"grid",gap:12,color:"#667085",lineHeight:1.75}}>
+          <p><b>1. Information you provide.</b> If you create an account, contact us, or use account features, we may process your name, username, email address, messages, account identifiers and related preferences.</p>
+          <p><b>2. Files and tool inputs.</b> Many tools process information in your browser. Some features need a server or third-party service; when you choose those features, the relevant files, text, URLs or prompts may be transmitted to provide the requested result. Do not submit confidential or sensitive information unless you are comfortable with that processing.</p>
+          <p><b>3. Usage and technical information.</b> We and our service providers may process basic technical, security and usage information needed to operate, protect, troubleshoot and improve the website.</p>
+          <p><b>4. Cookies and local storage.</b> We may use cookies or browser storage for authentication, preferences, security and website functionality. If Google AdSense is enabled, Google and its partners may use cookies or similar technologies to serve, measure and personalize ads as permitted by applicable law and your choices.</p>
+          <p><b>5. Advertising and third parties.</b> ToolMaster Pro may use Google AdSense to display advertisements. Google may use information about visits to this and other websites to provide and measure ads. Learn more at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noreferrer">Google's Advertising Policies and Technologies</a> and manage ad personalization through <a href="https://myadcenter.google.com/" target="_blank" rel="noreferrer">My Ad Center</a>. We may also rely on hosting, database, authentication and processing providers to deliver selected features.</p>
+          <p><b>6. Sharing and retention.</b> We do not sell your personal information. Information may be shared with service providers only as needed to operate the website, comply with law, protect users, or handle a business transfer. We retain information for as long as reasonably needed for these purposes and applicable legal requirements.</p>
+          <p><b>7. Your choices.</b> You may stop using the website, manage browser cookies, and contact us to request access, correction or deletion of information associated with your account, subject to legal and operational limits.</p>
+          <p><b>8. Children's privacy.</b> ToolMaster Pro is not designed to knowingly collect personal information from children under 13. If you believe a child has provided personal information, contact us so we can review the request.</p>
+          <p><b>9. Security and updates.</b> We use reasonable safeguards, but no online service can guarantee absolute security. This policy may be updated; changes will be posted on this page with a revised date.</p>
+          <p><b>10. Contact.</b> For privacy questions or requests, email <a href="mailto:arshadjani2959@gmail.com">arshadjani2959@gmail.com</a>.</p>
+        </div>
+      </div>
+    </section>
     <section id="notes" className="container" style={{padding:"10px 24px 50px"}}>
       <div className="panel" style={{padding:"28px"}}>
         <div className="pill"><FileText size={14}/> Important Notes</div>
@@ -598,7 +618,7 @@ function App() {
         </div>
       </div>
     </section>
-    <footer className="footer"><div className="footerInner"><div><div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.svg" alt="ToolMaster Pro logo" loading="eager" decoding="async" onError={e=>{e.currentTarget.style.display="none";}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
+    <footer className="footer"><div className="footerInner"><div><div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.svg" alt="ToolMaster Pro logo" loading="eager" decoding="async" onError={e=>{e.currentTarget.style.display="none";}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#privacy">Privacy Policy</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
     {authOpen && <AuthModal mode={authMode} setMode={setAuthMode} close={()=>setAuthOpen(false)} onDone={()=>setAuthOpen(false)}/>}
   </div>;
 }

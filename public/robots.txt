@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tool-master-ai-qil1.vercel.app/sitemap.xml
