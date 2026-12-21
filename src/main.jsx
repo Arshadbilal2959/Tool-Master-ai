@@ -2139,6 +2139,10 @@ function PdfEditorTool({t,back}) {
     ctx.putImageData(pixels,0,0);
     for(const entry of changed){
       const it=entry.item,st=entry.style||{};
+      // While the inline input is active it already renders the draft text.
+      // Keep only the reconstructed background in this canvas to avoid drawing
+      // the same characters twice (once on canvas and once in the input).
+      if(editing && selected?.id===it.id) continue;
       const px=it.x*sx,py=it.y*sy;
       const size=(Number(st.fontSize)||Math.max(9,it.height*.72))*sy;
       const family=st.fontFamily||it.fontFamily||'Arial, sans-serif';
