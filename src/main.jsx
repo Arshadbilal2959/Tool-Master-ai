@@ -2259,6 +2259,42 @@ function PdfEditorTool({t,back}) {
         const outPage=output.addPage([pageWidth,pageHeight]);
         const pageImage=await output.embedPng(pngBytes);
         outPage.drawImage(pageImage,{x:0,y:0,width:pageWidth,height:pageHeight});
+        // Preserve table rules and other straight artwork crossing a text mask.
+        const sourcePixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+        const pixelAt=(x,y)=>{
+          const ix=Math.max(0,Math.min(canvas.width-1,Math.round(x)));
+          const iy=Math.max(0,Math.min(canvas.height-1,Math.round(y)));
+          const k=(iy*canvas.width+ix)*4;
+          return [sourcePixels.data[k],sourcePixels.data[k+1],sourcePixels.data[k+2]];
+        };
+        const isRulePixel=c=>(c[0]+c[1]+c[2])/3<185;
+        const restoreRules=(x,y,w,h)=>{
+          const left=Math.max(2,Math.round(x/pageWidth*canvas.width));
+          const right=Math.min(canvas.width-3,Math.round((x+w)/pageWidth*canvas.width));
+          const top=Math.max(2,Math.round((pageHeight-y-h)/pageHeight*canvas.height));
+          const bottom=Math.min(canvas.height-3,Math.round((pageHeight-y)/pageHeight*canvas.height));
+          if(right<=left||bottom<=top)return;
+          for(let yy=top;yy<=bottom;yy++){
+            let a=null,b=null;
+            for(let d=-2;d<=2;d++){const q=pixelAt(left-2+d,yy);if(isRulePixel(q)){a=q;break;}}
+            for(let d=-2;d<=2;d++){const q=pixelAt(right+2+d,yy);if(isRulePixel(q)){b=q;break;}}
+            if(a&&b){
+              const c=rgb((a[0]+b[0])/510,(a[1]+b[1])/510,(a[2]+b[2])/510);
+              const py=pageHeight-(yy/canvas.height)*pageHeight;
+              outPage.drawLine({start:{x,y:py},end:{x:x+w,y:py},thickness:0.35,color:c});
+            }
+          }
+          for(let xx=left;xx<=right;xx++){
+            let a=null,b=null;
+            for(let d=-2;d<=2;d++){const q=pixelAt(xx,top-2+d);if(isRulePixel(q)){a=q;break;}}
+            for(let d=-2;d<=2;d++){const q=pixelAt(xx,bottom+2+d);if(isRulePixel(q)){b=q;break;}}
+            if(a&&b){
+              const c=rgb((a[0]+b[0])/510,(a[1]+b[1])/510,(a[2]+b[2])/510);
+              const px=(xx/canvas.width)*pageWidth;
+              outPage.drawLine({start:{x:px,y},end:{x:px,y:y+h},thickness:0.35,color:c});
+            }
+          }
+        };
         const drawnGroups=new Set();
         for(const item of pageEdits){
           const groupId=item.groupId||item.id;
@@ -2273,7 +2309,9 @@ function PdfEditorTool({t,back}) {
           const bgColor=rgb(channel(0),channel(2),channel(4));
           const baseH=Math.max(8,Number(item.pdfHeight)||size);
           // Mask every original overlapping text layer at its own exact source box.
-          outPage.drawRectangle({x:px-1,y:py-baseH*.32,width:coverW+3,height:baseH*1.42,color:bgColor,opacity:1,borderWidth:0});
+          const maskX=px-1,maskY=py-baseH*.32,maskW=coverW+3,maskH=baseH*1.42;
+          outPage.drawRectangle({x:maskX,y:maskY,width:maskW,height:maskH,color:bgColor,opacity:1,borderWidth:0});
+          restoreRules(maskX,maskY,maskW,maskH);
           // Draw the replacement only once per grouped visual text item.
           if(replacement && !drawnGroups.has(groupId)){
             drawnGroups.add(groupId);
