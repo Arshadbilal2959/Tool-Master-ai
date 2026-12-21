@@ -2108,7 +2108,7 @@ function PdfEditorTool({t,back}) {
       const group=(item.duplicateIds||[item.id]);
       const isCurrent=editing&&selected?.id===item.id;
       const value=isCurrent?draft:group.map(id=>edits[id]).find(v=>v!==undefined);
-      return value===undefined||value===item.text?null:{item,value:String(value),style:editStyles[item.id]||{}};
+      return value===undefined||(!isCurrent&&value===item.text)?null:{item,value:String(value),style:isCurrent?{fontSize,bold,italic,underline,textColor,fontFamily:item.fontFamily||'Arial, sans-serif'}:(editStyles[item.id]||{})};
     }).filter(Boolean);
     if(!changed.length)return;
     const pixels=ctx.getImageData(0,0,target.width,target.height);
