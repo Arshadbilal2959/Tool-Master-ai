@@ -445,6 +445,606 @@ function App() {
     window.scrollTo({top:0,behavior:"smooth"});
   };
 
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("tool");
+    if (!slug) return;
+    const match = tools.find(item => item[3] === slug);
+    if (match) {
+      setTool(match);
+      setAdmin(false);
+    }
+  }, []);
+
+  const toggleFav = (slug) => {
+    const next=favorites.includes(slug)?favorites.filter(x=>x!==slug):[...favorites,slug];
+    setFavorites(next); localStorage.setItem("tm_favorites",JSON.stringify(next));
+  };
+
+  const signOut = async () => {
+    if(supabase) await supabase.auth.signOut();
+    setUser(null); setProfile(null); setAdmin(false); setProfileOpen(false);
+  };
+
+  return <div className="app">
+    <GlobalStyle/>
+    {tool&&!admin&&<div className="appToolWatermark" aria-hidden="true"><img src="/toolmasterpro-logo.svg" alt="" /></div>}
+    <header className="header"><div className="container nav">
+      <div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.svg" alt="ToolMaster Pro logo" loading="eager" decoding="async" onError={e=>{e.currentTarget.style.display="none";}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div>
+      <nav className="navLinks">
+        <a href="#tools" onClick={()=>{setTool(null);setAdmin(false)}}>Tools</a>
+        <a href="#categories" onClick={()=>{setTool(null);setAdmin(false)}}>Categories</a>
+        <a href="#pricing" onClick={()=>{setTool(null);setAdmin(false)}}>Pricing</a>
+        <a href="#about" onClick={()=>{setTool(null);setAdmin(false)}}>About</a>
+        <a href="#contact" onClick={()=>{setTool(null);setAdmin(false)}}>Contact</a>
+        <a href="#terms" onClick={()=>{setTool(null);setAdmin(false)}}>Terms</a>
+        <a href="#privacy" onClick={()=>{setTool(null);setAdmin(false)}}>Privacy</a>
+        <a href="#notes" onClick={()=>{setTool(null);setAdmin(false)}}>Notes</a>
+        <a href="#seo-genius" onClick={()=>{const x=tools.find(t=>t[3]==="seo-genius");if(x)openTool(x)}} style={{fontWeight:900,color:"#ef2b2d"}}>SEO Genius AI</a>
+      </nav>
+      <div className="navActions">
+        <button className="iconBtn mobileOnly" onClick={()=>setMobile(!mobile)}>{mobile?<X/>:<Menu/>}</button>
+        <button className="iconBtn" onClick={()=>setDark(!dark)} title="Theme">{dark?<Sun size={17}/>:<Moon size={17}/>}</button>
+        {isAdmin && <button className="btn" onClick={()=>{setAdmin(!admin);setTool(null)}}><LayoutDashboard size={16}/><span>{admin?"Website":"Admin"}</span></button>}
+        {user ? <div className="profileMenu">
+          <button className="iconBtn" onClick={()=>setProfileOpen(!profileOpen)}><User size={17}/></button>
+          {profileOpen && <div className="profileCard">
+            <b>{profile?.full_name || user.email}</b><small>{profile?.username ? "@"+profile.username+" · " : ""}{user.email}</small>
+            <button className="btn" style={{width:"100%",justifyContent:"center"}} onClick={signOut}><LogOut size={15}/> Sign out</button>
+          </div>}
+        </div> : <><button className="btn" onClick={()=>{setAuthMode("signin");setAuthOpen(true)}}><LogIn size={16}/><span>Sign in</span></button><button className="btn primary" onClick={()=>{setAuthMode("signup");setAuthOpen(true)}}><UserPlus size={16}/><span>Sign up</span></button></>}
+      </div>
+    </div>
+    <PdfNavMenu openTool={openTool} activeId={tool?.[3]}/> 
+    {mobile&&<div className="container mobileNav" style={{paddingBottom:12,display:"flex",gap:16,flexWrap:"wrap"}}>
+      <a href="#tools" onClick={()=>{setMobile(false);setTool(null);}}>Tools</a>
+      <a href="#categories" onClick={()=>{setMobile(false);setTool(null);}}>Categories</a>
+      <a href="#pricing" onClick={()=>{setMobile(false);setTool(null);}}>Pricing</a>
+      <a href="#about" onClick={()=>{setMobile(false);setTool(null);}}>About</a>
+      <a href="#contact" onClick={()=>{setMobile(false);setTool(null);}}>Contact</a>
+      <a href="#terms" onClick={()=>{setMobile(false);setTool(null);}}>Terms</a>
+      <a href="#notes" onClick={()=>{setMobile(false);setTool(null);}}>Notes</a>
+      <a href="#seo-genius" onClick={()=>{setMobile(false);const x=tools.find(t=>t[3]==="seo-genius");if(x)openTool(x);}}>SEO Genius AI</a>
+    </div>}</header>
+
+    {admin ? <ToolErrorBoundary><Admin user={user} profile={profile} /></ToolErrorBoundary> : tool ? <div className="appToolLayer"><ToolErrorBoundary><ToolPage t={tool} back={()=>setTool(null)} user={user} openAuth={(mode="signin")=>{setAuthMode(mode);setAuthOpen(true)}}/></ToolErrorBoundary></div> :
+      <>
+        <section className="hero"><div className="heroInner">
+          <div className="pill"><Sparkles size={14}/> 100+ Free Online Tools · Browser-first</div>
+          <h1>One place for <span>every tool</span> you need.</h1>
+          <p>Fast, modern and privacy-friendly tools for PDF, images, SEO, text, developers, calculators, conversion and AI.</p>
+          <div className="searchBox"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search 100+ tools..."/><div className="kbd">Ctrl K</div></div>
+          <div className="stats"><div><b>{tools.length}+</b><small>Tools</small></div><div><b>{categories.length-1}</b><small>Categories</small></div><div><b>{user?"Signed in":"Open"}</b><small>Access</small></div></div>
+        </div></section>
+        <main className="main container" id="tools">
+          <section id="categories"><div className="toolbarWrap">
+            <button type="button" className="catScrollBtn" aria-label="Scroll categories left" onClick={()=>document.getElementById("tm-category-scroll")?.scrollBy({left:-420,behavior:"smooth"})}>‹</button>
+            <div id="tm-category-scroll" className="toolbar" onWheel={e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.currentTarget.scrollLeft+=e.deltaY;e.preventDefault();}}}>
+              {categories.map(([name,count])=>{const I=categoryIcons[name]||Wrench;return <button className={cat===name?"cat active":"cat"} onClick={()=>setCat(name)} key={name}><I size={17}/><span>{name}</span><em>{count}</em></button>})}
+            </div>
+            <button type="button" className="catScrollBtn" aria-label="Scroll categories right" onClick={()=>document.getElementById("tm-category-scroll")?.scrollBy({left:420,behavior:"smooth"})}>›</button>
+          </div></section>
+          <div className="sectionHead"><div><h2>{cat}</h2><p>{filtered.length} tools available</p></div></div>
+          <div className="grid">{filtered.map(t=><ToolCard key={t[3]} t={t} open={()=>openTool(t)} favorite={favorites.includes(t[3])} onFav={()=>toggleFav(t[3])}/>)}</div>
+          {!filtered.length&&<div className="empty">No tools found. Try another search.</div>}
+        </main>
+        <section id="online-tools-guide" className="container" style={{padding:"8px 24px 44px"}}>
+          <div className="panel" style={{padding:"clamp(20px,4vw,36px)"}}>
+            <div className="pill"><Globe2 size={14}/> ToolMaster Pro Online Tools Guide</div>
+            <h2>Free Online Tools for PDF, Images, CVs, SEO and Everyday Tasks</h2>
+            <p style={{color:"#667085",lineHeight:1.8}}>ToolMaster Pro brings useful browser-based utilities together in one place. Choose a tool for a specific task, add your file or information, review the result, and download or copy the output where supported. Many tools work directly in your browser; selected AI and server-powered features may send the information needed to provide the requested service.</p>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16,marginTop:18}}>
+              <div><h3>PDF Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Work with documents using PDF merge, split, compress, rotate, convert, edit and sign utilities. Review every converted or edited file before sharing it.</p></div>
+              <div><h3>Image Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Resize, crop, compress and convert common image formats for websites, documents and everyday projects. Choose dimensions and output formats that suit your needs.</p></div>
+              <div><h3>CV Maker</h3><p style={{color:"#667085",lineHeight:1.7}}>Prepare a professional CV with structured sections and selectable layouts. Check dates, contact details and work history before exporting your resume.</p></div>
+              <div><h3>SEO & Website Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Create metadata, prepare robots.txt and sitemap files, inspect keyword density and generate QR codes. Always review generated SEO settings before publishing.</p></div>
+              <div><h3>Text, Developer & Converter Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Use text utilities, encoding helpers, developer tools, calculators and file converters for common work and study tasks.</p></div>
+              <div><h3>AI & Education Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Explore selected AI-assisted learning and creative workflows. AI output can contain errors, so verify important information independently.</p></div>
+            </div>
+            <h2 style={{marginTop:28}}>How to Use ToolMaster Pro</h2>
+            <ol style={{color:"#667085",lineHeight:1.9,paddingLeft:22}}>
+              <li>Find a tool using the search field or select its category above.</li>
+              <li>Read the tool instructions and provide the required file, text or settings.</li>
+              <li>Run the tool and check the result carefully.</li>
+              <li>Download or copy the output when the tool offers that option.</li>
+            </ol>
+            <h2 style={{marginTop:26}}>Frequently Asked Questions</h2>
+            <div style={{display:"grid",gap:12,color:"#667085",lineHeight:1.75}}>
+              <details><summary style={{cursor:"pointer",fontWeight:700,color:"#10234b"}}>Are the online tools free to use?</summary><p>Many ToolMaster Pro utilities are available without an account. Some AI-powered or advanced features may have usage limits or plan requirements shown in the tool.</p></details>
+              <details><summary style={{cursor:"pointer",fontWeight:700,color:"#10234b"}}>Do I need to install software?</summary><p>No installation is needed for the website tools. Open the website in a modern browser and choose the tool you need.</p></details>
+              <details><summary style={{cursor:"pointer",fontWeight:700,color:"#10234b"}}>Are my files uploaded to a server?</summary><p>Processing depends on the selected tool. Browser-first tools may process locally, while selected features use server-side or third-party processing. Check the tool instructions and Privacy Policy before submitting private information.</p></details>
+              <details><summary style={{cursor:"pointer",fontWeight:700,color:"#10234b"}}>Does an SEO tool guarantee a first-page Google ranking?</summary><p>No. SEO utilities can help prepare and review website elements, but rankings depend on many factors including relevance, helpful content, competition, technical quality and links.</p></details>
+            </div>
+            <p style={{marginTop:22,color:"#667085"}}>Explore the <a href="#tools">online tools directory</a>, read our <a href="#about">About page</a>, or contact <a href="mailto:arshadjani2959@gmail.com">ToolMaster Pro support</a>.</p>
+          </div>
+        </section>
+      </>
+    }
+
+    <section id="pricing" className="container" style={{padding:"20px 24px 60px"}}>
+      <div className="sectionHead"><div><h2>AI Pricing</h2><p>Student AI and Text-to-Video plans are ready for future billing integration.</p></div></div>
+      <div className="grid">
+        <div className="panel"><h3>Student AI Helper</h3><p style={{color:"#7c879a"}}>Free, Silver, Gold, Demand and Platinum plans.</p></div>
+        <div className="panel"><h3>Text-to-Video</h3><p style={{color:"#7c879a"}}>Free, Starter, Pro, Business and Platinum plans.</p></div>
+      </div>
+    </section>
+    <section id="about" className="container" style={{padding:"28px 24px 20px"}}>
+      <div className="panel" style={{padding:"28px"}}>
+        <div className="sectionHead"><div><div className="pill"><Sparkles size={14}/> About ToolMaster Pro</div><h2>One place for every tool you need.</h2></div></div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:14}}>
+          <div className="card"><h3>Fast & Simple</h3><p>Easy-to-use online tools with clear workflows and instant results.</p></div>
+          <div className="card"><h3>Privacy First</h3><p>Browser-first processing is used where practical, with secure server processing for supported features.</p></div>
+          <div className="card"><h3>100+ Tools</h3><p>PDF, image, SEO, text, developer, calculator, converter and AI tools in one place.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" className="container" style={{padding:"20px 24px 50px"}}>
+      <div className="workspace">
+        <div className="panel">
+          <div className="pill"><Mail size={14}/> Contact ToolMaster Pro</div>
+          <h2 style={{marginBottom:8}}>We'd love to hear from you.</h2>
+          <p style={{color:"#7c879a",lineHeight:1.6}}>Send feedback, report a broken tool, request a feature, or ask a question.</p>
+          <div style={{display:"grid",gap:10,marginTop:16}}>
+            <div className="twoFields">
+              <label>Name<input id="contact-name" placeholder="Your name"/></label>
+              <label>Email<input id="contact-email" type="email" placeholder="you@example.com"/></label>
+            </div>
+            <label>Message<textarea id="contact-message" placeholder="How can we help?"></textarea></label>
+            <button className="btn primary" type="button" onClick={()=>{
+              const name=document.getElementById("contact-name")?.value?.trim()||"";
+              const email=document.getElementById("contact-email")?.value?.trim()||"";
+              const message=document.getElementById("contact-message")?.value?.trim()||"";
+              if(!name||!email||!message){alert("Please fill in name, email and message.");return;}
+              if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){alert("Please enter a valid email.");return;}
+              const body=message+"\\n\\nName: "+name+"\\nReply email: "+email;
+              window.location.href="mailto:arshadjani2959@gmail.com?subject="+encodeURIComponent("ToolMaster Pro Contact")+"&body="+encodeURIComponent(body);
+            }}><Mail size={16}/> Email Us</button>
+            <p style={{fontSize:13,color:"#7c879a",margin:"2px 0 0"}}>This opens your device's email app with your message prepared. If no email app opens, write directly to <a href="mailto:arshadjani2959@gmail.com">arshadjani2959@gmail.com</a>.</p>NAL ALL-TOOLS BUILD */
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import { createClient } from "@supabase/supabase-js";
+import {
+  Search, Wrench, FileText, Image as ImageIcon, Code2, Globe2, Calculator,
+  ArrowRight, ShieldCheck, Zap, Sparkles, Upload, Copy, Download, CheckCircle2,
+  LockKeyhole, Settings, LayoutDashboard, Trash2, RefreshCw, Eye, Printer,
+  LogIn, UserPlus, LogOut, Menu, X, Heart, History, User, Mail, KeyRound,
+  ChevronRight, Star, Moon, Sun, ExternalLink, AlertCircle, Check, CreditCard
+} from "lucide-react";
+
+/* ============================================================
+   ToolMaster Pro — single-file production-minded frontend
+   Required Vercel environment variables:
+   VITE_SUPABASE_URL
+   VITE_SUPABASE_ANON_KEY (or VITE_SUPABASE_PUBLISHABLE_KEY)
+   Optional:
+   VITE_API_BASE_URL or VITE_SUPABASE_FUNCTION_URL
+   ============================================================ */
+
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "";
+const SUPABASE_KEY =
+  import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  "";
+const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+const tools = [
+  ["Text to Video","AI & Video","Turn a written prompt or script into an AI video project.","text-to-video"],
+  ["Student AI Helper","AI & Education","Ask questions or upload a study image/PDF and get step-by-step AI help.","student-ai-helper"],
+  ["CV Maker","Utility Tools","Build a professional, ATS-friendly CV with customizable templates and PDF export.","cv-maker"],
+  ["PDF to Word","PDF Tools","Convert PDF documents into editable Word files.","pdf-word"],
+  ["Word to PDF","PDF Tools","Convert Word documents into a PDF-ready document.","word-pdf"],
+  ["PDF to JPG","PDF Tools","Turn PDF pages into JPG images.","pdf-jpg"],
+  ["JPG to PDF","PDF Tools","Create a PDF from JPG or PNG images.","jpg-pdf"],
+  ["Merge PDF","PDF Tools","Combine multiple PDF files into one.","merge-pdf"],
+  ["Split PDF","PDF Tools","Split selected PDF pages into separate files.","split-pdf"],
+  ["Compress PDF","PDF Tools","Optimize PDF objects and remove unnecessary overhead.","compress-pdf"],
+  ["Rotate PDF","PDF Tools","Rotate PDF pages to the correct orientation.","rotate-pdf"],
+  ["PDF Unlock","PDF Tools","Create an unrestricted copy of supported PDFs.","pdf-unlock"],
+  ["Edit & Sign PDF","PDF Tools","Edit PDF text, add text and images, fill supported forms, create links, sign and annotate PDFs online.","edit-pdf"],
+  ["PDF Watermark","PDF Tools","Add a watermark to PDF pages.","pdf-watermark"],
+  ["Image Compressor","Image Tools","Compress JPG, PNG and WebP images.","image-compressor"],
+  ["Image Resizer","Image Tools","Resize images to exact dimensions.","image-resizer"],
+  ["Image Cropper","Image Tools","Crop images online.","image-cropper"],
+  ["JPG to PNG","Image Tools","Convert JPG images to PNG.","jpg-png"],
+  ["PNG to JPG","Image Tools","Convert PNG images to JPG.","png-jpg"],
+  ["WebP Converter","Image Tools","Convert images to and from WebP.","webp-converter"],
+  ["Image Background Remover","Image Tools","Remove simple near-uniform backgrounds locally.","background-remover"],
+  ["Image to Text","Image Tools","Extract text from an image with browser OCR.","image-text"],
+  ["QR Code Generator","SEO & Marketing","Create custom QR codes from text or links.","qr-generator"],
+  ["Meta Tag Generator","SEO & Marketing","Generate SEO-ready meta tags.","meta-tags"],
+  ["Sitemap Generator","SEO & Marketing","Create a basic XML sitemap.","sitemap"],
+  ["Robots.txt Generator","SEO & Marketing","Generate a robots.txt file.","robots"],
+  ["Keyword Density Checker","SEO & Marketing","Analyze keyword frequency in text.","keyword-density"],
+  ["URL Encoder","SEO & Marketing","Encode URLs safely.","url-encoder"],
+  ["Word Counter","Text Tools","Count words, characters and sentences.","word-counter"],
+  ["Case Converter","Text Tools","Convert text to upper, lower, title or sentence case.","case-converter"],
+  ["Text Cleaner","Text Tools","Remove extra spaces and clean text.","text-cleaner"],
+  ["Lorem Ipsum Generator","Text Tools","Generate placeholder text.","lorem"],
+  ["Duplicate Line Remover","Text Tools","Remove duplicate lines from text.","duplicate-lines"],
+  ["Text Sorter","Text Tools","Sort lines alphabetically.","text-sorter"],
+  ["JSON Formatter","Developer Tools","Format and validate JSON.","json-formatter"],
+  ["JSON Minifier","Developer Tools","Minify JSON for compact output.","json-minifier"],
+  ["Base64 Encoder","Developer Tools","Encode text to Base64.","base64-encode"],
+  ["Base64 Decoder","Developer Tools","Decode Base64 text.","base64-decode"],
+  ["HTML Formatter","Developer Tools","Format HTML code.","html-formatter"],
+  ["CSS Formatter","Developer Tools","Format CSS code.","css-formatter"],
+  ["JavaScript Minifier","Developer Tools","Compact JavaScript text.","js-minifier"],
+  ["UUID Generator","Developer Tools","Generate unique UUID values.","uuid"],
+  ["Hash Generator","Developer Tools","Create common text hashes locally.","hash"],
+  ["Timestamp Converter","Developer Tools","Convert Unix timestamps.","timestamp"],
+  ["Password Generator","Security Tools","Generate strong random passwords locally.","password"],
+  ["Password Strength Checker","Security Tools","Check password strength locally.","password-strength"],
+  ["MD5 Hash Generator","Security Tools","Generate an MD5 hash locally.","md5"],
+  ["SHA-256 Generator","Security Tools","Generate SHA-256 hashes using your browser.","sha256"],
+  ["Percentage Calculator","Calculator Tools","Calculate percentages quickly.","percentage"],
+  ["Age Calculator","Calculator Tools","Calculate age from date of birth.","age"],
+  ["BMI Calculator","Calculator Tools","Calculate body mass index.","bmi"],
+  ["Discount Calculator","Calculator Tools","Calculate sale discounts.","discount"],
+  ["Loan Calculator","Calculator Tools","Estimate monthly loan payments.","loan"],
+  ["GST Calculator","Calculator Tools","Calculate GST-inclusive or exclusive amounts.","gst"],
+  ["Tip Calculator","Calculator Tools","Calculate tips and split bills.","tip"],
+  ["Time Calculator","Calculator Tools","Add and subtract time values.","time"],
+  ["Unit Converter","Converter Tools","Convert common units.","units"],
+  ["Length Converter","Converter Tools","Convert length measurements.","length"],
+  ["Weight Converter","Converter Tools","Convert weight measurements.","weight"],
+  ["Temperature Converter","Converter Tools","Convert Celsius, Fahrenheit and Kelvin.","temperature"],
+  ["Currency Converter","Converter Tools","Enter an exchange rate and convert currencies.","currency"],
+  ["Data Storage Converter","Converter Tools","Convert bytes, KB, MB and GB.","storage"],
+  ["Color Converter","Developer Tools","Convert HEX, RGB and HSL values.","color"],
+  ["IP Address Info","Network Tools","Inspect the public IP address visible to your browser.","ip-info"],
+  ["HTTP Status Checker","Network Tools","Explain common HTTP status codes.","http-status"],
+  ["Regex Tester","Developer Tools","Test regular expressions in your browser.","regex"],
+  ["Cron Expression Helper","Developer Tools","Build common cron expressions.","cron"],
+  ["HTML Entity Encoder","Developer Tools","Encode HTML entities.","html-entities"],
+  ["URL Parser","Developer Tools","Break a URL into its parts.","url-parser"],
+  ["Email Validator","Utility Tools","Validate email address format.","email-validator"],
+  ["Phone Number Formatter","Utility Tools","Clean and format phone numbers.","phone"],
+  ["Date Difference Calculator","Calculator Tools","Calculate the difference between dates.","date-difference"],
+  ["Random Number Generator","Utility Tools","Generate random numbers.","random-number"],
+  ["Random Password Generator","Security Tools","Generate secure random passwords.","random-password"],
+  ["Text Reverser","Text Tools","Reverse any text.","text-reverser"],
+  ["Palindrome Checker","Text Tools","Check whether text is a palindrome.","palindrome"],
+  ["Reading Time Calculator","Text Tools","Estimate reading time for text.","reading-time"],
+  ["Character Counter","Text Tools","Count characters with and without spaces.","characters"],
+  ["Number to Words","Utility Tools","Convert numbers to English words.","number-words"],
+  ["Roman Numeral Converter","Utility Tools","Convert numbers to Roman numerals.","roman"],
+  ["Barcode Generator","SEO & Marketing","Generate a simple barcode asset.","barcode"],
+  ["Open Graph Generator","SEO & Marketing","Create Open Graph meta tags.","open-graph"],
+  ["Schema Markup Generator","SEO & Marketing","Create basic JSON-LD schema templates.","schema"],
+  ["Favicon Generator","SEO & Marketing","Create a favicon PNG from an image.","favicon"],
+  ["UTM Builder","SEO & Marketing","Build campaign tracking URLs.","utm"],
+  ["HTML Previewer","Developer Tools","Preview HTML safely in a new tab.","html-preview"],
+  ["Markdown Previewer","Developer Tools","Preview basic Markdown.","markdown"],
+  ["SQL Formatter","Developer Tools","Format simple SQL statements.","sql"],
+  ["CSV to JSON","Developer Tools","Convert CSV text to JSON.","csv-json"],
+  ["JSON to CSV","Developer Tools","Convert simple JSON arrays to CSV.","json-csv"],
+  ["XML Formatter","Developer Tools","Format XML text.","xml"],
+  ["YAML to JSON","Developer Tools","Convert basic YAML key/value text to JSON.","yaml-json"],
+  ["CSS Color Picker","Developer Tools","Pick and inspect a color.","color-picker"],
+  ["Aspect Ratio Calculator","Calculator Tools","Calculate proportional dimensions.","aspect"],
+  ["Compound Interest Calculator","Calculator Tools","Estimate compound growth.","compound-interest"],
+  ["Scientific Calculator","Calculator Tools","Evaluate common scientific expressions safely.","scientific"],
+  ["Date Calculator","Calculator Tools","Add days to a date.","date-add"],
+  ["Business Name Generator","Utility Tools","Generate business name ideas from keywords.","business-name"],
+  ["Username Generator","Utility Tools","Generate username ideas.","username"],
+  ["Morse Code Converter","Text Tools","Convert text to Morse code.","morse"],
+  ["Binary Converter","Developer Tools","Convert text and numbers to binary.","binary"],
+  ["ASCII Converter","Developer Tools","Convert text to ASCII codes.","ascii"],
+  ["URL Slug Generator","SEO & Marketing","Create clean SEO slugs.","slug"],
+  ["SEO Genius AI","SEO & Marketing","AI-powered website SEO and AI Search Visibility auditor with real crawl-based checks and reports.","seo-genius"],
+  ["Text to Audio","AI & Video","Convert text into spoken audio with your browser voice engine.","text-to-audio"],
+  ["Keyword Research","SEO & Marketing","Generate keyword ideas, long-tail variations and search-intent groups from a seed keyword.","keyword-research"],
+  ["Stamp Generator","Design Tools","Create professional stamps and seals with instant PNG export.","stamp-generator"],
+  ["Logo Maker","Design Tools","Create professional logos with templates, shapes, icons, uploads and advanced customization.","logo-maker"]
+];
+
+const categoryIcons = {
+  "All Tools": Wrench, "PDF Tools": FileText, "Image Tools": ImageIcon,
+  "SEO & Marketing": Globe2, "Text Tools": FileText, "Developer Tools": Code2,
+  "Calculator Tools": Calculator, "Converter Tools": Wrench, "Security Tools": ShieldCheck,
+  "Utility Tools": Sparkles, "Network Tools": Globe2, "AI & Video": Sparkles,
+  "AI & Education": Sparkles, "Design Tools": Sparkles
+};
+
+const categories = [
+  "All Tools","PDF Tools","Image Tools","SEO & Marketing","Text Tools","Developer Tools",
+  "Calculator Tools","Converter Tools","Security Tools","Utility Tools","Network Tools",
+  "AI & Video","AI & Education","Design Tools"
+].map(name => [name, name === "All Tools" ? tools.length : tools.filter(x => x[1] === name).length]);
+
+const PLANS = [
+  {id:"free", name:"Free", credits:50, period:"daily", price:0, description:"50 AI credits every day"},
+  {id:"silver", name:"Silver", credits:500, period:"monthly", price:5, description:"For regular students"},
+  {id:"gold", name:"Gold", credits:2000, period:"monthly", price:15, popular:true, description:"For serious study"},
+  {id:"demand", name:"Demand", credits:10000, period:"monthly", price:49, description:"For heavy AI usage"},
+  {id:"platinum", name:"Platinum", credits:50000, period:"monthly", price:99, description:"Maximum AI access"}
+];
+
+const VIDEO_PLANS = [
+  {id:"video-free", name:"Free", credits:50, period:"monthly", price:0, description:"50 video credits for testing", features:["Short test clips","720p landscape/portrait","Basic generation"]},
+  {id:"video-starter", name:"Starter", credits:500, period:"monthly", price:9, description:"For creators getting started", features:["500 video credits","Priority queue","HD downloads"]},
+  {id:"video-pro", name:"Pro", credits:2000, period:"monthly", price:29, popular:true, description:"For regular creators", features:["2,000 video credits","Priority generation","Commercial projects"]},
+  {id:"video-business", name:"Business", credits:10000, period:"monthly", price:79, description:"For teams and heavy usage", features:["10,000 video credits","Higher priority","Commercial projects"]},
+  {id:"video-platinum", name:"Platinum", credits:50000, period:"monthly", price:199, description:"Maximum video access", features:["50,000 video credits","Highest priority","Commercial projects"]}
+];
+
+function PlanCards({title,plans,selected,onSelect,openAuth,user,kind}) {
+  return <div className="panel" style={{marginTop:16,padding:18}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:12}}>
+      <div>
+        <h3 style={{margin:"0 0 4px"}}>{title}</h3>
+        <small style={{color:"#7d889b"}}>Choose a plan. AI usage remains protected by your signed-in account.</small>
+      </div>
+      {selected && <div className="pill"><CheckCircle2 size={14}/> {plans.find(p=>p.id===selected)?.name||"Selected"}</div>}
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:12}}>
+      {plans.map((p)=>(
+        <div key={p.id} className="card" style={{position:"relative",border:p.id===selected?"2px solid #6d4aff":"1px solid #e5e7ef",boxShadow:p.id===selected?"0 10px 30px rgba(109,74,255,.12)":"none"}}>
+          {p.popular && <div className="pill" style={{position:"absolute",right:10,top:10}}>Popular</div>}
+          <div style={{fontWeight:800,fontSize:18}}>{p.name}</div>
+          <div style={{fontSize:28,fontWeight:900,marginTop:8}}>{p.price===0?"Free":`$${p.price}`}<small style={{fontSize:12,fontWeight:500,color:"#8490a3"}}>{p.price===0?"":" / month"}</small></div>
+          <div style={{color:"#7d889b",fontSize:13,margin:"8px 0 10px"}}>{p.description}</div>
+          <div style={{fontWeight:700,fontSize:13,marginBottom:8}}>{p.credits.toLocaleString()} credits · {p.period}</div>
+          {Array.isArray(p.features)&&<div style={{display:"grid",gap:5,marginBottom:12}}>{p.features.map(f=><small key={f} style={{display:"flex",gap:6,alignItems:"center"}}><Check size={13}/>{f}</small>)}</div>}
+          <button className={p.id===selected?"btn primary":"btn"} style={{width:"100%",justifyContent:"center"}} onClick={()=>{
+            onSelect?.(p.id);
+            if(!user) openAuth?.("signin");
+          }}>
+            {p.id===selected?"Selected":"Choose "+p.name}
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>;
+}
+
+const iconForCategory = (cat) => ({
+  "PDF Tools": <FileText size={19}/>,
+  "Image Tools": <ImageIcon size={19}/>,
+  "SEO & Marketing": <Globe2 size={19}/>,
+  "Text Tools": <FileText size={19}/>,
+  "Developer Tools": <Code2 size={19}/>,
+  "Calculator Tools": <Calculator size={19}/>,
+  "Converter Tools": <RefreshCw size={19}/>,
+  "Security Tools": <ShieldCheck size={19}/>,
+  "Utility Tools": <Wrench size={19}/>,
+  "Network Tools": <Globe2 size={19}/>,
+  "AI & Video": <Sparkles size={19}/>,
+  "AI & Education": <Star size={19}/>
+}[cat] || <Wrench size={19}/>);
+
+const downloadBlob = (blob, name) => {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+const downloadText = (text, name, type="text/plain;charset=utf-8") =>
+  downloadBlob(new Blob([text], {type}), name);
+
+async function getSupabaseAccessToken() {
+  try {
+    if (!supabase) return "";
+    const { data, error } = await supabase.auth.getSession();
+    if (error) return "";
+    return data?.session?.access_token || "";
+  } catch {
+    return "";
+  }
+}
+
+async function loadLib(name) {
+  const urls = {
+    "pdf-lib":"https://esm.sh/pdf-lib@1.17.1",
+    "pdfjs":"https://esm.sh/pdfjs-dist@4.10.38/legacy/build/pdf.mjs",
+    "html2canvas":"https://esm.sh/html2canvas@1.4.1",
+    "jspdf":"https://esm.sh/jspdf@2.5.2",
+    "docx":"https://esm.sh/docx@9.5.0",
+    "mammoth":"https://esm.sh/mammoth@1.9.0",
+    "qrcode":"https://esm.sh/qrcode@1.5.4",
+    "jsbarcode":"https://esm.sh/jsbarcode@3.11.6",
+    "tesseract":"https://esm.sh/tesseract.js@5.1.1",
+    "bg-remove":"https://esm.sh/@imgly/background-removal@1.7.0?bundle"
+  };
+  if (!urls[name]) throw new Error("Library not configured");
+  const mod=await import(/* @vite-ignore */ urls[name]);
+  if(name==="pdfjs" && mod?.GlobalWorkerOptions){mod.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";}
+  return mod;
+}
+
+
+const css = `
+:root{
+  --bg:#fbfbfe;--panel:#ffffff;--panel2:#f7f7fb;--text:#182033;--muted:#7d879b;
+  --line:#e7e9f0;--brand:#6c4cf5;--brand2:#8b68ff;--good:#19b77a;--danger:#ef4444;
+  --shadow:0 12px 40px rgba(36,31,79,.08);--sidebar:#ffffff;--soft:#f3f0ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+a{color:inherit;text-decoration:none}.app{min-height:100vh}
+.container{max-width:1440px;margin:auto;padding:0 24px}
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}.brand span span{color:var(--brand)}
+.brandLogo{display:block;width:158px;height:88px;max-width:100%;object-fit:contain;object-position:left center;flex:0 0 auto}
+@media(max-width:900px){.nav{min-height:88px}.brandLogo{width:136px;height:76px}}
+@media(max-width:600px){.nav{min-height:78px}.brandLogo{width:112px;height:64px}}
+.toolPage{position:relative;isolation:isolate}
+.appToolWatermark{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:0;opacity:.045;overflow:hidden}
+.appToolWatermark img{width:min(68vw,760px);max-height:72vh;object-fit:contain}
+.appToolLayer{position:relative;z-index:1}
+.brandIcon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7657ff,#9277ff);color:#fff;box-shadow:0 8px 20px rgba(108,76,245,.24)}
+.navLinks{display:flex;gap:28px;color:#4e576a;font-size:14px}.navLinks a:hover{color:var(--brand)}
+.navActions{display:flex;gap:9px;align-items:center}.btn,.iconBtn{border:1px solid #dfe2ea;background:#fff;color:#263044;border-radius:11px;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;font-weight:750}
+.btn:hover,.iconBtn:hover{border-color:#cdd1dc;background:#fafafe}.btn.primary{border-color:transparent;color:#fff;background:linear-gradient(135deg,#6c4cf5,#8060f6);box-shadow:0 8px 22px rgba(108,76,245,.22)}
+.btn.ghost{background:transparent}.btn.danger{color:#dc3545;border-color:#ffd7dc;background:#fff7f8}.iconBtn{padding:9px}
+.hero{padding:76px 22px 44px;text-align:center;background:linear-gradient(180deg,#ffffff 0%,#fbfbff 72%,#f7f6fd 100%)}
+.heroInner{max-width:920px;margin:auto}.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #e5e1ff;background:#faf8ff;border-radius:999px;color:#6c4cf5;font-size:12px;font-weight:800}
+.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.02;letter-spacing:-.055em;margin:19px 0 14px}.hero h1 span{color:var(--brand)}
+.hero p{max-width:760px;margin:0 auto;color:#778196;font-size:17px;line-height:1.7}
+.searchBox{max-width:760px;margin:28px auto 0;display:flex;align-items:center;gap:12px;border:1px solid #dfe2ea;padding:5px 7px 5px 16px;background:#fff;border-radius:14px;box-shadow:var(--shadow)}
+.searchBox input{flex:1;border:0;outline:0;background:transparent;color:var(--text);padding:13px 2px}.searchBox .kbd{font-size:11px;color:#8a94a7;border:1px solid #e4e6ee;padding:5px 8px;border-radius:8px}
+.stats{display:flex;justify-content:center;gap:52px;margin-top:26px}.stats b{display:block;font-size:22px}.stats small{color:#8b94a7}
+.main{padding-bottom:70px}.toolbarWrap{display:flex;align-items:center;gap:8px;width:100%;padding:10px 0 18px}.toolbar{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;flex:1;min-width:0;padding:2px 2px 10px;scroll-behavior:smooth;scrollbar-width:auto;overscroll-behavior-x:contain}.toolbar::-webkit-scrollbar{height:8px}.toolbar::-webkit-scrollbar-thumb{background:#c7cbd6;border-radius:99px}.toolbar::-webkit-scrollbar-track{background:#f1f3f7;border-radius:99px}.cat{flex:0 0 auto}
+.catScrollBtn{flex:0 0 38px;width:38px;height:42px;border:1px solid #e2e5ed;background:#fff;border-radius:11px;color:#182033;font-size:25px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(30,35,50,.05)}.catScrollBtn:hover{border-color:#c9c2ff;background:#f7f5ff}.catScrollBtn:active{transform:scale(.97)}
+.cat{white-space:nowrap;border:1px solid #e2e5ed;background:#fff;color:#606b80;border-radius:11px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(30,35,50,.03)}.cat.active{background:#f0edff;color:#684af0;border-color:#d8d1ff}.cat em{font-style:normal;font-size:11px;color:#96a0b2}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;margin:18px 0 16px}.sectionHead h2{margin:0;font-size:27px;letter-spacing:-.02em}.sectionHead p{margin:5px 0 0;color:#8a93a5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.card{position:relative;padding:18px;border:1px solid #e4e6ed;background:#fff;border-radius:16px;min-height:168px;transition:.18s;cursor:pointer;overflow:hidden;box-shadow:0 4px 16px rgba(36,31,79,.035)}
+.card:hover{transform:translateY(-2px);border-color:#d5cdfd;box-shadow:0 12px 28px rgba(108,76,245,.10)}.toolIcon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#f2efff;border:1px solid #e4ddff;color:#6d50ee}
+.cardBody span,.toolHero span{font-size:11px;color:#8a93a6;text-transform:uppercase;letter-spacing:.08em}.cardBody h3{margin:11px 0 8px;font-size:17px}.cardBody p{margin:0;color:#7c879a;line-height:1.55;font-size:13px}.arrow{position:absolute;right:15px;bottom:15px;color:#9aa3b4}
+.empty{border:1px dashed #dfe2ea;padding:55px;border-radius:16px;text-align:center;color:#8b94a6}
+.toolPage{max-width:1440px;margin:auto;padding:28px 24px 70px}.back{border:0;background:transparent;color:#727d90;display:inline-flex;align-items:center;gap:5px;padding:7px 0}
+.toolHero{display:flex;gap:15px;align-items:center;margin:18px 0 20px}.toolHero h1{margin:5px 0;font-size:32px;letter-spacing:-.03em}.toolHero p{margin:0;color:#7c879a}
+.workspace,.aiHelper{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel,.aiCard,.adminCard{border:1px solid #e4e6ed;background:#fff;border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.panel label,.aiCard label{display:block;color:#556075;font-size:12px;font-weight:800;margin-bottom:8px}.panel textarea,.aiCard textarea,.panel input,.panel select,.aiCard input,.aiCard select{width:100%;border:1px solid #dfe2ea;background:#fff;color:#1d2737;border-radius:11px;padding:12px;outline:0}.panel textarea,.aiCard textarea{min-height:300px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.notice{margin-top:16px;padding:12px 14px;border:1px solid #e1dcff;background:#faf8ff;border-radius:11px;color:#6d638f;display:flex;gap:9px;align-items:flex-start}
+.uploadBox{display:flex;align-items:center;gap:13px;border:1px dashed #cfc8fb;padding:15px;border-radius:13px;background:#fbfaff;cursor:pointer;margin:0 0 12px}.uploadBox input{display:none}.uploadBox strong{display:block;margin-top:4px;color:#7f8899;font-size:11px}
+.answer{min-height:300px;white-space:pre-wrap;line-height:1.7;color:#334055;background:#fafbfc;border:1px solid #e4e6ed;border-radius:12px;padding:16px}
+.videoOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.videoPlaceholder{min-height:310px;border-radius:14px;background:linear-gradient(145deg,#f7f4ff,#ffffff);display:grid;place-items:center;text-align:center;border:1px solid #e6e2f7;padding:20px}.playCircle{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:#eee9ff;color:#6c4cf5;font-size:25px}
+.admin{max-width:1280px;margin:auto;padding:42px 24px 80px}.adminTop{display:flex;justify-content:space-between;align-items:end;gap:18px}.adminTop h1{font-size:40px;margin:10px 0}.adminTop p{color:#7c879a;max-width:700px}.adminGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:28px}.adminCard h3{margin:13px 0 6px}.adminCard p{color:#7c879a;min-height:44px}.ok{color:#15a875}
+.footer{border-top:1px solid var(--line);padding:35px 22px 50px;color:#7f899b;background:#fff}.footerInner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.modalBack{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(30,25,56,.32);backdrop-filter:blur(10px);padding:18px}.modal{width:min(480px,100%);background:#fff;border:1px solid #e2e4eb;border-radius:18px;padding:24px;box-shadow:0 30px 90px rgba(40,35,70,.2)}.modalHead{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:5px 0}.modal p{color:#7c879a;line-height:1.6}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#5b667a;margin-bottom:6px}.field input{width:100%;padding:12px;border-radius:10px;border:1px solid #dfe2ea;background:#fff;color:#1d2737;outline:0}.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.authTabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid #e2e4eb;padding:4px;border-radius:11px;margin:15px 0}.authTabs button{border:0;padding:10px;border-radius:8px;background:transparent;color:#7e8899}.authTabs button.active{background:#f0edff;color:#684af0}.formError,.formSuccess{padding:11px 12px;border-radius:10px;margin:10px 0;font-size:13px}.formError{background:#fff4f5;color:#c2394b;border:1px solid #ffd6dc}.formSuccess{background:#f0fbf6;color:#23845f;border:1px solid #ccefe0}
+.profileMenu{position:relative}.profileCard{position:absolute;right:0;top:50px;width:260px;background:#fff;border:1px solid #e2e4eb;border-radius:14px;padding:14px;box-shadow:var(--shadow);z-index:70}.profileCard b{display:block}.profileCard small{display:block;color:#7f8999;margin:3px 0 12px}.mobileOnly{display:none}
+
+.pdfProEditor{border:1px solid #e3e5ed;border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 16px 45px rgba(50,43,110,.08)}
+.pdfEditorTop{padding:18px 20px;border-bottom:1px solid #eceef4;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.pdfTopTitle h2{margin:0;font-size:27px;letter-spacing:-.03em}.pdfTopTitle p{margin:5px 0 0;color:#8992a3}.pdfTopActions{display:flex;align-items:center;gap:9px}.pdfEditorToolbar{display:flex;align-items:stretch;gap:8px;padding:10px 12px;border-bottom:1px solid #e6e8ee;overflow:auto;background:#fff}.pdfAction{min-width:94px;border:1px solid #dfe3ec;background:#fff;border-radius:11px;padding:10px 11px;color:#58647a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:800}.pdfAction:hover{border-color:#bfb8f9;background:#faf9ff}.pdfAction.active{color:#6648ef;border-color:#8e77fa;background:#f6f2ff;box-shadow:inset 0 0 0 1px rgba(108,76,245,.08)}.pdfAction span{white-space:nowrap}.dangerAction{color:#dc4451}.spacer{flex:1;min-width:12px}.pdfControlBar{padding:9px 14px;border-bottom:1px solid #e8eaf0;background:#fbfbfd;display:flex;justify-content:space-between;align-items:center;gap:12px}.pageControl,.zoomControl{display:flex;align-items:center;gap:8px;color:#5c6678;font-size:13px}.pageControl input,.zoomControl select{height:34px;border:1px solid #dfe2e9;border-radius:8px;padding:6px 8px;background:#fff}.zoomControl select{width:82px}.pdfWorkspace{display:grid;grid-template-columns:285px minmax(0,1fr);min-height:750px;background:#f1f2f6}.pdfToolsPanel{background:#fff;border-right:1px solid #e2e5eb;padding:18px;overflow:auto}.pdfToolsPanel h3{margin:0 0 8px;font-size:17px}.panelHint,.emptyHint{font-size:12px;line-height:1.55;color:#8891a2}.pdfToolsPanel label{display:grid;gap:6px;margin-top:13px;font-size:12px;font-weight:800;color:#566176}.pdfToolsPanel input,.pdfToolsPanel textarea,.pdfToolsPanel select{width:100%;border:1px solid #dfe2ea;border-radius:9px;padding:9px 10px;background:#fff;color:#1b2435;outline:none}.pdfToolsPanel textarea{min-height:82px;resize:vertical}.twoFields{display:grid;grid-template-columns:1fr 1fr;gap:9px}.inlineButtons{display:flex;gap:8px;margin-top:10px}.toggle{width:38px;height:38px;border:1px solid #dfe2ea;background:#fff;border-radius:9px}.toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.selectionInfo{display:grid;gap:5px;padding:10px;margin-top:12px;background:#faf8ff;border:1px solid #e3ddff;border-radius:10px;color:#6447ed;font-size:12px}.selectionInfo span{color:#6f7788;line-height:1.45}.detectedList{display:grid;gap:6px;margin-top:14px}.detectedList>b{font-size:12px;color:#5d6779}.detected{border:1px solid #e5e7ed;background:#fff;border-radius:8px;padding:8px;text-align:left;font-size:11px;color:#586477;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.detected.active{border-color:#8e79f6;background:#f7f4ff;color:#6142e7}.editControls{display:grid;gap:10px;margin-top:13px}.formatButtons{display:flex;gap:8px}.formatButtons .toggle{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #dfe2ea;background:#fff;border-radius:9px;padding:9px 8px;color:#596477;font-weight:700}.formatButtons .toggle.on{border-color:#8f78f8;background:#f2eeff;color:#6848ef}.downloadBtn{width:100%;justify-content:center;margin-top:8px}.fileBadge{margin-top:9px;padding:8px;border-radius:8px;background:#effaf5;color:#15966a;font-size:11px}.applyBtn{width:100%;justify-content:center;margin-top:18px}.pdfViewer{padding:24px;display:flex;justify-content:center;align-items:flex-start;overflow:auto}.pdfPaperLive{position:relative;background:#fff;box-shadow:0 10px 34px rgba(30,35,50,.16);border:1px solid #d9dce4;flex:none}.pdfPaperLive canvas{display:block;width:100%;height:100%}.pdfPaperLive .pdfPreviewCanvas{position:absolute;left:0;top:0;z-index:2;pointer-events:none}.pdfTextOverlay{position:absolute;left:0;top:0;z-index:6;pointer-events:none}.textEditItem{position:absolute;pointer-events:auto;max-width:100%;overflow:visible;box-sizing:border-box}.textHotspot{width:100%;height:100%;max-width:100%;display:block;box-sizing:border-box;padding:0 1px;pointer-events:auto;border:1px solid transparent;background:transparent;color:transparent;cursor:text;text-align:left;overflow:hidden;border-radius:3px}.textHotspot:hover{background:rgba(112,82,245,.10);border:1px dashed rgba(112,82,245,.75)}.textHotspot.selected{background:rgba(112,82,245,.14);border:2px solid #8062f4;color:transparent}.editedPreviewText{display:block;box-sizing:border-box;line-height:1.05;position:relative;z-index:18}.inlinePdfInput{position:absolute;left:0;top:-2px;z-index:20;box-sizing:border-box;min-width:52px;max-width:min(360px,calc(100vw - 80px));border:1px dashed #7050f5;border-radius:2px;padding:0 2px;background:transparent!important;color:inherit;font-family:inherit;outline:none;box-shadow:none;opacity:1}.liveGhost{position:absolute;padding:2px 3px;background:rgba(255,255,255,.78);border:1px dashed rgba(108,76,245,.65);font-weight:500;pointer-events:none;white-space:pre-wrap;max-width:75%}.signGhost{font-family:cursive;color:#1c2a58;border-bottom:1px solid #1c2a58;background:rgba(255,255,255,.7)}.pdfFileBar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid #e7e9ef;flex-wrap:wrap}.pdfFileBar>div:first-child{display:flex;flex-direction:column;gap:3px}.pdfFileBar span{color:#8991a1;font-size:12px}.pdfPrivacy{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px;background:#fbfbfd;border-top:1px solid #eef0f4;color:#7f8899;font-size:12px}.pdfEmptyState{margin:28px;border:2px dashed #dcd8fb;border-radius:18px;background:linear-gradient(180deg,#fcfbff,#f8f7ff);min-height:420px;display:grid;place-items:center;text-align:center;padding:50px 20px;cursor:pointer}.pdfUploadIcon{width:74px;height:74px;border-radius:20px;display:grid;place-items:center;color:#6c4cf5;background:#eeeaff;box-shadow:0 12px 28px rgba(108,76,245,.13)}.pdfEmptyState h3{margin:0;font-size:25px}.pdfEmptyState p{margin:0;color:#858ea0}.pdfEmptyState small{color:#9299a8}
+.pdfEditorShell{border:1px solid #e2e4eb;border-radius:16px;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.pdfEditorHeader{padding:16px 18px;border-bottom:1px solid #e6e8ef;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.pdfEditorTitle h2{margin:0;font-size:26px}.pdfEditorTitle p{margin:5px 0 0;color:#8790a2}.beta{font-size:11px;color:#704ff3;background:#f1edff;padding:4px 7px;border-radius:6px;margin-left:7px;vertical-align:middle}
+.pdfToolbar{display:flex;gap:8px;overflow:auto;padding:10px 12px;border-bottom:1px solid #e8e9ef;background:#fff}.pdfToolBtn{min-width:82px;border:1px solid #e2e4eb;background:#fff;border-radius:9px;padding:9px 10px;color:#5d677a;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:750}.pdfToolBtn.active{border-color:#8f78f7;background:#faf8ff;color:#694cf0}.pdfCanvasBar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #e8e9ef;background:#fbfbfd}.pdfCanvasBar .grow{flex:1}.pdfEditorBody{display:grid;grid-template-columns:260px 1fr;min-height:660px;background:#f5f6f9}.pdfSide{background:#fff;border-right:1px solid #e3e5ec;padding:16px;overflow:auto}.pdfSide h4{margin:0 0 10px}.pdfSide .hint{font-size:12px;color:#838da0;line-height:1.5}.pdfStage{padding:18px;overflow:auto;display:flex;justify-content:center}.pdfPaper{width:min(760px,100%);min-height:760px;background:#fff;border:1px solid #dfe2e8;box-shadow:0 8px 28px rgba(34,39,53,.08);padding:48px;position:relative}.pdfFakeLine{height:10px;border-radius:6px;background:#e7eaf0;margin:9px 0}.pdfSelection{border:2px solid #8c72f6;border-radius:7px;padding:8px 10px;display:inline-block;background:#fff}.pdfSelection small{display:block;color:#7658ef;font-size:10px;margin-bottom:4px}.pdfEditorFooter{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid #e5e7ed;background:#fff;flex-wrap:wrap}.pdfFileMeta{display:flex;flex-direction:column;gap:2px}.pdfPrivacy{padding:12px 16px;text-align:center;color:#7d8798;font-size:12px;background:#fbfbfd;border-top:1px solid #eef0f4}
+
+
+.pdfNavWrap{background:#fff;border-bottom:1px solid #e5e7eb;box-shadow:0 2px 10px rgba(15,23,42,.04);position:relative;z-index:40}.pdfNavMenu{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none}.pdfNavMenu::-webkit-scrollbar{display:none}.pdfNavMenu>button,.pdfDropdown summary{appearance:none;border:0;background:#fff;color:#111827;font-weight:900;font-size:14px;letter-spacing:.01em;padding:17px 18px;white-space:nowrap;display:flex;align-items:center;gap:5px;cursor:pointer}.pdfNavMenu>button:hover,.pdfDropdown summary:hover{color:#ef2b2d}.pdfNavMenu>button.pdfNavActive,.pdfDropdown.active summary{color:#ef2b2d}.pdfDropdown{position:relative}.pdfDropdown summary{list-style:none}.pdfDropdown summary::-webkit-details-marker{display:none}.pdfDropdown[open] summary{color:#ef2b2d}.pdfDropdownPanel{position:absolute;top:100%;left:0;min-width:260px;background:#fff;border:1px solid #e5e7eb;border-top:3px solid #ef2b2d;border-radius:0 0 10px 10px;box-shadow:0 16px 35px rgba(15,23,42,.12);padding:8px;display:grid;gap:3px}.pdfDropdownPanel.wide{min-width:620px;grid-template-columns:repeat(3,minmax(160px,1fr))}.pdfDropdownPanel button{border:0;background:#fff;text-align:left;padding:10px 12px;border-radius:7px;color:#111827;font-weight:800;cursor:pointer}.pdfDropdownPanel button:hover{background:#fff2f2;color:#ef2b2d}.pdfCloudButtons{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;width:58px}.pdfCloudBtn{width:42px;height:42px;padding:0;border:0;background:#ef2b2d;color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:900;cursor:pointer;box-shadow:0 4px 10px rgba(239,43,45,.22);transition:transform .15s ease,box-shadow .15s ease}.pdfCloudBtn:hover{background:#d92325;transform:translateY(-1px);box-shadow:0 6px 14px rgba(239,43,45,.28)}.pdfCloudBtn span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.cloudCircle{width:auto;height:auto;background:transparent;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:900}.pdfUploadArea .pdfCloudButtons{margin-top:0}.pdfSelectedFile{width:min(720px,100%);margin:18px auto 0;border:1px solid #e5e7eb;border-radius:10px;background:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px;text-align:left;box-shadow:0 5px 15px rgba(15,23,42,.05)}.pdfSelectedFile .pdfFileIcon{width:38px;height:38px;border-radius:8px;background:#fff0f0;color:#ef2b2d;display:grid;place-items:center;flex:0 0 auto}.pdfSelectedFile strong{display:block;color:#111827;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pdfSelectedFile small{color:#7b8493}.pdfSelectedFile .removeFile{margin-left:auto;border:0;background:#fff0f0;color:#d52b2e;border-radius:7px;padding:7px 9px;font-weight:900;cursor:pointer}.pdfWorkNav{display:flex;gap:0;flex-wrap:wrap;background:#fff;border:1px solid #e5e7eb;border-top:0;padding:0}.pdfWorkNav button{border:0;background:#fff;color:#111827;font-weight:900;padding:13px 15px;border-right:1px solid #e5e7eb;cursor:pointer}.pdfWorkNav button.active{background:#ef2b2d;color:#fff}.bgTopControls{display:flex;gap:7px;flex-wrap:wrap}.bgTopControls .btn{font-weight:900;color:#111827}.bgTopControls .btn.primary{color:#fff}.bgUploadBtn{border:2px dashed #ef2b2d!important;background:#fff7f7!important;color:#111827!important}.bgUploadBtn:hover{background:#fff0f0!important}.bgGallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:430px;overflow:auto;padding-right:3px}.bgGallery button{padding:0;border:1px solid #e1e5eb;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease}.bgGallery button:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(15,23,42,.12)}.bgGallery img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.bgGallery button span{display:block;padding:7px 8px;font-size:11px;line-height:1.25;font-weight:800;color:#344054;min-height:30px}.bgGallery button.selected{border:3px solid #ef2b2d}.bgGallery button.selected span{color:#d92325}.bgCount{font-size:12px;color:#7b8493;margin:0 0 9px}.fastCutoutNote{padding:11px 12px;border-radius:10px;background:#f8fafc;border:1px solid #e5e7eb;color:#667085;font-size:12px;line-height:1.5}.bgUploadInline{display:none}@media(max-width:900px){#about .panel>div:last-child{grid-template-columns:1fr!important}.pdfUploadArea>div:first-child{grid-template-columns:1fr!important}.pdfCloudButtons{grid-template-columns:1fr 1fr}.pdfDropdownPanel.wide{min-width:420px;grid-template-columns:repeat(2,minmax(140px,1fr))}}@media(max-width:560px){.pdfNavMenu>button,.pdfDropdown summary{font-size:12px;padding:14px 11px}.pdfDropdownPanel.wide{min-width:310px;grid-template-columns:1fr}.bgGallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pdfProPage{margin-top:12px}
+.pdfProHero{background:#f6f6fb;padding:40px 24px 50px;text-align:center;border:1px solid #e3e4eb;border-radius:16px 16px 0 0}
+.pdfProHero h1{font-size:42px;margin:0 0 10px;letter-spacing:-.04em}
+.pdfProHero p{font-size:17px;color:#667085;margin:0 auto 26px;max-width:800px}
+.pdfUploadArea{max-width:760px;margin:auto;background:#fff;border:1px solid #ececf1;border-radius:12px;padding:20px;box-shadow:0 10px 30px rgba(17,24,39,.06)}
+.pdfUploadArea .uploadBox{justify-content:center;background:#ef2b2d;color:#fff;border:0;box-shadow:0 8px 22px rgba(239,43,45,.22);padding:20px;border-radius:9px;font-weight:950}.pdfUploadArea .uploadBox strong{color:#fff}.pdfUploadArea .uploadBox span{color:#fff}
+.pdfDropHint{color:#6f7787;font-size:13px;margin-top:9px}
+.pdfWorkArea{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:610px;border:1px solid #e2e4eb;border-top:0;background:#eef0f6}
+.pdfCanvasZone{padding:28px;min-width:0}
+.pdfThumbHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:#566176;font-size:13px}
+.pdfThumbGrid{min-height:490px;display:flex;justify-content:center;align-items:flex-start;gap:18px;flex-wrap:wrap;padding:20px}
+.pdfThumb{width:180px;background:#fff;border-radius:11px;padding:12px;box-shadow:0 8px 26px rgba(34,39,53,.10);text-align:center}
+.pdfThumb img{width:100%;height:240px;object-fit:contain;border:1px solid #e8eaf0}
+.pdfThumb small{display:block;margin-top:8px;color:#657085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdfThumb.file{height:180px;display:grid;place-items:center;align-content:center;gap:10px}
+.pdfCanvasTip{text-align:center;color:#9198a8;font-size:12px;margin-top:6px}
+.pdfSidePanel{background:#fff;border-left:1px solid #dedfe6;padding:28px;display:flex;flex-direction:column}
+.pdfSidePanel h2{font-size:24px;margin:0 0 20px}
+.pdfChoice{padding:17px 16px;border-top:1px solid #e5e7ed;border-bottom:1px solid #e5e7ed;display:grid;gap:5px}
+.pdfChoice b{color:#ef3d34;font-size:14px}.pdfChoice span{color:#5e687c;line-height:1.45}
+.pdfChoice.premium{border-top:0}.pdfChoice.premium b{color:#f59e0b}.pdfChoice.premium b span{background:#fff0c8;border-radius:5px;padding:3px 7px;font-size:11px;color:#7b5c00;margin-left:6px}
+.pdfSidePanel label{display:grid;gap:7px;color:#566176;font-size:12px;font-weight:800;margin:12px 0}
+.pdfSidePanel input,.pdfSidePanel select{width:100%;border:1px solid #dfe2ea;border-radius:9px;padding:11px;background:#fff}
+.pdfMainAction{margin-top:auto;border:0;border-radius:11px;padding:17px;background:#ef332b;color:#fff;font-weight:850;font-size:17px;box-shadow:0 10px 25px rgba(239,51,43,.18)}
+.pdfMainAction:disabled{opacity:.65;cursor:not-allowed}
+.pdfSideNote{margin-top:12px;color:#8c95a6;font-size:11px;line-height:1.5}
+.pdfQuickGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:22px;background:#fff;border:1px solid #e3e4eb;border-top:0;border-radius:0 0 16px 16px}
+.pdfQuick{border:1px solid #e2e5ec;background:#fff;border-radius:12px;padding:14px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:7px 10px;color:#485267}
+.pdfQuick span{font-weight:850}.pdfQuick small{grid-column:2;color:#8992a3;line-height:1.4}.pdfQuick.active{border-color:#8770f8;background:#faf8ff;color:#6848ee}
+@media(max-width:900px){.navLinks{display:none}.pdfNavMenu{padding-left:14px;padding-right:14px;gap:2px}.pdfNavMenu>button,.pdfDropdown summary{font-size:11px;padding:9px 8px}.mobileOnly{display:inline-flex}.workspace,.aiHelper,.adminGrid{grid-template-columns:1fr}.hero{padding-top:55px}.stats{gap:24px}.footerInner,.adminTop{align-items:flex-start;flex-direction:column}.toolHero{align-items:flex-start}.formGrid{grid-template-columns:1fr}.pdfEditorBody{grid-template-columns:1fr}.pdfSide{border-right:0;border-bottom:1px solid #e3e5ec}.pdfPaper{min-height:620px;padding:28px}}
+@media(max-width:560px){.hero h1{font-size:44px}.stats{display:grid;grid-template-columns:1fr 1fr}.videoOptions{grid-template-columns:1fr}.nav{height:64px}.navActions .btn span{display:none}.pdfToolBtn{min-width:72px}.pdfPaper{padding:20px;min-height:520px}}
+`;
+
+function GlobalStyle() { return <style>{css}</style>; }
+
+
+function PdfNavMenu({openTool,activeId}) {
+  const allPdf = tools.filter(t=>t[1]==="PDF Tools");
+  const convert = ["jpg-pdf","word-pdf","pdf-ppt","pdf-excel","html-pdf","pdf-jpg","pdf-word","pdf-ppt","pdf-excel","pdf-pdfa"].map(id=>tools.find(t=>t[3]===id)).filter(Boolean);
+  const [expanded,setExpanded]=useState(null);
+  const nav=[
+    ["merge-pdf","MERGE PDF"],["split-pdf","SPLIT PDF"],["compress-pdf","COMPRESS PDF"]
+  ];
+  const go=t=>{if(t){openTool(t);setExpanded(null)}};
+  return <div className="pdfNavWrap">
+    <div className="pdfNavMenu">
+      {nav.map(([id,label])=>{const t=tools.find(x=>x[3]===id);return <button key={id} className={activeId===id?"pdfNavActive":""} type="button" onClick={()=>go(t)}>{label}</button>})}
+      <button type="button" className={expanded==="convert"||convert.some(x=>x[3]===activeId)?"pdfNavActive":""} onClick={()=>setExpanded(expanded==="convert"?null:"convert")}>CONVERT PDF <ChevronRight size={15}/></button>
+      <button type="button" className={expanded==="all"||allPdf.some(x=>x[3]===activeId)?"pdfNavActive":""} onClick={()=>setExpanded(expanded==="all"?null:"all")}>ALL PDF TOOLS <ChevronRight size={15}/></button>
+    </div>
+    {expanded && <div style={{position:"absolute",left:0,right:0,top:"100%",background:"#fff",borderBottom:"1px solid #e5e7eb",boxShadow:"0 18px 40px rgba(15,23,42,.12)"}}>
+      <div style={{maxWidth:1440,margin:"0 auto",padding:"12px 24px"}}>
+        <div style={{fontSize:12,fontWeight:900,color:"#ef2b2d",marginBottom:8}}>{expanded==="convert"?"CONVERT PDF":"ALL PDF TOOLS"}</div>
+        <div style={{display:"grid",gridTemplateColumns:expanded==="convert"?"repeat(4,minmax(150px,1fr))":"repeat(5,minmax(150px,1fr))",gap:6}}>
+          {(expanded==="convert"?convert:allPdf).map(t=><button key={t[3]} type="button" onClick={()=>go(t)} style={{border:0,background:"#fff",textAlign:"left",padding:"11px 12px",borderRadius:8,color:"#111827",fontWeight:850,cursor:"pointer"}} onMouseEnter={e=>e.currentTarget.style.background="#fff2f2"} onMouseLeave={e=>e.currentTarget.style.background="#fff"}>{t[0]}</button>)}
+        </div>
+      </div>
+    </div>}
+  </div>;
+}
+
+function App() {
+  const [cat,setCat]=useState("All Tools");
+  const [query,setQuery]=useState("");
+  const [tool,setTool]=useState(null);
+  const [authOpen,setAuthOpen]=useState(false);
+  const [authMode,setAuthMode]=useState("signin");
+  const [user,setUser]=useState(null);
+  const [profile,setProfile]=useState(null);
+  const [admin,setAdmin]=useState(false);
+  const [mobile,setMobile]=useState(false);
+  const [dark,setDark]=useState(false);
+  const [profileOpen,setProfileOpen]=useState(false);
+  const [favorites,setFavorites]=useState([]);
+  const [history,setHistory]=useState([]);
+
+  const filtered = useMemo(() => tools.filter(t =>
+    (cat==="All Tools" || t[1]===cat) &&
+    (t[0].toLowerCase().includes(query.toLowerCase()) || t[2].toLowerCase().includes(query.toLowerCase()))
+  ), [cat,query]);
+
+  useEffect(() => {
+    const savedFav = JSON.parse(localStorage.getItem("tm_favorites") || "[]");
+    const savedHist = JSON.parse(localStorage.getItem("tm_history") || "[]");
+    setFavorites(savedFav); setHistory(savedHist);
+  }, []);
+
+  useEffect(() => {
+    const handler = (e) => {
+      if (e.detail) openTool(e.detail);
+    };
+    window.addEventListener("tm-open-tool", handler);
+    return () => window.removeEventListener("tm-open-tool", handler);
+  }, [history]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let mounted = true;
+    supabase.auth.getSession().then(async ({data}) => {
+      if (!mounted) return;
+      const u=data.session?.user || null; setUser(u);
+      if(u) loadProfile(u);
+    });
+    const {data: sub} = supabase.auth.onAuthStateChange((_event, session) => {
+      const u=session?.user || null; setUser(u);
+      if(u) loadProfile(u); else setProfile(null);
+    });
+    return () => { mounted=false; sub.subscription.unsubscribe(); };
+  }, []);
+
+  const loadProfile = async (u) => {
+    if (!supabase || !u) return;
+    const {data} = await supabase.from("profiles").select("*").eq("id",u.id).maybeSingle();
+    setProfile(data || {id:u.id, email:u.email, full_name:u.user_metadata?.full_name || "", username:u.user_metadata?.username || ""});
+  };
+
+  const isAdmin = !!(profile?.role === "admin" || user?.app_metadata?.role === "admin" || user?.user_metadata?.role === "admin");
+
+  const openTool = (t) => {
+    setTool(t); setAdmin(false);
+    const next=[t[3],...history.filter(x=>x!==t[3])].slice(0,10);
+    setHistory(next); localStorage.setItem("tm_history",JSON.stringify(next));
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+
   const toggleFav = (slug) => {
     const next=favorites.includes(slug)?favorites.filter(x=>x!==slug):[...favorites,slug];
     setFavorites(next); localStorage.setItem("tm_favorites",JSON.stringify(next));
