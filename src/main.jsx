@@ -503,7 +503,7 @@ function App() {
           <h1>One place for <span>every tool</span> you need.</h1>
           <p>Fast, modern and privacy-friendly tools for PDF, images, SEO, text, developers, calculators, conversion and AI.</p>
           <div className="searchBox"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search 100+ tools..."/><div className="kbd">Ctrl K</div></div>
-          <div className="stats"><div><b>{tools.length}+</b><small>Tools</small></div><div><b>13</b><small>Categories</small></div><div><b>{user?"Signed in":"Open"}</b><small>Access</small></div></div>
+          <div className="stats"><div><b>{tools.length}+</b><small>Tools</small></div><div><b>{categories.length-1}</b><small>Categories</small></div><div><b>{user?"Signed in":"Open"}</b><small>Access</small></div></div>
         </div></section>
         <main className="main container" id="tools">
           <section id="categories"><div className="toolbarWrap">
@@ -517,6 +517,36 @@ function App() {
           <div className="grid">{filtered.map(t=><ToolCard key={t[3]} t={t} open={()=>openTool(t)} favorite={favorites.includes(t[3])} onFav={()=>toggleFav(t[3])}/>)}</div>
           {!filtered.length&&<div className="empty">No tools found. Try another search.</div>}
         </main>
+        <section id="online-tools-guide" className="container" style={{padding:"8px 24px 44px"}}>
+          <div className="panel" style={{padding:"clamp(20px,4vw,36px)"}}>
+            <div className="pill"><Globe2 size={14}/> ToolMaster Pro Online Tools Guide</div>
+            <h2>Free Online Tools for PDF, Images, CVs, SEO and Everyday Tasks</h2>
+            <p style={{color:"#667085",lineHeight:1.8}}>ToolMaster Pro brings useful browser-based utilities together in one place. Choose a tool for a specific task, add your file or information, review the result, and download or copy the output where supported. Many tools work directly in your browser; selected AI and server-powered features may send the information needed to provide the requested service.</p>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16,marginTop:18}}>
+              <div><h3>PDF Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Work with documents using PDF merge, split, compress, rotate, convert, edit and sign utilities. Review every converted or edited file before sharing it.</p></div>
+              <div><h3>Image Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Resize, crop, compress and convert common image formats for websites, documents and everyday projects. Choose dimensions and output formats that suit your needs.</p></div>
+              <div><h3>CV Maker</h3><p style={{color:"#667085",lineHeight:1.7}}>Prepare a professional CV with structured sections and selectable layouts. Check dates, contact details and work history before exporting your resume.</p></div>
+              <div><h3>SEO & Website Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Create metadata, prepare robots.txt and sitemap files, inspect keyword density and generate QR codes. Always review generated SEO settings before publishing.</p></div>
+              <div><h3>Text, Developer & Converter Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Use text utilities, encoding helpers, developer tools, calculators and file converters for common work and study tasks.</p></div>
+              <div><h3>AI & Education Tools</h3><p style={{color:"#667085",lineHeight:1.7}}>Explore selected AI-assisted learning and creative workflows. AI output can contain errors, so verify important information independently.</p></div>
+            </div>
+            <h2 style={{marginTop:28}}>How to Use ToolMaster Pro</h2>
+            <ol style={{color:"#667085",lineHeight:1.9,paddingLeft:22}}>
+              <li>Find a tool using the search field or select its category above.</li>
+              <li>Read the tool instructions and provide the required file, text or settings.</li>
+              <li>Run the tool and check the result carefully.</li>
+              <li>Download or copy the output when the tool offers that option.</li>
+            </ol>
+            <h2 style={{marginTop:26}}>Frequently Asked Questions</h2>
+            <div style={{display:"grid",gap:12,color:"#667085",lineHeight:1.75}}>
+              <details><summary style={{cursor:"pointer",fontWeight:700,color:"#10234b"}}>Are the online tools free to use?</summary><p>Many ToolMaster Pro utilities are available without an account. Some AI-powered or advanced features may have usage limits or plan requirements shown in the tool.</p></details>
+              <details><summary style={{cursor:"pointer",fontWeight:700,color:"#10234b"}}>Do I need to install software?</summary><p>No installation is needed for the website tools. Open the website in a modern browser and choose the tool you need.</p></details>
+              <details><summary style={{cursor:"pointer",fontWeight:700,color:"#10234b"}}>Are my files uploaded to a server?</summary><p>Processing depends on the selected tool. Browser-first tools may process locally, while selected features use server-side or third-party processing. Check the tool instructions and Privacy Policy before submitting private information.</p></details>
+              <details><summary style={{cursor:"pointer",fontWeight:700,color:"#10234b"}}>Does an SEO tool guarantee a first-page Google ranking?</summary><p>No. SEO utilities can help prepare and review website elements, but rankings depend on many factors including relevance, helpful content, competition, technical quality and links.</p></details>
+            </div>
+            <p style={{marginTop:22,color:"#667085"}}>Explore the <a href="#tools">online tools directory</a>, read our <a href="#about">About page</a>, or contact <a href="mailto:arshadjani2959@gmail.com">ToolMaster Pro support</a>.</p>
+          </div>
+        </section>
       </>
     }
 
