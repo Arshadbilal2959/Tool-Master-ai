@@ -2135,16 +2135,16 @@ function PdfEditorTool({t,back}) {
   const stageCurrentDraft = () => {
     if(!selected || !editing) return;
     setEdits(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,draft]))}));
-    setEditStyles(prev=>({...prev,[selected.id]:{
+    setEditStyles(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,{
       fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
-      bold,italic,underline,textColor
-    }}));
+      fontFamily:selected.fontFamily||'sans-serif',bold,italic,underline,textColor
+    }]))}));
     setEditing(false);
   };
 
   const saveCurrentEdit = (message='Text change prepared. Press Apply All Changes once when finished.') => {
     if(!selected) return false;
-    setEdits(prev=>({...prev,[selected.id]:draft}));
+    setEdits(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,draft]))}));
     setEditStyles(prev=>({...prev,...Object.fromEntries((selected.duplicateIds||[selected.id]).map(id=>[id,{fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),fontFamily:selected.fontFamily||'sans-serif',bold,italic,underline,textColor}]))}));
     setEditing(false);
     setStatus(message);
@@ -2159,12 +2159,14 @@ function PdfEditorTool({t,back}) {
     const nextEdits = {...edits};
     const nextStyles = {...editStyles};
     if(selected && editing) {
-      nextEdits[selected.id] = draft;
-      nextStyles[selected.id] = {
-        fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
-        fontFamily:selected.fontFamily||'sans-serif',
-        bold,italic,underline,textColor
-      };
+      for(const id of (selected.duplicateIds||[selected.id])) {
+        nextEdits[id] = draft;
+        nextStyles[id] = {
+          fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
+          fontFamily:selected.fontFamily||'sans-serif',
+          bold,italic,underline,textColor
+        };
+      }
     }
     if(!Object.keys(nextEdits).length) {
       setStatus('Select and edit at least one PDF text item first.');
@@ -2183,11 +2185,14 @@ function PdfEditorTool({t,back}) {
     const nextEdits={...edits};
     const nextStyles={...editStyles};
     if(selected && editing) {
-      nextEdits[selected.id]=draft;
-      nextStyles[selected.id]={
-        fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
-        bold,italic,underline,textColor
-      };
+      for(const id of (selected.duplicateIds||[selected.id])) {
+        nextEdits[id]=draft;
+        nextStyles[id]={
+          fontSize:Number(fontSize)||Math.max(7,Math.round(selected.pdfHeight||12)),
+          fontFamily:selected.fontFamily||'sans-serif',
+          bold,italic,underline,textColor
+        };
+      }
     }
     if(!Object.keys(nextEdits).length) {
       setStatus('Select and edit at least one PDF text item first.');
@@ -2357,6 +2362,7 @@ function PdfEditorTool({t,back}) {
             const value=edits[item.id] ?? item.text;
             const isSelected=selected?.id===item.id;
             return <div key={item.id} className="textEditItem" style={{left:item.x,top:item.y,width:Math.max(12,item.width),height:Math.max(12,item.height)}} onClick={e=>{e.stopPropagation();selectItem(item)}}>
+              {(isSelected && editing) || Object.prototype.hasOwnProperty.call(edits,item.id) ? <div aria-hidden="true" style={{position:'absolute',left:-1,top:-1,width:Math.max(14,item.width+3),height:Math.max(14,item.height+3),background:item.backgroundColor||'#ffffff',zIndex:10,pointerEvents:'none'}}/> : null}
               {isSelected && editing ? <input ref={editInputRef} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();applyChanges()}if(e.key==='Escape'){e.preventDefault();cancelDraft()}}} className="inlinePdfInput" style={{fontFamily:item.fontFamily||'Arial, sans-serif',fontSize:Number(fontSize)||14,fontWeight:bold?'700':'400',fontStyle:italic?'italic':'normal',textDecoration:underline?'underline':'none',color:textColor,background:'transparent',caretColor:textColor,width:Math.min(Math.max(64,item.width+12),Math.max(64,viewport.width-item.x-8),360),height:Math.max(item.height+4,Math.min(54,Math.max(24,(Number(fontSize)||14)+10)))}} /> : edits[item.id] ? <div className="editedPreviewText" style={{fontFamily:editStyles[item.id]?.fontFamily||item.fontFamily||'Arial, sans-serif',fontSize:Number(editStyles[item.id]?.fontSize)||Math.max(9,Math.round(item.height*.72)),fontWeight:editStyles[item.id]?.bold?'700':'400',fontStyle:editStyles[item.id]?.italic?'italic':'normal',textDecoration:editStyles[item.id]?.underline?'underline':'none',color:editStyles[item.id]?.textColor||'#111827',minHeight:Math.max(12,item.height),minWidth:Math.max(12,item.width),background:'transparent',border:'none',borderRadius:0,padding:'0',whiteSpace:'nowrap',overflow:'visible'}}>{value}</div> : <button type="button" className={isSelected?'textHotspot selected':'textHotspot'}>{value}</button>}
             </div>
           })}
