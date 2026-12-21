@@ -457,9 +457,9 @@ function App() {
 
   return <div className="app">
     <GlobalStyle/>
-    {tool&&!admin&&<div className="appToolWatermark" aria-hidden="true"><img src="/toolmasterpro-logo.png" alt="" /></div>}
+    {tool&&!admin&&<div className="appToolWatermark" aria-hidden="true"><img src="/toolmasterpro-logo.svg" alt="" /></div>}
     <header className="header"><div className="container nav">
-      <div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="ToolMaster Pro logo" loading="eager" decoding="async" onError={e=>{e.currentTarget.style.display="none";}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div>
+      <div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.svg" alt="ToolMaster Pro logo" loading="eager" decoding="async" onError={e=>{e.currentTarget.style.display="none";}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div>
       <nav className="navLinks">
         <a href="#tools" onClick={()=>{setTool(null);setAdmin(false)}}>Tools</a>
         <a href="#categories" onClick={()=>{setTool(null);setAdmin(false)}}>Categories</a>
@@ -598,7 +598,7 @@ function App() {
         </div>
       </div>
     </section>
-    <footer className="footer"><div className="footerInner"><div><div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.png" alt="ToolMaster Pro logo" loading="eager" decoding="async" onError={e=>{e.currentTarget.style.display="none";}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
+    <footer className="footer"><div className="footerInner"><div><div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.svg" alt="ToolMaster Pro logo" loading="eager" decoding="async" onError={e=>{e.currentTarget.style.display="none";}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div><p>Powerful online tools, made simple.</p></div><div style={{display:"flex",gap:14,flexWrap:"wrap",alignItems:"center"}}><a href="#about">About</a><a href="#contact">Contact</a><a href="#terms">Terms & Conditions</a><a href="#notes">Important Notes</a></div><small>© 2026 ToolMaster Pro · Browser-first processing where possible.</small></div></footer>
     {authOpen && <AuthModal mode={authMode} setMode={setAuthMode} close={()=>setAuthOpen(false)} onDone={()=>setAuthOpen(false)}/>}
   </div>;
 }
@@ -1589,7 +1589,7 @@ function CVMaker({back}) {
       <div className="cv-preview-sticky" style={{position:"sticky",top:12}}>
         <div className="no-print" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10,flexWrap:"wrap",gap:8}}><div><b>Live CV Preview</b><div className="muted" style={{fontSize:12,marginTop:3}}>A4 · {template}</div></div><button type="button" className="btn primary" onClick={printPdf} style={{padding:"11px 16px",fontWeight:900}}><Download size={16}/> Download CV PDF</button></div>
         <article id="cv-print" style={{...articleStyle,display:"block",padding:layout==="left-rail"||layout==="right-rail"||layout==="split-panel"||layout==="dark-rail"||layout==="ocean-wave"?0:articleStyle.padding,borderTop:["minimal","mono","legal","minimal-lines","ocean-wave","deep-sea-split"].includes(layout)?"none":`8px solid ${accent}`}}>
-          <img className="cv-watermark" src="/toolmasterpro-logo.png" alt="" />
+          <img className="cv-watermark" src="/toolmasterpro-logo.svg" alt="" />
           {(() => {
             const contact=[personal.email,personal.phone,personal.location,personal.website,personal.linkedin].filter(Boolean);
             const photoNode=photo?<img src={photo} alt="Profile" style={{width:["ocean-wave","deep-sea-split","tidal-gold-wave"].includes(layout)?142:88,height:["ocean-wave","deep-sea-split"].includes(layout)?142:88,borderRadius:["designer","portfolio","centered","ocean-wave","deep-sea-split","tidal-gold-wave"].includes(layout)?"50%":layout==="executive"?0:8,objectFit:"cover",border:["ocean-wave","deep-sea-split","tidal-gold-wave"].includes(layout)?`8px solid ${accent}`:`2px solid ${accent}`,flexShrink:0}}/>:null;
@@ -2686,9 +2686,19 @@ function PdfTool({t,back}) {
       if(active==="rotate-pdf"){src.getPages().forEach(p=>p.setRotation(degrees(Number(angle)||90)));downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"rotated.pdf");setStatus("Rotated PDF downloaded.");return;}
       if(active==="pdf-unlock"){downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"unlocked.pdf");setStatus("Unlocked copy downloaded when supported.");return;}
       if(active==="pdf-watermark"){
-        const logoResponse=await fetch("/toolmasterpro-logo.png");
-        if(!logoResponse.ok) throw new Error("Brand logo image could not be loaded. Make sure public/toolmasterpro-logo.png is present.");
-        const logoBytes=await logoResponse.arrayBuffer();
+        const logoResponse=await fetch("/toolmasterpro-logo.svg");
+        if(!logoResponse.ok) throw new Error("Brand logo image could not be loaded. Make sure public/toolmasterpro-logo.svg is present.");
+        const svgText=await logoResponse.text();
+        const svgUrl=URL.createObjectURL(new Blob([svgText],{type:"image/svg+xml"}));
+        const logoImage=new Image();
+        logoImage.src=svgUrl;
+        await logoImage.decode();
+        const logoCanvas=document.createElement("canvas");
+        logoCanvas.width=1800;logoCanvas.height=540;
+        logoCanvas.getContext("2d").drawImage(logoImage,0,0,1800,540);
+        URL.revokeObjectURL(svgUrl);
+        const logoDataUrl=logoCanvas.toDataURL("image/png");
+        const logoBytes=await (await fetch(logoDataUrl)).arrayBuffer();
         const logo=await src.embedPng(logoBytes);
         src.getPages().forEach(page=>{
           const {width,height}=page.getSize();
