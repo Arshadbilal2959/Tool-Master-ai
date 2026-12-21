@@ -1546,7 +1546,7 @@ function CVMaker({back}) {
   const inputStyle={width:"100%",padding:"10px 12px",border:"1px solid #d7deea",borderRadius:9,fontSize:14,background:"#fff",color:"#172033",boxSizing:"border-box"};
   const field=(label,value,onChange,placeholder="",type="text")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<input type={type} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} style={{...inputStyle,display:"block",marginTop:5}}/></label>;
   const area=(label,value,onChange,placeholder="")=><label style={{display:"block",fontSize:12,fontWeight:700,color:"#475569",marginBottom:10}}>{label}<textarea value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} rows={3} style={{...inputStyle,display:"block",marginTop:5,resize:"vertical"}}/></label>;
-  const sectionTitle=(title)=><h3 className="cv-section-title" style={{fontSize:designVariant%4===0?14:designVariant%4===1?12:13,letterSpacing:[0.4,1.2,2.1,0.8,1.6,0.2][designVariant%6],textTransform:designVariant%5===0?"none":"uppercase",fontFamily:designVariant%7===0?"Georgia,serif":theme.font,color:theme.layout==="dark-rail"?"#ffffff":accent,borderBottom:designVariant%6===0?`3px double ${accent}`:designVariant%6===1?`1px dashed ${accent}88`:designVariant%6===2?"1px solid #cbd5e1":`2px solid ${accent}`,borderLeft:designVariant%4===2?`4px solid ${accent}`:0,padding:designVariant%4===2?"3px 0 5px 9px":"0 0 5px",margin:"18px 0 9px"}}>{title}</h3>;
+  const sectionTitle=(title)=><h3 className="cv-section-title" style={{fontSize:designVariant%4===0?14:designVariant%4===1?12:13,letterSpacing:[0.4,1.2,2.1,0.8,1.6,0.2][designVariant%6],textTransform:designVariant%5===0?"none":"uppercase",fontFamily:designVariant%7===0?"Georgia,serif":theme.font,color:["dark-rail","deep-sea-split"].includes(theme.layout)?"#9ce5ec":accent,borderBottom:designVariant%6===0?`3px double ${accent}`:designVariant%6===1?`1px dashed ${accent}88`:designVariant%6===2?"1px solid #cbd5e1":`2px solid ${accent}`,borderLeft:designVariant%4===2?`4px solid ${accent}`:0,padding:designVariant%4===2?"3px 0 5px 9px":"0 0 5px",margin:"18px 0 9px"}}>{title}</h3>;
   const downloadHtml=()=>{
     const node=document.getElementById("cv-print");
     if(!node){setStatus("CV preview is not ready.");return;}
@@ -1600,7 +1600,7 @@ function CVMaker({back}) {
     justifyContent:layout==="executive"||layout==="serif"?"center":"flex-start"
   };
   const contentStyle={padding:layout==="sidebar"?"0 34px 34px":18,position:"relative",zIndex:1};
-  return <Shell back={back} t={["CV Maker","Utility Tools","Create a professional CV with {templateNames.length} professional designs and PDF export.",""]} status={status}>
+  return <Shell back={back} t={["CV Maker","Utility Tools",`Create a professional CV with ${templateNames.length} professional designs and PDF export.`,""]} status={status}>
     <style>{`
       .cv-maker-layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;align-items:start;max-width:1400px;margin:0 auto}
       .cv-template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
