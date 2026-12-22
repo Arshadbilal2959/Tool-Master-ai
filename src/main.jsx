@@ -3553,6 +3553,75 @@ function GenericTool({t,back}) {
       else if(id==="robots")r=`User-agent: *\nAllow: /\nSitemap: ${text||"https://example.com/sitemap.xml"}`;
       else if(id==="sitemap")r=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${text||"https://example.com/"}</loc></url>\n</urlset>`;
       else if(id==="utm"){const u=new URL(text.split("\n")[0]||"https://example.com");const [source,medium,campaign]=text.split("\n").slice(1);if(source)u.searchParams.set("utm_source",source);if(medium)u.searchParams.set("utm_medium",medium);if(campaign)u.searchParams.set("utm_campaign",campaign);r=u.toString()}
+      else if(id==="lorem"){
+        const count=Math.max(1,Math.min(20,parseInt(text.trim(),10)||3));
+        const words="lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat".split(" ");
+        let seed=0;for(const ch of (text||"lorem"))seed=(seed*31+ch.charCodeAt(0))>>>0;
+        const makeSentence=()=>{const n=12+(seed%9);const a=[];for(let i=0;i<n;i++){seed=(seed*1664525+1013904223)>>>0;a.push(words[seed%words.length]);}a[0]=a[0][0].toUpperCase()+a[0].slice(1);return a.join(" ")+ ".";};
+        r=Array.from({length:count},()=>Array.from({length:4},makeSentence).join(" ")).join("\\n\\n");
+      }
+      else if(id==="md5")r=md5Hex(text);
+      else if(id==="sha256")r=await digestHex("SHA-256",text);
+      else if(id==="hash")r="MD5: "+md5Hex(text)+"\\nSHA-1: "+await digestHex("SHA-1",text)+"\\nSHA-256: "+await digestHex("SHA-256",text)+"\\nSHA-512: "+await digestHex("SHA-512",text);
+      else if(id==="password-strength"){
+        const p=text;const checks=[p.length>=8,p.length>=12,/[a-z]/.test(p),/[A-Z]/.test(p),/[0-9]/.test(p),/[^A-Za-z0-9]/.test(p)];
+        const score=checks.filter(Boolean).length;const common=/password|123456|qwerty|admin|letmein/i.test(p);
+        const rating=!p?"Enter a password":common?"Very weak":score<=2?"Weak":score<=3?"Fair":score<=4?"Good":"Strong";
+        r="Strength: "+rating+"\\nScore: "+score+"/6"+(common?"\\nWarning: This resembles a commonly used password.":"")+"\\nChecks: "+checks.map((v,i)=>(v?"✓ ":"✗ ")+["At least 8 characters","At least 12 characters","Lowercase letter","Uppercase letter","Number","Symbol"][i]).join("\\n")+"\\nTip: Use a unique passphrase and never reuse passwords.";
+      }
+      else if(id==="currency"){
+        const parts=text.split(",").map(x=>x.trim());
+        if(parts.length===2){
+          const amount=Number(parts[0]),rate=Number(parts[1]);
+          if(!Number.isFinite(amount)||!Number.isFinite(rate)||rate<=0)throw new Error("Use amount,exchange-rate e.g. 100,278.5");
+          r="Converted amount: "+(amount*rate).toLocaleString(undefined,{maximumFractionDigits:4})+"\\nRate used: "+rate+" (target currency units per 1 source unit)";
+        }else if(parts.length===3){
+          const amount=Number(parts[0]),from=parts[1].toUpperCase(),to=parts[2].toUpperCase();
+          if(!Number.isFinite(amount)||!from||!to)throw new Error("Use amount,FROM,TO e.g. 100,USD,PKR");
+          const response=await fetch("https://open.er-api.com/v6/latest/"+encodeURIComponent(from));
+          if(!response.ok)throw new Error("Live exchange-rate service is unavailable. Try again later or enter amount,rate.");
+          const data=await response.json();const rate=data?.rates?.[to];
+          if(data.result!=="success"||!Number.isFinite(rate))throw new Error("Currency code not found. Use standard codes such as USD, EUR or PKR.");
+          r=amount+" "+from+" = "+(amount*rate).toLocaleString(undefined,{maximumFractionDigits:4})+" "+to+"\\nRate: 1 "+from+" = "+rate+" "+to+"\\nRate date: "+(data.time_last_update_utc||"Latest available");
+        }else throw new Error("Use amount,FROM,TO (live) or amount,rate (manual). Example: 100,USD,PKR");
+      }
+      else if(id==="ip-info"){
+        const response=await fetch("https://ipapi.co/json/");
+        if(!response.ok)throw new Error("IP information service is unavailable. Please try again.");
+        const data=await response.json();
+        if(data.error)throw new Error(data.reason||"Could not retrieve IP details.");
+        r=["IP address: "+(data.ip||"Unavailable"),"Version: "+(data.version||"Unavailable"),"City: "+(data.city||"Unavailable"),"Region: "+(data.region||"Unavailable"),"Country: "+(data.country_name||data.country||"Unavailable"),"Postal code: "+(data.postal||"Unavailable"),"Network / ASN: "+(data.org||data.asn||"Unavailable"),"Timezone: "+(data.timezone||"Unavailable")].join("\\n")+"\\n\\nNote: Location is approximate and based on public IP.";
+      }
+      else if(id==="cron"){
+        const fields=text.trim().split(/\\s+/);
+        if(fields.length!==5)throw new Error("Enter exactly 5 fields: minute hour day month weekday. Example: 0 9 * * 1-5");
+        const specs=[[0,59],[0,23],[1,31],[1,12],[0,7]];
+        const names=["minute","hour","day of month","month","day of week"];
+        fields.forEach((field,i)=>{
+          const validPart=part=>{const m=part.match(/^(\\*|\\*\\/\\d+|\\d+|\\d+-\\d+)(?:\\/\\d+)?$/);if(!m)return false;const base=part.split("/")[0];const step=part.includes("/")?Number(part.split("/")[1]):1;if(!Number.isInteger(step)||step<1)return false;if(base==="*")return true;const range=base.split("-").map(Number);return range.length<=2&&range.every(Number.isInteger)&&range[0]>=specs[i][0]&&range[range.length-1]<=specs[i][1]&&(range.length===1||range[0]<=range[1]);};
+          if(!field.split(",").every(validPart))throw new Error("Invalid "+names[i]+" field or out-of-range value.");
+        });
+        const label=v=>v==="*"?"every":v.startsWith("*/")?"every "+v.slice(2)+" "+(v.slice(2)==="1"?"unit":"units"):v;
+        r="Valid 5-field cron expression.\\nMinute: "+label(fields[0])+"\\nHour: "+label(fields[1])+"\\nDay of month: "+label(fields[2])+"\\nMonth: "+label(fields[3])+"\\nDay of week: "+label(fields[4])+"\\n\\nCron format: minute hour day-of-month month day-of-week\\nNote: This helper validates common numeric, range, list and step syntax; it does not calculate future run dates.";
+      }
+      else if(id==="xml"){
+        if(!text.trim())throw new Error("Paste XML content first.");
+        const doc=new DOMParser().parseFromString(text,"application/xml");
+        if(doc.querySelector("parsererror"))throw new Error("Invalid XML. Please check the tags and attributes.");
+        const formatNode=(node,depth=0)=>{
+          const pad="  ".repeat(depth);
+          if(node.nodeType===3)return node.nodeValue.trim()?pad+node.nodeValue.trim(): "";
+          if(node.nodeType===8)return pad+"<!--"+node.nodeValue+"-->";
+          if(node.nodeType!==1)return "";
+          const open="<"+node.nodeName+[...node.attributes].map(a=>" "+a.name+"="+JSON.stringify(a.value)).join("")+">";
+          const close="</"+node.nodeName+">";
+          const children=[...node.childNodes];
+          if(!children.length)return pad+open.slice(0,-1)+"/>";
+          if(children.length===1&&children[0].nodeType===3)return pad+open+children[0].nodeValue.trim()+close;
+          return pad+open+"\\n"+children.map(n=>formatNode(n,depth+1)).filter(Boolean).join("\\n")+"\\n"+pad+close;
+        };
+        r=[...doc.childNodes].map(n=>formatNode(n)).filter(Boolean).join("\\n");
+      }
       else if(id==="keyword-density"){const words=text.toLowerCase().match(/[a-z0-9]+/g)||[];const m={};words.forEach(x=>m[x]=(m[x]||0)+1);r=words.length?Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,30).map(([k,v])=>`${k}: ${v} (${(v/words.length*100).toFixed(2)}%)`).join("\n"):"No words"}
       else if(id==="color-picker")r=text||"#000000";
       else if(id==="sql")r=text.replace(/\s+/g," ").replace(/\b(SELECT|FROM|WHERE|INSERT INTO|VALUES|UPDATE|SET|DELETE FROM|ORDER BY|GROUP BY|LIMIT)\b/gi,"\n$1 ").trim();
@@ -3574,7 +3643,7 @@ function GenericTool({t,back}) {
 }
 
 function placeholderFor(id){
-  const m={percentage:"Enter percentage,number e.g. 15,500",discount:"Enter price,discount e.g. 1000,20",gst:"Enter amount,rate e.g. 1000,18",tip:"Enter bill,tip%,people e.g. 2000,10,4",loan:"Enter principal,annual rate,months e.g. 100000,12,24","compound-interest":"Enter principal,rate,years,compounds/year e.g. 10000,8,5,12",temperature:"Enter value,unit (C/F/K)",length:"Enter value,from,to (m,km,cm,mm,ft,yd,mi,in)",weight:"Enter value,from,to (kg,g,mg,lb,oz)",storage:"Enter value,from,to (b,kb,mb,gb,tb)",units:"Enter value,from,to","date-difference":"Enter date1,date2 e.g. 2026-01-01,2026-08-29","date-add":"Enter date,days e.g. 2026-08-29,30",age:"Enter date of birth e.g. 2000-01-01",time:"Enter time1,time2 e.g. 01:30,02:45",scientific:"Example: sin(30)+sqrt(16)*2","meta-tags":"Title on line 1\\nDescription on line 2\\nURL on line 3","open-graph":"Title\\nDescription\\nURL\\nImage URL",schema:"Site name\\nURL\\nDescription",utm:"URL\\nsource\\nmedium\\ncampaign"};return m[id]||"Paste or type your content here...";
+  const m={lorem:"Enter number of paragraphs (1-20), e.g. 3. Leave blank for 3 paragraphs",hash:"Enter text to generate MD5, SHA-1, SHA-256 and SHA-512 hashes",md5:"Enter text to generate its MD5 hash",sha256:"Enter text to generate its SHA-256 hash","password-strength":"Enter a password to check its strength",currency:"Live: amount,FROM,TO e.g. 100,USD,PKR | Manual: amount,rate e.g. 100,278.5","ip-info":"Click Run Tool to look up your public IP information","cron":"5-field cron expression e.g. 0 9 * * 1-5","xml":"Paste XML content to format",percentage:"Enter percentage,number e.g. 15,500",discount:"Enter price,discount e.g. 1000,20",gst:"Enter amount,rate e.g. 1000,18",tip:"Enter bill,tip%,people e.g. 2000,10,4",loan:"Enter principal,annual rate,months e.g. 100000,12,24","compound-interest":"Enter principal,rate,years,compounds/year e.g. 10000,8,5,12",temperature:"Enter value,unit (C/F/K)",length:"Enter value,from,to (m,km,cm,mm,ft,yd,mi,in)",weight:"Enter value,from,to (kg,g,mg,lb,oz)",storage:"Enter value,from,to (b,kb,mb,gb,tb)",units:"Enter value,from,to","date-difference":"Enter date1,date2 e.g. 2026-01-01,2026-08-29","date-add":"Enter date,days e.g. 2026-08-29,30",age:"Enter date of birth e.g. 2000-01-01",time:"Enter time1,time2 e.g. 01:30,02:45",scientific:"Example: sin(30)+sqrt(16)*2","meta-tags":"Title on line 1\\nDescription on line 2\\nURL on line 3","open-graph":"Title\\nDescription\\nURL\\nImage URL",schema:"Site name\\nURL\\nDescription",utm:"URL\\nsource\\nmedium\\ncampaign"};return m[id]||"Paste or type your content here...";
 }
 
 function Admin({user,profile}){
@@ -3597,6 +3666,38 @@ function Admin({user,profile}){
   </main>;
 }
 
+async function digestHex(algorithm,value){
+  if(!globalThis.crypto?.subtle)throw new Error("Secure browser hashing is unavailable. Open the website over HTTPS.");
+  const bytes=new TextEncoder().encode(value);
+  const digest=await crypto.subtle.digest(algorithm,bytes);
+  return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+function md5Hex(value){
+  const bytes=[...new TextEncoder().encode(value)];const bitLength=bytes.length*8;bytes.push(0x80);
+  while(bytes.length%64!==56)bytes.push(0);
+  const low=bitLength>>>0,high=Math.floor(bitLength/4294967296);
+  for(let i=0;i<4;i++)bytes.push((low>>>(8*i))&255);
+  for(let i=0;i<4;i++)bytes.push((high>>>(8*i))&255);
+  let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
+  const shifts=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21];
+  const k=Array.from({length:64},(_,i)=>Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0);
+  for(let offset=0;offset<bytes.length;offset+=64){
+    const m=new Uint32Array(16);
+    for(let i=0;i<16;i++)m[i]=(bytes[offset+i*4]|(bytes[offset+i*4+1]<<8)|(bytes[offset+i*4+2]<<16)|(bytes[offset+i*4+3]<<24))>>>0;
+    let a=a0,b=b0,c=c0,d=d0;
+    for(let i=0;i<64;i++){
+      let f,g,shift;
+      if(i<16){f=(b&c)|(~b&d);g=i;shift=shifts[i%4];}
+      else if(i<32){f=(d&b)|(~d&c);g=(5*i+1)%16;shift=shifts[4+i%4];}
+      else if(i<48){f=b^c^d;g=(3*i+5)%16;shift=shifts[8+i%4];}
+      else{f=c^(b|~d);g=(7*i)%16;shift=shifts[12+i%4];}
+      const sum=(a+f+k[i]+m[g])>>>0;const rotated=((sum<<shift)|(sum>>>(32-shift)))>>>0;
+      const next=(b+rotated)>>>0;a=d;d=c;c=b;b=next;
+    }
+    a0=(a0+a)>>>0;b0=(b0+b)>>>0;c0=(c0+c)>>>0;d0=(d0+d)>>>0;
+  }
+  return [a0,b0,c0,d0].map(n=>[0,8,16,24].map(shift=>((n>>>shift)&255).toString(16).padStart(2,"0")).join("")).join("");
+}
 function csvToRows(s){const lines=s.trim().split(/\r?\n/);if(!lines.length)return[];const headers=splitCsv(lines[0]);return lines.slice(1).map(l=>{const v=splitCsv(l);return Object.fromEntries(headers.map((h,i)=>[h,v[i]??""]))})}
 function splitCsv(s){const out=[];let cur="",q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'&&s[i+1]==='"'){cur+='"';i++;continue}if(c==='"'){q=!q;continue}if(c===","&&!q){out.push(cur.trim());cur="";continue}cur+=c}out.push(cur.trim());return out}
 function rowsToCsv(rows){if(!Array.isArray(rows)||!rows.length)return"";const h=Object.keys(rows[0]);return [h.join(","),...rows.map(r=>h.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))].join("\n")}
