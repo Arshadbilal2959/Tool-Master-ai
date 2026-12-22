@@ -2817,6 +2817,7 @@ function PdfTool({t,back}) {
           {active==="pdf-watermark"&&<label>Watermark text <input value={watermark} onChange={e=>setWatermark(e.target.value)}/></label>}
           {active==="pdf-jpg"&&<label>JPG quality <input type="range" min=".3" max=".95" step=".05" value={quality} onChange={e=>setQuality(e.target.value)}/></label>}
           <button type="button" className="pdfMainAction" disabled={busy} onClick={run}>{busy?"Processing…":current.name==="Merge PDF"?"Merge PDF":current.name==="Split PDF"?"Split PDF":current.name==="Compress PDF"?"Compress PDF":current.name==="PDF to Word"?"Convert to WORD":current.name==="Word to PDF"?"Convert to PDF":current.name==="PDF to JPG"?"Convert to JPG":current.name}</button>
+          {status && <div role="status" aria-live="polite" style={{marginTop:12,padding:"10px 12px",borderRadius:10,background:status.startsWith("Error:")?"#fff0f0":"#eef4ff",color:status.startsWith("Error:")?"#a51d2d":"#243b65",fontSize:13,lineHeight:1.5,overflowWrap:"anywhere"}}>{status}</div>}
           <div className="pdfSideNote">Secure browser-first processing where possible. Conversion tools use your configured backend.</div>
         </aside>
       </section>}
