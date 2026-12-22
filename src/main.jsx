@@ -595,6 +595,10 @@ function App() {
                 window.location.href=`mailto:arshadjani2959@gmail.com?subject=${encodeURIComponent("ToolMaster Pro Contact")}&body=${encodeURIComponent(message+"\n\nName: "+name+"\nEmail: "+email)}`;
               }
             }}><Mail size={16}/> Send Message</button>
+            <p style={{fontSize:13,color:"#7c879a",lineHeight:1.6,margin:"2px 0 0"}}>
+              If the contact form cannot save your message, your email app will open with the message prepared. You can also email us directly:
+              {" "}<a href="mailto:arshadjani2959@gmail.com?subject=ToolMaster%20Pro%20Support" style={{fontWeight:800,color:"#6c4cf5",textDecoration:"underline"}}>arshadjani2959@gmail.com</a>.
+            </p>
           </div>
         </div>
         <div className="panel" style={{display:"flex",flexDirection:"column",justifyContent:"center"}}>
