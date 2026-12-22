@@ -3311,23 +3311,23 @@ function SeoTool({t, back}) {
         const siteInput = url.trim() || "https://tool-master-ai-qil1.vercel.app/";
         let base;
         try {
-          base = new URL(/^https?:\\/\\//i.test(siteInput) ? siteInput : `https://${siteInput}`);
+          base = new URL(/^https?:\/\//i.test(siteInput) ? siteInput : `https://${siteInput}`);
         } catch {
           throw new Error("Enter a valid live website URL, for example https://tool-master-ai-qil1.vercel.app/");
         }
-        if (!["http:", "https:"].includes(base.protocol) || !base.hostname || /\\s/.test(siteInput)) {
+        if (!["http:", "https:"].includes(base.protocol) || !base.hostname || /\s/.test(siteInput)) {
           throw new Error("Enter a valid website URL without spaces.");
         }
         if (base.hostname === "vercel.com" && base.pathname !== "/") {
           throw new Error("This is a Vercel dashboard link, not your public website URL. Enter your live website URL instead.");
         }
-        const lines = text.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean);
+        const lines = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
         const locations = lines.length ? lines : ["/"];
         const absoluteUrls = locations.map(path => {
-          if (/\\s/.test(path)) {
+          if (/\s/.test(path)) {
             throw new Error(`Invalid sitemap URL: "${path}". Use a page path such as /about or a complete https:// URL.`);
           }
-          if (!path.startsWith("/") && !/^https?:\\/\\//i.test(path)) {
+          if (!path.startsWith("/") && !/^https?:\/\//i.test(path)) {
             throw new Error(`Invalid sitemap entry: "${path}". Each entry must start with / or be a complete https:// URL.`);
           }
           let page;
@@ -3341,8 +3341,8 @@ function SeoTool({t, back}) {
           }
           return page.toString();
         });
-        const body = absoluteUrls.map(page => `  <url><loc>${escapeXml(page)}</loc></url>`).join("\\n");
-        setOut(`<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${body}\\n</urlset>`);
+        const body = absoluteUrls.map(page => `  <url><loc>${escapeXml(page)}</loc></url>`).join("\n");
+        setOut(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`);
       } else if (id === "keyword-density") {
         const source = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
         if (!source.length) throw new Error("Enter text to analyze.");
