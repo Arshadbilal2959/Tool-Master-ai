@@ -733,12 +733,17 @@ function AuthModal({mode,setMode,close,onDone}) {
 
 function FilePicker({multiple=false,accept,onChange,files=[]}) {
   const inputRef = useRef(null);
+  const supported = !accept ? "Supported files" :
+    accept.includes("application/pdf") && accept.includes("image/") ? "PDF, JPG and PNG files" :
+    accept.includes("application/pdf") ? "PDF files" :
+    accept.includes("application/msword") || accept.includes("openxmlformats") ? "Word documents (.doc, .docx)" :
+    accept.includes("image/") ? "Image files" : "Choose a supported file";
   return <label className="uploadBox" onClick={e=>{ if(e.target===inputRef.current) return; }}>
     <Upload size={20}/>
-    <div style={{flex:1}}>
+    <div style={{flex:1,minWidth:0,overflow:"hidden"}}>
       <b>{multiple ? "Upload files" : "Upload file"}</b>
-      <small style={{display:"block",marginTop:4}}>{accept || "Supported files"}</small>
-      {files.length>0 && <strong>{files.map(f=>f.name).join(", ")}</strong>}
+      <small style={{display:"block",marginTop:4,overflowWrap:"anywhere"}}>{supported}</small>
+      {files.length>0 && <strong style={{display:"block",maxWidth:"100%",overflowWrap:"anywhere"}}>{files.map(f=>f.name).join(", ")}</strong>}
     </div>
     <input ref={inputRef} type="file" multiple={multiple} accept={accept} onChange={e=>onChange(Array.from(e.target.files||[]))}/>
   </label>;
