@@ -3598,7 +3598,7 @@ function GenericTool({t,back}) {
         const specs=[[0,59],[0,23],[1,31],[1,12],[0,7]];
         const names=["minute","hour","day of month","month","day of week"];
         fields.forEach((field,i)=>{
-          const validPart=part=>{const m=part.match(/^(\\*|\\*\\/\\d+|\\d+|\\d+-\\d+)(?:\\/\\d+)?$/);if(!m)return false;const base=part.split("/")[0];const step=part.includes("/")?Number(part.split("/")[1]):1;if(!Number.isInteger(step)||step<1)return false;if(base==="*")return true;const range=base.split("-").map(Number);return range.length<=2&&range.every(Number.isInteger)&&range[0]>=specs[i][0]&&range[range.length-1]<=specs[i][1]&&(range.length===1||range[0]<=range[1]);};
+          const validPart=part=>{const m=part.match(/^(\*|\*\/\d+|\d+|\d+-\d+)(?:\/\d+)?$/);if(!m)return false;const base=part.split("/")[0];const step=part.includes("/")?Number(part.split("/")[1]):1;if(!Number.isInteger(step)||step<1)return false;if(base==="*")return true;const range=base.split("-").map(Number);return range.length<=2&&range.every(Number.isInteger)&&range[0]>=specs[i][0]&&range[range.length-1]<=specs[i][1]&&(range.length===1||range[0]<=range[1]);};
           if(!field.split(",").every(validPart))throw new Error("Invalid "+names[i]+" field or out-of-range value.");
         });
         const label=v=>v==="*"?"every":v.startsWith("*/")?"every "+v.slice(2)+" "+(v.slice(2)==="1"?"unit":"units"):v;
