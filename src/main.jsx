@@ -3315,7 +3315,7 @@ function SeoTool({t, back}) {
         const body = locations.map(path => {
           const absolute = /^https?:\/\//i.test(path) ? path : `${normalized}${path.startsWith("/") ? path : `/${path}`}`;
           return `  <url><loc>${escapeXml(absolute)}</loc></url>`;
-        }).join("\\n");
+        }).join("\n");
         setOut(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`);
       } else if (id === "keyword-density") {
         const source = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
