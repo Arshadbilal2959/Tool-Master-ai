@@ -3308,15 +3308,41 @@ function SeoTool({t, back}) {
         const result = `User-agent: *\nAllow: /\n\nSitemap: ${site.replace(/\/$/, "")}/sitemap.xml`;
         setOut(result);
       } else if (id === "sitemap") {
-        const site = url.trim() || "https://example.com/";
-        const normalized = site.replace(/\/$/, "");
-        const urls = text.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-        const locations = urls.length ? urls : ["/"];
-        const body = locations.map(path => {
-          const absolute = /^https?:\/\//i.test(path) ? path : `${normalized}${path.startsWith("/") ? path : `/${path}`}`;
-          return `  <url><loc>${escapeXml(absolute)}</loc></url>`;
-        }).join("\n");
-        setOut(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>`);
+        const siteInput = url.trim() || "https://tool-master-ai-qil1.vercel.app/";
+        let base;
+        try {
+          base = new URL(/^https?:\\/\\//i.test(siteInput) ? siteInput : `https://${siteInput}`);
+        } catch {
+          throw new Error("Enter a valid live website URL, for example https://tool-master-ai-qil1.vercel.app/");
+        }
+        if (!["http:", "https:"].includes(base.protocol) || !base.hostname || /\\s/.test(siteInput)) {
+          throw new Error("Enter a valid website URL without spaces.");
+        }
+        if (base.hostname === "vercel.com" && base.pathname !== "/") {
+          throw new Error("This is a Vercel dashboard link, not your public website URL. Enter your live website URL instead.");
+        }
+        const lines = text.split(/\\r?\\n/).map(x => x.trim()).filter(Boolean);
+        const locations = lines.length ? lines : ["/"];
+        const absoluteUrls = locations.map(path => {
+          if (/\\s/.test(path)) {
+            throw new Error(`Invalid sitemap URL: "${path}". Use a page path such as /about or a complete https:// URL.`);
+          }
+          if (!path.startsWith("/") && !/^https?:\\/\\//i.test(path)) {
+            throw new Error(`Invalid sitemap entry: "${path}". Each entry must start with / or be a complete https:// URL.`);
+          }
+          let page;
+          try {
+            page = new URL(path, base);
+          } catch {
+            throw new Error(`Invalid sitemap URL: "${path}". Please check the address.`);
+          }
+          if (!["http:", "https:"].includes(page.protocol) || page.origin !== base.origin) {
+            throw new Error("All sitemap page URLs must belong to the same website domain.");
+          }
+          return page.toString();
+        });
+        const body = absoluteUrls.map(page => `  <url><loc>${escapeXml(page)}</loc></url>`).join("\\n");
+        setOut(`<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${body}\\n</urlset>`);
       } else if (id === "keyword-density") {
         const source = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
         if (!source.length) throw new Error("Enter text to analyze.");
