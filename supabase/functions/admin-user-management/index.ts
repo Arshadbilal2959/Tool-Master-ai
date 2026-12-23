@@ -55,6 +55,10 @@ Deno.serve(async (req) => {
         ban_duration: body.is_active ? "none" : "876000h",
       });
       if (authError) return json({ error: "Supabase Auth status update failed: " + authError.message }, 400);
+      if (!body.is_active) {
+        const { error: sessionError } = await adminClient.auth.admin.signOut(targetId, "global");
+        if (sessionError) return json({ error: "Account was banned, but active sessions could not be revoked: " + sessionError.message }, 400);
+      }
       const { error: updateError } = await adminClient.from("profiles")
         .update({ is_active: body.is_active }).eq("id", targetId);
       if (updateError) {
