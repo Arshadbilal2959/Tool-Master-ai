@@ -4,7 +4,7 @@ import {Plus,Save,Trash2,RefreshCw,Power,Search,X} from "lucide-react";
 const CATEGORIES=["AI & Video","AI & Education","PDF Tools","Image Tools","SEO & Marketing","Text Tools","Developer Tools","Security Tools","Calculator Tools","Utility Tools","Productivity"];
 
 export default function AdminToolsManager({supabase,tools=[]}){
- const [rows,setRows]=useState([]),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[query,setQuery]=useState(""),[editing,setEditing]=useState(null);
+ const [rows,setRows]=useState([]),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[formOpen,setFormOpen]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[query,setQuery]=useState(""),[editing,setEditing]=useState(null);
  const blank={slug:"",name:"",category:"Utility Tools",description:"",is_active:true,sort_order:0};
  const [form,setForm]=useState(blank);
  const load=async()=>{
