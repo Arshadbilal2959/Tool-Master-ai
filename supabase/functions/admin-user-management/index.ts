@@ -56,8 +56,12 @@ Deno.serve(async (req) => {
       });
       if (authError) return json({ error: "Supabase Auth status update failed: " + authError.message }, 400);
       if (!body.is_active) {
-        const { error: sessionError } = await adminClient.auth.admin.signOut(targetId, "global");
-        if (sessionError) return json({ error: "Account was banned, but active sessions could not be revoked: " + sessionError.message }, 400);
+        const { data: sessions, error: sessionsError } = await adminClient.auth.admin.listUserSessions(targetId);
+        if (sessionsError) return json({ error: "Account was banned, but active sessions could not be listed: " + sessionsError.message }, 400);
+        for (const session of sessions.sessions || []) {
+          const { error: revokeError } = await adminClient.auth.admin.signOut(session.access_token, "global");
+          if (revokeError) return json({ error: "Account was banned, but an active session could not be revoked: " + revokeError.message }, 400);
+        }
       }
       const { error: updateError } = await adminClient.from("profiles")
         .update({ is_active: body.is_active }).eq("id", targetId);
