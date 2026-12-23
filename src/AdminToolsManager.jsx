@@ -21,14 +21,14 @@ export default function AdminToolsManager({supabase,tools=[]}){
  };
  useEffect(()=>{load();},[]);
  const filtered=useMemo(()=>rows.filter(r=>(r.name+" "+r.category+" "+r.slug).toLowerCase().includes(query.toLowerCase())),[rows,query]);
- const begin=(row)=>{setEditing(row?.slug||null);setForm(row?{...row}:{...blank,sort_order:rows.length});setError("");setNotice("");};
+ const begin=(row)=>{setEditing(row?.slug||null);setForm(row?{...row}:{...blank,sort_order:rows.length});setFormOpen(true);setError("");setNotice("");};
  const save=async()=>{
   const slug=form.slug.trim().toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-|-$/g,"");
   if(!slug||!form.name.trim()){setError("Tool name and unique slug are required.");return;}
   setSaving(true);setError("");setNotice("");
   const payload={slug,name:form.name.trim(),category:form.category,description:form.description.trim(),is_active:!!form.is_active,sort_order:Number(form.sort_order)||0,updated_at:new Date().toISOString()};
   const {error}=await supabase.from("admin_tool_catalog").upsert(payload,{onConflict:"slug"});
-  if(error)setError("Save failed: "+error.message);else{setNotice(editing?"Tool details updated in admin catalogue.":"Tool entry added to admin catalogue.");setEditing(null);setForm(blank);await load();}
+  if(error)setError("Save failed: "+error.message);else{setNotice(editing?"Tool details updated in admin catalogue.":"Tool entry added to admin catalogue.");setEditing(null);setForm(blank);setFormOpen(false);await load();}
   setSaving(false);
  };
  const toggle=async row=>{
@@ -48,14 +48,14 @@ export default function AdminToolsManager({supabase,tools=[]}){
    <input aria-label="Search tools" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search tool name, category or slug" style={{flex:"1 1 220px",minWidth:180,padding:"10px 12px",border:"1px solid #d8dee8",borderRadius:9}}/>
   </div>
   {error&&<p className="adminError" role="alert">{error}</p>}{notice&&<p className="adminNote" role="status">{notice}</p>}
-  {editing!==null||form.name!==""?<div style={{border:"1px solid #dbe2ec",borderRadius:12,padding:16,marginBottom:18,display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12}}>
+  {formOpen?<div style={{border:"1px solid #dbe2ec",borderRadius:12,padding:16,marginBottom:18,display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12}}>
    <label>Tool name<input value={form.name} onChange={e=>setForm(p=>({...p,name:e.target.value}))} placeholder="e.g. Image Optimizer" style={field}/></label>
    <label>Slug / ID<input value={form.slug} disabled={editing!==null} onChange={e=>setForm(p=>({...p,slug:e.target.value}))} placeholder="image-optimizer" style={field}/></label>
    <label>Category<select value={form.category} onChange={e=>setForm(p=>({...p,category:e.target.value}))} style={field}>{CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></label>
    <label>Sort order<input type="number" value={form.sort_order} onChange={e=>setForm(p=>({...p,sort_order:e.target.value}))} style={field}/></label>
    <label style={{gridColumn:"1/-1"}}>Description<textarea value={form.description} onChange={e=>setForm(p=>({...p,description:e.target.value}))} rows="2" style={{...field,width:"100%"}}/></label>
    <label style={{display:"flex",alignItems:"center",gap:8}}><input type="checkbox" checked={form.is_active} onChange={e=>setForm(p=>({...p,is_active:e.target.checked}))}/> Active in catalogue</label>
-   <div style={{display:"flex",gap:8,alignItems:"end"}}><button className="btn primary" onClick={save} disabled={saving}><Save size={15}/>{saving?"Saving…":"Save tool"}</button><button className="btn" onClick={()=>{setEditing(null);setForm(blank)}}><X size={15}/> Cancel</button></div>
+   <div style={{display:"flex",gap:8,alignItems:"end"}}><button className="btn primary" onClick={save} disabled={saving}><Save size={15}/>{saving?"Saving…":"Save tool"}</button><button className="btn" onClick={()=>{setEditing(null);setForm(blank);setFormOpen(false)}}><X size={15}/> Cancel</button></div>
   </div>:null}
   {loading?<p className="adminNote">Loading catalogue…</p>:filtered.length===0?<p className="adminNote">No catalogue entries found. Add a tool or refresh.</p>:<div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Tool</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead><tbody>{filtered.map(row=><tr key={row.slug}><td><b>{row.name}</b><br/><small>{row.slug}</small><br/><small>{row.description}</small></td><td>{row.category}</td><td><span className="adminTableStatus">{row.is_active?"Active":"Inactive"}</span></td><td><div style={{display:"flex",gap:6,flexWrap:"wrap"}}><button className="btn" onClick={()=>begin(row)}>Edit</button><button className="btn" onClick={()=>toggle(row)}><Power size={14}/>{row.is_active?"Deactivate":"Activate"}</button><button className="btn" onClick={()=>remove(row)}><Trash2 size={14}/>Remove</button></div></td></tr>)}</tbody></table></div>}
   <p className="adminNote">Important: these controls manage the database catalogue only. Adding a catalogue record does not generate new tool functionality, and removing a record does not delete existing source code. Public-site visibility is not changed in this phase.</p>
