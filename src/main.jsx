@@ -1,6 +1,7 @@
 /* ToolMaster Pro production frontend */
 import AdminToolsManager from "./AdminToolsManager.jsx";
 import AdminUsersManager from "./AdminUsersManager.jsx";
+import { PaymentCheckout, AdminPayments } from "./PaymentCenter.jsx";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { createClient } from "@supabase/supabase-js";
@@ -170,7 +171,9 @@ const VIDEO_PLANS = [
 ];
 
 function PlanCards({title,plans,selected,onSelect,openAuth,user,kind}) {
-  return <div className="panel" style={{marginTop:16,padding:18}}>
+  const [paymentPlan,setPaymentPlan]=useState(null);
+  const productKey=kind==="student"?"student-ai-helper":"text-to-video";
+  return <><div className="panel" style={{marginTop:16,padding:18}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap",marginBottom:12}}>
       <div>
         <h3 style={{margin:"0 0 4px"}}>{title}</h3>
@@ -187,16 +190,19 @@ function PlanCards({title,plans,selected,onSelect,openAuth,user,kind}) {
           <div style={{color:"#7d889b",fontSize:13,margin:"8px 0 10px"}}>{p.description}</div>
           <div style={{fontWeight:700,fontSize:13,marginBottom:8}}>{p.credits.toLocaleString()} credits · {p.period}</div>
           {Array.isArray(p.features)&&<div style={{display:"grid",gap:5,marginBottom:12}}>{p.features.map(f=><small key={f} style={{display:"flex",gap:6,alignItems:"center"}}><Check size={13}/>{f}</small>)}</div>}
+          <div style={{display:"grid",gap:7}}>
           <button className={p.id===selected?"btn primary":"btn"} style={{width:"100%",justifyContent:"center"}} onClick={()=>{
             onSelect?.(p.id);
             if(!user) openAuth?.("signin");
           }}>
             {p.id===selected?"Selected":"Choose "+p.name}
           </button>
+          {p.price>0&&<button className="btn" style={{width:"100%",justifyContent:"center"}} onClick={()=>{if(!user){openAuth?.("signin");return;}setPaymentPlan(p);}}>Buy with bank transfer</button>}
+          </div>
         </div>
       ))}
     </div>
-  </div>;
+  </div>{paymentPlan&&<PaymentCheckout supabase={supabase} user={user} productKey={productKey} plan={paymentPlan} onClose={()=>setPaymentPlan(null)}/>}</>;
 }
 
 const iconForCategory = (cat) => ({
@@ -1020,6 +1026,7 @@ function LogoMaker({back,t}){
 
 
 function SeoGeniusAI({back,user,openAuth}) {
+  const [paymentPlan,setPaymentPlan]=useState(null);
   const [url,setUrl]=useState("");
   const [report,setReport]=useState(null);
   const [ai,setAi]=useState(null);
@@ -1131,7 +1138,7 @@ function SeoGeniusAI({back,user,openAuth}) {
         </section>
         <div style={sg.featureGrid}>{[["Technical SEO","Meta, headings, canonical, robots, sitemap, schema, indexability"],["AI Search Visibility","Entity coverage, answer opportunities, expertise and content gaps"],["Real checks","Scores are calculated from performed checks; unavailable checks stay unavailable"],["Actionable report","WHAT is wrong · WHY it matters · HOW to fix it"],["Scan history","Keep your previous scans and saved websites in your account"],["PDF reports","Download a shareable audit report after each completed scan"]].map(([a,b])=><div style={sg.feature} key={a}><div style={sg.featureIcon}><CheckCircle2 size={17}/></div><div><b>{a}</b><p>{b}</p></div></div>)}</div>
         <section style={sg.infoGrid}><div style={sg.info}><h3>How it works</h3><ol><li>Enter a public HTTP/HTTPS URL.</li><li>Our server validates the target and fetches it securely.</li><li>SEO Genius evaluates actual page signals and selected links.</li><li>AI turns the findings into prioritized recommendations.</li></ol></div><div style={sg.info}><h3>What we do not promise</h3><p>SEO Genius AI does not guarantee Google rankings, traffic, or AI citations. Search visibility depends on many external factors.</p></div></section>
-        <section style={{marginTop:18}}><h2 style={{textAlign:"center"}}>Simple SEO Genius pricing</h2><p style={{textAlign:"center",color:"#91a2bb"}}>Limits are enforced server-side. Actual billing activation should update the subscription only after a verified payment event.</p><div style={sg.priceGrid}>{[["FREE","$0/mo","3 scans/month","Basic audit"],["BASIC","$9.99/mo","30 scans/month","Full audit · AI recommendations · PDF reports"],["POPULAR","$19.99/mo","100 scans/month","Full audit · AI Visibility · competitor analysis · content recommendations"],["PREMIUM","$39.99/mo","High / 100,000 scans/month","Scheduled audits · monitoring · white-label · agency features"]].map(([a,b,c,d])=><div style={sg.price} key={a}><span style={sg.pill}>{a}</span><h3>{b}</h3><b>{c}</b><p>{d}</p></div>)}</div></section>
+        <section style={{marginTop:18}}><h2 style={{textAlign:"center"}}>Simple SEO Genius pricing</h2><p style={{textAlign:"center",color:"#91a2bb"}}>Limits are enforced server-side. Actual billing activation should update the subscription only after a verified payment event.</p><div style={sg.priceGrid}>{[["FREE","$0/mo","3 scans/month","Basic audit",null,0],["BASIC","$9.99/mo","30 scans/month","Full audit · AI recommendations · PDF reports","basic",9.99],["POPULAR","$19.99/mo","100 scans/month","Full audit · AI Visibility · competitor analysis · content recommendations","popular",19.99],["PREMIUM","$39.99/mo","High / 100,000 scans/month","Scheduled audits · monitoring · white-label · agency features","premium",39.99]].map(([a,b,c,d,id,price])=><div style={sg.price} key={a}><span style={sg.pill}>{a}</span><h3>{b}</h3><b>{c}</b><p>{d}</p>{id&&<button className="btn primary" onClick={()=>{if(!user){openAuth?.("signin");return;}setPaymentPlan({id,name:a.charAt(0)+a.slice(1).toLowerCase(),price});}}>Buy with bank transfer</button>}</div>)}</div></section>
         <section style={{marginTop:18}}><h2 style={{textAlign:"center"}}>FAQ</h2><div style={sg.faq}>{[["Does SEO Genius guarantee Google rankings?","No. It reports observed SEO signals and recommendations; it cannot guarantee rankings or AI citations."],["Are scores invented?","No. Scores are calculated from performed checks. Unsupported measurements such as real-browser Core Web Vitals are shown as Not available."],["Can I audit private or local URLs?","No. The server blocks localhost, private/internal IP ranges and credential-bearing URLs to reduce SSRF risk."],["Where is my AI key stored?","AI calls run in the Supabase Edge Function. The provider key is never shipped to the browser."]].map(([q,a])=><details style={sg.faqItem} key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
       </> : <>
         <div style={sg.dashboardTop}><div><span style={sg.pill}>Live audit</span><h1>{report.meta?.title||report.url}</h1><p>{report.url}</p></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button className="btn" onClick={saveWebsite}><Heart size={15}/> {saved?"Saved":"Save website"}</button><button className="btn primary" onClick={downloadPdf}><Download size={15}/> PDF Report</button><button className="btn" onClick={()=>{setReport(null);setAi(null);setStatus("")}}>New scan</button></div></div>
@@ -1151,6 +1158,7 @@ function SeoGeniusAI({back,user,openAuth}) {
           <div style={sg.disclaimer}><ShieldCheck size={15}/> SEO Genius AI reports observed signals. It does not guarantee Google rankings, traffic, or AI citations.</div>
         </>}
     </div>
+    {paymentPlan&&<PaymentCheckout supabase={supabase} user={user} productKey="seo-genius" plan={paymentPlan} onClose={()=>setPaymentPlan(null)}/>}
   </main>;
 }
 
@@ -3685,7 +3693,7 @@ function Admin({user,profile}){
   const [seoStats,setSeoStats]=useState({scans:0,users:0,websites:0,issues:0,subscriptions:0});
   const [seoEnabled,setSeoEnabled]=useState(true);const [seoLimits,setSeoLimits]=useState({free:3,basic:30,popular:100,premium:100000});
   const [issueRows,setIssueRows]=useState([]);const [issuesLoading,setIssuesLoading]=useState(false);const [issuesError,setIssuesError]=useState("");
-  const nav=[["overview","Overview",LayoutDashboard],["tools","Tools",Wrench],["plans","Plans",CreditCard],["users","Users",User],["seo-genius","SEO Genius",Sparkles]];
+  const nav=[["overview","Overview",LayoutDashboard],["tools","Tools",Wrench],["plans","Plans",CreditCard],["payments","Payments",CreditCard],["users","Users",User],["seo-genius","SEO Genius",Sparkles]];
   useEffect(()=>{(async()=>{const base=import.meta.env.VITE_API_BASE_URL||import.meta.env.VITE_SUPABASE_FUNCTION_URL;if(!base)return setBackend("Not configured");try{const r=await fetch(base,{method:"GET"});setBackend(r.ok?"Online":`HTTP ${r.status}`)}catch{setBackend("Offline")}})()},[]);
   useEffect(()=>{if(!supabase)return;(async()=>{const [{count:scans},{count:users},{count:websites},{count:issues},{count:subscriptions},{data:settings}]=await Promise.all([
     supabase.from("seo_scans").select("id",{count:"exact",head:true}),supabase.from("profiles").select("id",{count:"exact",head:true}),supabase.from("websites").select("id",{count:"exact",head:true}),supabase.from("seo_issues").select("id",{count:"exact",head:true}),supabase.from("subscriptions").select("id",{count:"exact",head:true}),supabase.from("seo_settings").select("id,enabled,limits").eq("id",true).maybeSingle()
@@ -3701,6 +3709,7 @@ function Admin({user,profile}){
     {tab==="overview"&&<><div className="adminWelcome"><div><span>PLATFORM OVERVIEW</span><h2>Your control room</h2><p>Here’s a snapshot of your platform activity and connected services.</p></div><div className="adminDateTag"><History size={16}/> Live dashboard</div></div><div className="adminMetrics">{metric("Registered users",seoStats.users,"Profiles in database",User)}{metric("SEO scans",seoStats.scans,"Saved scan records",History)}{metric("Websites",seoStats.websites,"Tracked websites",Globe2)}{metric("SEO issues",seoStats.issues,"Stored issue records",AlertCircle)}</div><div className="adminOverviewGrid"><section className="adminSurface"><div className="adminSectionHead"><div><h3>System health</h3><p>Connection status for core services</p></div><span className="adminStatusPill">Live check</span></div><div className="adminHealthRow"><span className="adminHealthIcon"><Settings size={18}/></span><div><b>Supabase database</b><small>Authentication and platform data</small></div><strong className={supabase?"adminGood":"adminBad"}>{supabase?"Connected":"Not configured"}</strong></div><div className="adminHealthRow"><span className="adminHealthIcon"><Globe2 size={18}/></span><div><b>AI / server backend</b><small>Function endpoint availability</small></div><strong className={backend==="Online"?"adminGood":"adminNeutral"}>{backend}</strong></div><div className="adminHealthRow"><span className="adminHealthIcon"><Wrench size={18}/></span><div><b>Tool registry</b><small>Tools currently loaded in this build</small></div><strong className="adminGood">{toolsCount} tools</strong></div></section><section className="adminSurface"><div className="adminSectionHead"><div><h3>Quick access</h3><p>Jump to common admin areas</p></div></div><button className="adminQuickLink" onClick={()=>setTab("tools")}><span><Wrench size={18}/></span><div><b>Tool catalogue</b><small>Review the tools available on the site</small></div><ChevronRight size={18}/></button><button className="adminQuickLink" onClick={()=>setTab("users")}><span><User size={18}/></span><div><b>User account</b><small>View your current admin profile</small></div><ChevronRight size={18}/></button><button className="adminQuickLink" onClick={()=>setTab("seo-genius")}><span><Sparkles size={18}/></span><div><b>SEO Genius</b><small>Manage scan settings and inspect records</small></div><ChevronRight size={18}/></button></section></div></>}
     {tab==="tools"&&<AdminToolsManager supabase={supabase} tools={tools}/> }
     {tab==="plans"&&<section className="adminSurface adminContentPanel"><div className="adminSectionHead"><div><h2>Student AI plans</h2><p>Current plan configuration shown by the application.</p></div><span className="adminCountTag">{plans.length} plans</span></div><div className="adminPlanGrid">{plans.map(p=><article className="adminPlanCard" key={p.id}><span className="adminPlanBadge">{p.popular?"POPULAR":"PLAN"}</span><h3>{p.name}</h3><p>{p.description}</p><strong>{p.credits.toLocaleString()} <small>credits</small></strong><div className="adminPlanPrice">${p.price}</div></article>)}</div><p className="adminNote">Plan editing and payment management are not connected to this screen yet.</p></section>}
+    {tab==="payments"&&<AdminPayments supabase={supabase}/>}
     {tab==="users"&&<AdminUsersManager supabase={supabase} currentUser={user}/> }
     {tab==="seo-genius"&&<><section className="adminSurface adminContentPanel"><div className="adminSectionHead"><div><h2>SEO Genius control</h2><p>Manage scan availability, plan limits and stored SEO records.</p></div><span className={seoEnabled?"adminStatusPill":"adminStatusOff"}>{seoEnabled?"SCANS ENABLED":"SCANS PAUSED"}</span></div><div className="adminSeoSummary">{metric("Scans",seoStats.scans,"Total stored",History)}{metric("Websites",seoStats.websites,"Saved websites",Globe2)}{metric("Issues",seoStats.issues,"Stored records",AlertCircle)}{metric("Subscriptions",seoStats.subscriptions,"Plan records",CreditCard)}</div><div className="adminSettingRow"><div><b>SEO Genius scans</b><small>Allow users to start new SEO scans.</small></div><label className="adminSwitch"><input type="checkbox" checked={seoEnabled} onChange={e=>setSeoEnabled(e.target.checked)}/><span/></label></div><h3 className="adminSubheading">Monthly scan limits</h3><div className="adminLimitGrid">{Object.entries(seoLimits).map(([k,v])=><label key={k}><span>{k.toUpperCase()}</span><input type="number" min="0" value={v} onChange={e=>setSeoLimits(p=>({...p,[k]:Number(e.target.value)}))}/></label>)}</div><div className="adminActions"><button className="btn primary" onClick={saveSeo}><Check size={16}/> Save settings</button>{msg&&<span className="adminInlineMessage">{msg}</span>}</div></section><section className="adminSurface adminContentPanel"><div className="adminSectionHead"><div><h2>Stored SEO issues</h2><p>Read-only view of records saved in the seo_issues table.</p></div><button className="btn" onClick={loadIssues} disabled={issuesLoading}><RefreshCw size={15}/> {issuesLoading?"Loading…":"Refresh records"}</button></div>{issuesError?<p className="adminError">Could not load records: {issuesError}</p>:issuesLoading?<p className="adminNote">Loading saved records…</p>:issueRows.length===0?<p className="adminNote">No issue records were returned, or access is restricted by database permissions.</p>:<div className="adminTableWrap"><table className="adminTable"><thead><tr><th>Issue</th><th>Type</th><th>Status</th><th>Website / URL</th><th>Created</th></tr></thead><tbody>{issueRows.map((row,i)=><tr key={row.id||i}><td>{issueValue(row,["title","message","issue","description","name"])}</td><td>{issueValue(row,["type","category","severity"])}</td><td><span className="adminTableStatus">{issueValue(row,["status","state"])}</span></td><td>{issueValue(row,["url","page_url","website_url","website_id"])}</td><td>{issueValue(row,["created_at","createdAt"])}</td></tr>)}</tbody></table></div>}{issueRows.length>0&&<p className="adminNote">Showing up to 50 records. Database permissions may limit which rows are visible.</p>}</section></>}
   </main>;
