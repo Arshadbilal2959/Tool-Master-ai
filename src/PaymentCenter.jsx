@@ -6,7 +6,7 @@ const field={width:"100%",padding:"10px 12px",border:"1px solid #d8dee8",borderR
 
 export function PaymentCheckout({supabase,user,productKey,plan,onClose}){
  const [bank,setBank]=useState(null),[country,setCountry]=useState("Pakistan"),[payer,setPayer]=useState(""),[reference,setReference]=useState(""),[note,setNote]=useState(""),[file,setFile]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[done,setDone]=useState(false);
- useEffect(()=>{let live=true;(async()=>{const {data,error}=await supabase.from("payment_bank_settings").select("bank_name,account_title,account_number,iban,swift_bic,instructions,is_active").eq("id",true).maybeSingle();if(live){if(error)setError("Bank details could not be loaded: "+error.message);else setBank(data);}})();return()=>{live=false}},[supabase]);
+ useEffect(()=>{let live=true;(async()=>{const {data,error}=await supabase.from("payment_bank_settings").select("bank_name,account_title,account_number,iban,swift_bic,raast_id,instructions,is_active").eq("id",true).maybeSingle();if(live){if(error)setError("Bank details could not be loaded: "+error.message);else setBank(data);}})();return()=>{live=false}},[supabase]);
  const submit=async e=>{
   e.preventDefault();setError("");
   if(!file){setError("Please upload your bank transfer receipt.");return;}
@@ -28,7 +28,7 @@ export function PaymentCheckout({supabase,user,productKey,plan,onClose}){
  return <div style={overlay}><div style={modal}>
   <div style={{display:"flex",justifyContent:"space-between",gap:12}}><div><span style={tag}>SECURE BANK TRANSFER</span><h2 style={{margin:"10px 0 4px"}}>Buy {plan.name}</h2><p style={{margin:0,color:"#64748b"}}>{productKey.replaceAll("-"," ")} · Monthly</p></div><button className="btn" onClick={onClose}>Close</button></div>
   <h2 style={{fontSize:30,margin:"18px 0"}}>{money(plan.price)} <small style={{fontSize:13,color:"#64748b"}}>USD</small></h2>
-  {!bank?.is_active?<div style={warning}><AlertCircle size={17}/> Bank transfer details are not configured yet. Please contact the website administrator.</div>:<div style={bankBox}><b>Transfer to this account</b>{[["Bank",bank.bank_name],["Account title",bank.account_title],["Account number",bank.account_number],["IBAN",bank.iban],["SWIFT / BIC",bank.swift_bic],["Instructions",bank.instructions]].filter(x=>x[1]).map(([k,v])=><p key={k} style={{margin:"8px 0"}}><small style={{color:"#64748b"}}>{k}</small><br/><b style={{overflowWrap:"anywhere"}}>{v}</b></p>)}</div>}
+  {!bank?.is_active?<div style={warning}><AlertCircle size={17}/> Payment details are not configured yet. Please contact the website administrator.</div>:<div style={bankBox}><b>{country.trim().toLowerCase()==="pakistan"?"Pay using Raast":"International bank transfer"}</b>{(country.trim().toLowerCase()==="pakistan"?[["Raast ID",bank.raast_id],["Instructions",bank.instructions]]:[["Bank",bank.bank_name],["Account title",bank.account_title],["Account number",bank.account_number],["IBAN",bank.iban],["SWIFT / BIC",bank.swift_bic],["Instructions",bank.instructions]]).filter(x=>x[1]).map(([k,v])=><p key={k} style={{margin:"8px 0"}}><small style={{color:"#64748b"}}>{k}</small><br/><b style={{overflowWrap:"anywhere"}}>{v}</b></p>)}{country.trim().toLowerCase()==="pakistan"&&!bank.raast_id?<p style={{color:"#b42318"}}>Raast ID has not been added by the administrator yet.</p>:null}</div>}
   <form onSubmit={submit} style={{display:"grid",gap:10,marginTop:14}}>
    <label>Country<input required value={country} onChange={e=>setCountry(e.target.value)} placeholder="Pakistan" style={field}/></label>
    <label>Payer name<input required value={payer} onChange={e=>setPayer(e.target.value)} style={field}/></label>
@@ -43,7 +43,7 @@ export function PaymentCheckout({supabase,user,productKey,plan,onClose}){
 }
 
 export function AdminPayments({supabase}){
- const [settings,setSettings]=useState({bank_name:"",account_title:"",account_number:"",iban:"",swift_bic:"",instructions:"",is_active:false});
+ const [settings,setSettings]=useState({bank_name:"",account_title:"",account_number:"",iban:"",swift_bic:"",raast_id:"",instructions:"",is_active:false});
  const [rows,setRows]=useState([]),[busy,setBusy]=useState(false),[msg,setMsg]=useState(""),[error,setError]=useState("");
  const load=async()=>{
   setBusy(true);setError("");
@@ -69,12 +69,12 @@ export function AdminPayments({supabase}){
  };
  const receipt=async path=>{const {data,error}=await supabase.storage.from("payment-receipts").createSignedUrl(path,300);if(error)setError(error.message);else window.open(data.signedUrl,"_blank","noopener,noreferrer")};
  return <div style={{display:"grid",gap:18}}>
-  <section className="adminSurface adminContentPanel"><div className="adminSectionHead"><div><h2>Bank transfer settings</h2><p>Configure the account customers should pay into. Prices remain in USD.</p></div><span className={settings.is_active?"adminStatusPill":"adminStatusOff"}>{settings.is_active?"PAYMENTS OPEN":"PAYMENTS CLOSED"}</span></div>
+  <section className="adminSurface adminContentPanel"><div className="adminSectionHead"><div><h2>Payment settings</h2><p>Add your Raast ID for Pakistani customers and bank details for international customers. Prices remain in USD.</p></div><span className={settings.is_active?"adminStatusPill":"adminStatusOff"}>{settings.is_active?"PAYMENTS OPEN":"PAYMENTS CLOSED"}</span></div>
    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12}}>
-    {["bank_name","account_title","account_number","iban","swift_bic"].map(k=><label key={k}>{k.replaceAll("_"," ").toUpperCase()}<input value={settings[k]||""} onChange={e=>setSettings(p=>({...p,[k]:e.target.value}))} style={field}/></label>)}
+    {["raast_id","bank_name","account_title","account_number","iban","swift_bic"].map(k=><label key={k}>{k.replaceAll("_"," ").toUpperCase()}<input value={settings[k]||""} onChange={e=>setSettings(p=>({...p,[k]:e.target.value}))} style={field}/></label>)}
     <label style={{gridColumn:"1/-1"}}>Payment instructions<textarea value={settings.instructions||""} onChange={e=>setSettings(p=>({...p,instructions:e.target.value}))} style={{...field,minHeight:80}}/></label>
    </div>
-   <label style={{display:"flex",gap:8,alignItems:"center",margin:"14px 0"}}><input type="checkbox" checked={!!settings.is_active} onChange={e=>setSettings(p=>({...p,is_active:e.target.checked}))}/> Enable bank transfer checkout</label>
+   <label style={{display:"flex",gap:8,alignItems:"center",margin:"14px 0"}}><input type="checkbox" checked={!!settings.is_active} onChange={e=>setSettings(p=>({...p,is_active:e.target.checked}))}/> Enable payment checkout</label>
    <button className="btn primary" disabled={busy} onClick={save}><Save size={16}/> Save bank details</button>
   </section>
   <section className="adminSurface adminContentPanel"><div className="adminSectionHead"><div><h2>Customer payment requests</h2><p>Verify each transfer before approving it. Approval creates a product entitlement record.</p></div><button className="btn" onClick={load} disabled={busy}><RefreshCw size={15}/> Refresh</button></div>
