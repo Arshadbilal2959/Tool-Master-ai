@@ -420,7 +420,7 @@ function App() {
 
   useEffect(() => {
     const syncRoute = () => {
-      const slug = window.location.pathname.replace(/^\\/+|\\/+$/g,"");
+      const slug = window.location.pathname.split("/").filter(Boolean).join("/");
       const match = tools.find(item => item[3] === slug);
       setTool(match || null);
       if (!match && slug) window.history.replaceState({}, "", "/");
