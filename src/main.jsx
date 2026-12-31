@@ -2063,7 +2063,7 @@ function USALandWholesalingCalculator() {
   const [market,setMarket]=useState("35000");
   const [contract,setContract]=useState("18000");
   const [buyer,setBuyer]=useState("25000");
-  const [targetFee,setTargetFee]=useState("5000");
+  const [targetFee,setTargetFee]=useState("2500");
   const [deposit,setDeposit]=useState("500");
   const [marketing,setMarketing]=useState("300");
   const [dueDiligence,setDueDiligence]=useState("250");
@@ -2073,6 +2073,8 @@ function USALandWholesalingCalculator() {
   const [structure,setStructure]=useState("Assignment of contract");
   const [result,setResult]=useState(null);
   const money=n=>"$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+  const buyerAmount=Number(buyer)||0;
+  const recommendedTarget=Math.max(1500,Math.min(5000,Math.round(buyerAmount*0.10/100)*100));
   const calculate=()=>{
     const v=[market,contract,buyer,targetFee,deposit,marketing,dueDiligence,closing,other,days].map(Number);
     const [mv,sp,bp,tf,emd,mc,dd,cc,oc,hold]=v;
@@ -2083,11 +2085,12 @@ function USALandWholesalingCalculator() {
     const spread=bp-sp;
     const net=spread-costs;
     const maxOffer=bp-tf-costs;
+    const recommendedFee=Math.max(1500,Math.min(5000,Math.round(bp*0.10/100)*100));
     const discount=mv>0?(1-bp/mv)*100:0;
     const feePct=bp>0?spread/bp*100:0;
     const cashAtRisk=emd+mc+dd+cc+oc;
     const score=net<=0? "Weak":discount>=30&&net>=tf?"Strong":discount>=15&&net>0?"Promising":"Review";
-    setResult({market:mv,contract:sp,buyer:bp,targetFee:tf,costs,spread,net,maxOffer,discount,feePct,cashAtRisk,days:hold,deposit:emd,score,structure});
+    setResult({market:mv,contract:sp,buyer:bp,targetFee:tf,recommendedFee,costs,spread,net,maxOffer,discount,feePct,cashAtRisk,days:hold,deposit:emd,score,structure});
   };
   const report=result&&!result.error?[
     "USA LAND WHOLESALING DEAL SUMMARY",
@@ -2098,7 +2101,8 @@ function USALandWholesalingCalculator() {
     "Gross assignment spread: "+money(result.spread),
     "Estimated deal costs: "+money(result.costs),
     "Estimated net profit before tax: "+money(result.net),
-    "Target assignment fee: "+money(result.targetFee),
+    "Desired net profit target: "+money(result.targetFee),
+    "Calculator starter target guide: "+money(result.recommendedFee),
     "Suggested maximum seller offer: "+money(result.maxOffer),
     "Buyer discount to estimated market value: "+result.discount.toFixed(1)+"%",
     "Earnest money deposit: "+money(result.deposit),
@@ -2123,7 +2127,8 @@ function USALandWholesalingCalculator() {
       <label>End buyer price (USD)<input type="number" min="1" value={buyer} onChange={e=>setBuyer(e.target.value)}/><small className="muted">Price the end buyer is willing to pay.</small></label>
       <label>Deal structure<select value={structure} onChange={e=>setStructure(e.target.value)}><option>Assignment of contract</option><option>Double closing</option></select><small className="muted">Confirm which structure is permitted and suitable locally.</small></label>
       <div style={{gridColumn:"1/-1",borderBottom:"1px solid #e8eaf0",paddingBottom:8,paddingTop:8,fontWeight:800}}>02 · Target fee & deal expenses</div>
-      <label>Target assignment fee (USD)<input type="number" min="0" value={targetFee} onChange={e=>setTargetFee(e.target.value)}/></label>
+      <label>Desired net profit target (USD)<input type="number" min="0" value={targetFee} onChange={e=>setTargetFee(e.target.value)}/><small className="muted">Your profit goal after the deal costs entered below.</small></label>
+      <div style={{gridColumn:"1/-1",padding:14,borderRadius:12,background:"#eff6ff",border:"1px solid #bfdbfe"}}><b style={{color:"#1d4ed8"}}>Beginner starting target guide</b><div style={{fontSize:24,fontWeight:900,marginTop:5}}>{money(recommendedTarget)}</div><small style={{color:"#334155"}}>Planning guide: about 10% of the end-buyer price, with a $1,500–$5,000 range. Adjust this target after checking comparable sales, buyer demand, property risk and actual costs. This is not a guaranteed market rate.</small></div>
       <label>Earnest money deposit (USD)<input type="number" min="0" value={deposit} onChange={e=>setDeposit(e.target.value)}/></label>
       <label>Marketing / lead costs (USD)<input type="number" min="0" value={marketing} onChange={e=>setMarketing(e.target.value)}/></label>
       <label>Due diligence / survey costs (USD)<input type="number" min="0" value={dueDiligence} onChange={e=>setDueDiligence(e.target.value)}/></label>
@@ -2142,17 +2147,17 @@ function USALandWholesalingCalculator() {
         <span style={{padding:"7px 12px",borderRadius:20,fontSize:12,fontWeight:800,background:result.score==="Strong"?"#dcfce7":result.score==="Weak"?"#fee2e2":"#fef3c7",color:result.score==="Strong"?"#166534":result.score==="Weak"?"#991b1b":"#92400e"}}>{result.score} deal · review required</span>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12,marginTop:13}}>
-        {[["Gross assignment spread",money(result.spread)],["Estimated net profit",money(result.net)],["Suggested max seller offer",money(result.maxOffer)],["Buyer discount to market",result.discount.toFixed(1)+"%"],["Total entered deal costs",money(result.costs)],["Estimated cash committed",money(result.cashAtRisk)]].map(([label,value],i)=><div className="card" key={label} style={{minHeight:112,padding:15,border:i===1?"2px solid #6c4cf5":"1px solid #e4e6ed"}}><small style={{color:"#7d879b",fontWeight:700}}>{label}</small><div style={{fontSize:23,fontWeight:900,marginTop:12,color:i===1&&result.net<0?"#b91c1c":"inherit"}}>{value}</div></div>)}
+        {[["Gross assignment spread",money(result.spread)],["Estimated net profit",money(result.net)],["Maximum seller offer for your target",money(result.maxOffer)],["Beginner target guide",money(result.recommendedFee)],["Buyer discount to market",result.discount.toFixed(1)+"%"],["Total entered deal costs",money(result.costs)],["Estimated cash committed",money(result.cashAtRisk)]].map(([label,value],i)=><div className="card" key={label} style={{minHeight:112,padding:15,border:i===1?"2px solid #6c4cf5":"1px solid #e4e6ed"}}><small style={{color:"#7d879b",fontWeight:700}}>{label}</small><div style={{fontSize:23,fontWeight:900,marginTop:12,color:i===1&&result.net<0?"#b91c1c":"inherit"}}>{value}</div></div>)}
       </div>
       <div style={{marginTop:16,padding:15,borderRadius:12,background:"#f8fafc",border:"1px solid #e2e8f0"}}>
         <b>Deal checkpoints</b>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:12,marginTop:12,fontSize:13}}>
-          <div><span className="muted">Target fee</span><div style={{fontWeight:800}}>{money(result.targetFee)}</div></div>
+          <div><span className="muted">Desired net profit target</span><div style={{fontWeight:800}}>{money(result.targetFee)}</div></div>
           <div><span className="muted">Actual gross spread</span><div style={{fontWeight:800}}>{money(result.spread)}</div></div>
           <div><span className="muted">Spread as % of buyer price</span><div style={{fontWeight:800}}>{result.feePct.toFixed(1)}%</div></div>
           <div><span className="muted">Closing timeline</span><div style={{fontWeight:800}}>{result.days} days</div></div>
         </div>
-        <p className="muted" style={{margin:"12px 0 0"}}>{result.net>=result.targetFee?"The estimated net profit meets or exceeds your target fee.":result.net>0?"The deal is profitable in this estimate but below your target fee.":"The entered costs exceed the estimated assignment spread; renegotiate or review the deal."}</p>
+        <p className="muted" style={{margin:"12px 0 0"}}>{result.net>=result.targetFee?"Good: the estimated net profit meets or exceeds your chosen target.":result.net>0?"This deal shows a positive estimated profit, but it is below your chosen target. Try negotiating a lower seller price or reviewing costs.":"The entered costs exceed the estimated assignment spread; do not proceed without renegotiating or reviewing the numbers."}</p>
       </div>
       <div className="actions" style={{marginTop:14}}>
         <button className="btn" onClick={()=>navigator.clipboard?.writeText(report)}><Copy size={15}/> Copy deal summary</button>
