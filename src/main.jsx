@@ -1946,7 +1946,7 @@ function CVMaker({back}) {
 }
 
 
-function FreelanceServicePricingCalculator({back,t}) {
+function FreelanceServicePricingCalculator() {
   const [service,setService]=useState("Graphic design");
   const [hours,setHours]=useState("10");
   const [skill,setSkill]=useState("Beginner");
@@ -1976,7 +1976,7 @@ function FreelanceServicePricingCalculator({back,t}) {
   };
   const money=v=>symbol+" "+Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
   const quotation=result&&!result.error?[`Project: ${result.service}`,`Estimated work: ${result.hours} hours`,`Scope: ${result.complexity}; skill level: ${result.skill}; delivery: ${result.urgency}`,`Included revisions: ${result.revisions}`,`Project quote: ${money(result.recommended)}`,`This quote includes the agreed project work and listed expenses. Additional requests outside the agreed scope may be quoted separately.`].join("\n"):"";
-  return <Shell back={back} t={t} status="">
+  return <>
     <div className="panel" style={{maxWidth:1100,margin:"0 auto"}}>
       <h2>Freelance Pricing Calculator</h2>
       <p className="muted">Estimate what to charge a client for your first online project. Start with the suggested hourly rate, then adjust it to match your market and experience.</p>
@@ -2008,7 +2008,7 @@ function FreelanceServicePricingCalculator({back,t}) {
         </div>
       </>}
     </div>
-  </Shell>;
+  </>;
 }
 
 function USALandFlippingCalculator() {
@@ -2058,18 +2058,59 @@ function USALandFlippingCalculator() {
   </div>;
 }
 
+
+function USALandWholesalingCalculator() {
+  const [contract,setContract]=useState("18000");
+  const [buyer,setBuyer]=useState("25000");
+  const [deposit,setDeposit]=useState("500");
+  const [marketing,setMarketing]=useState("300");
+  const [closing,setClosing]=useState("500");
+  const [other,setOther]=useState("100");
+  const [result,setResult]=useState(null);
+  const money=n=>"$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+  const calculate=()=>{
+    const c=Number(contract),b=Number(buyer),d=Number(deposit),m=Number(marketing),cl=Number(closing),o=Number(other);
+    if([c,b,d,m,cl,o].some(v=>!Number.isFinite(v))||c<=0||b<=0||d<0||m<0||cl<0||o<0){setResult({error:"Enter valid positive contract and buyer prices, and non-negative costs."});return;}
+    const spread=b-c,costs=m+cl+o;
+    setResult({spread,costs,net:spread-costs,deposit:d});
+  };
+  return <div className="panel" style={{maxWidth:1100,margin:"18px auto 0"}}>
+    <h2>USA Land Wholesaling Calculator</h2>
+    <p className="muted">Estimate the assignment spread on a US vacant-land wholesale deal. Enter all amounts in USD.</p>
+    <div className="videoOptions">
+      <label>Seller contract price (USD)<input type="number" min="1" value={contract} onChange={e=>setContract(e.target.value)}/></label>
+      <label>End buyer price / assignment resale price (USD)<input type="number" min="1" value={buyer} onChange={e=>setBuyer(e.target.value)}/></label>
+      <label>Earnest money deposit (USD)<input type="number" min="0" value={deposit} onChange={e=>setDeposit(e.target.value)}/></label>
+      <label>Marketing / lead costs (USD)<input type="number" min="0" value={marketing} onChange={e=>setMarketing(e.target.value)}/></label>
+      <label>Title / escrow / closing costs paid by you (USD)<input type="number" min="0" value={closing} onChange={e=>setClosing(e.target.value)}/></label>
+      <label>Other deal costs (USD)<input type="number" min="0" value={other} onChange={e=>setOther(e.target.value)}/></label>
+    </div>
+    <div className="actions"><button className="btn primary" onClick={calculate}><Calculator size={16}/> Calculate wholesale deal</button><button className="btn" onClick={()=>setResult(null)}>Clear result</button></div>
+    {result?.error&&<div className="formError">{result.error}</div>}
+    {result&&!result.error&&<>
+      <h3 style={{marginTop:22}}>Wholesale deal estimate</h3>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12}}>
+        {[["Gross assignment spread",money(result.spread)],["Estimated deal costs",money(result.costs)],["Estimated net profit",money(result.net)],["Earnest money deposit",money(result.deposit)]].map(([label,value],i)=><div className="card" key={label} style={{minHeight:105,border:i===2?"2px solid #6c4cf5":"1px solid #e4e6ed"}}><small style={{color:"#7d879b"}}>{label}</small><div style={{fontSize:23,fontWeight:900,marginTop:12}}>{value}</div></div>)}
+      </div>
+      <p className="muted" style={{marginTop:12}}>Deposit is shown separately and is not deducted from profit because it is commonly credited toward the purchase price; avoid counting it twice. Confirm the actual contract and escrow treatment.</p>
+    </>}
+    <div className="notice" style={{marginTop:16}}><ShieldCheck size={17}/><span>Planning estimate only. US wholesaling and assignment rules differ by state and transaction. Verify licensing, marketing, disclosure and contract requirements with a qualified local real-estate attorney and title or escrow company.</span></div>
+  </div>;
+}
+
 function FreelancePricingCalculator({back,t}) {
   const [mode,setMode]=useState("services");
   return <Shell back={back} t={t} status="">
     <div className="panel" style={{maxWidth:1100,margin:"0 auto"}}>
       <h2>Freelance & USA Land Pricing Calculator</h2>
-      <p className="muted">Choose the calculator that matches your work.</p>
-      <div className="actions" style={{marginTop:12}}>
+      <p className="muted">Choose one of the three calculators below. Land calculations use USD.</p>
+      <div className="actions" style={{marginTop:12,flexWrap:"wrap"}}>
         <button className={mode==="services"?"btn primary":"btn"} onClick={()=>setMode("services")}>Freelance service pricing</button>
-        <button className={mode==="land"?"btn primary":"btn"} onClick={()=>setMode("land")}>USA land flipping profit</button>
+        <button className={mode==="flipping"?"btn primary":"btn"} onClick={()=>setMode("flipping")}>USA land flipping</button>
+        <button className={mode==="wholesaling"?"btn primary":"btn"} onClick={()=>setMode("wholesaling")}>USA land wholesaling</button>
       </div>
     </div>
-    {mode==="services"?<FreelanceServicePricingCalculator back={back} t={t}/>:<USALandFlippingCalculator/>}
+    {mode==="services"?<FreelanceServicePricingCalculator/>:mode==="flipping"?<USALandFlippingCalculator/>:<USALandWholesalingCalculator/>}
   </Shell>;
 }
 
