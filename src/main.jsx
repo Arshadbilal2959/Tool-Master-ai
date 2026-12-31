@@ -411,6 +411,44 @@ function App() {
   const [favorites,setFavorites]=useState([]);
   const [history,setHistory]=useState([]);
 
+  const toolUrl = (t) => "/"+t[3];
+  const goHome = () => {
+    window.history.pushState({}, "", "/");
+    setTool(null); setAdmin(false);
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+
+  useEffect(() => {
+    const syncRoute = () => {
+      const slug = window.location.pathname.replace(/^\\/+|\\/+$/g,"");
+      const match = tools.find(item => item[3] === slug);
+      setTool(match || null);
+      if (!match && slug) window.history.replaceState({}, "", "/");
+    };
+    syncRoute();
+    window.addEventListener("popstate", syncRoute);
+    return () => window.removeEventListener("popstate", syncRoute);
+  }, []);
+
+  useEffect(() => {
+    const canonical = "https://tool-master-ai.vercel.app" + (tool ? toolUrl(tool) : "/");
+    const title = tool ? tool[0] + " | Free Online Tool - ToolMaster Pro" : "ToolMaster Pro | 100+ Free Online Tools";
+    const description = tool ? tool[2] + " Use " + tool[0] + " online with ToolMaster Pro." : "Explore 100+ free online PDF, image, SEO, text, developer, calculator and converter tools at ToolMaster Pro.";
+    document.title = title;
+    const setMeta = (selector, attr, value) => {
+      let el = document.head.querySelector(selector);
+      if (!el) { el=document.createElement("meta"); if(selector.includes("property=")) el.setAttribute("property",selector.match(/property="([^"]+)"/)[1]); else el.setAttribute("name",selector.match(/name="([^"]+)"/)[1]); document.head.appendChild(el); }
+      el.setAttribute(attr,value);
+    };
+    setMeta('meta[name="description"]',"content",description);
+    setMeta('meta[property="og:title"]',"content",title);
+    setMeta('meta[property="og:description"]',"content",description);
+    setMeta('meta[property="og:url"]',"content",canonical);
+    let link=document.head.querySelector('link[rel="canonical"]');
+    if(!link){link=document.createElement("link");link.rel="canonical";document.head.appendChild(link);}
+    link.href=canonical;
+  }, [tool]);
+
   const filtered = useMemo(() => tools.filter(t =>
     (cat==="All Tools" || t[1]===cat) &&
     (t[0].toLowerCase().includes(query.toLowerCase()) || t[2].toLowerCase().includes(query.toLowerCase()))
@@ -454,6 +492,7 @@ function App() {
   const isAdmin = !!(profile?.role === "admin" || user?.app_metadata?.role === "admin" || user?.user_metadata?.role === "admin");
 
   const openTool = (t) => {
+    window.history.pushState({}, "", toolUrl(t));
     setTool(t); setAdmin(false);
     const next=[t[3],...history.filter(x=>x!==t[3])].slice(0,10);
     setHistory(next); localStorage.setItem("tm_history",JSON.stringify(next));
@@ -511,7 +550,7 @@ function App() {
       <a href="#seo-genius" onClick={()=>{setMobile(false);const x=tools.find(t=>t[3]==="seo-genius");if(x)openTool(x);}}>SEO Genius AI</a>
     </div>}</header>
 
-    {admin ? <ToolErrorBoundary><Admin user={user} profile={profile} /></ToolErrorBoundary> : tool ? <div className="appToolLayer"><ToolErrorBoundary><ToolPage t={tool} back={()=>setTool(null)} user={user} openAuth={(mode="signin")=>{setAuthMode(mode);setAuthOpen(true)}}/></ToolErrorBoundary></div> :
+    {admin ? <ToolErrorBoundary><Admin user={user} profile={profile} /></ToolErrorBoundary> : tool ? <div className="appToolLayer"><ToolErrorBoundary><ToolPage t={tool} back={goHome} user={user} openAuth={(mode="signin")=>{setAuthMode(mode);setAuthOpen(true)}}/></ToolErrorBoundary></div> :
       <>
         <section className="hero"><div className="heroInner">
           <div className="pill"><Sparkles size={14}/> 100+ Free Online Tools · Browser-first</div>
