@@ -80,6 +80,7 @@ const tools = [
   ["MD5 Hash Generator","Security Tools","Generate an MD5 hash locally.","md5"],
   ["SHA-256 Generator","Security Tools","Generate SHA-256 hashes using your browser.","sha256"],
   ["Percentage Calculator","Calculator Tools","Calculate percentages quickly.","percentage"],
+  ["Freelance Pricing Calculator","Calculator Tools","Estimate a fair price for freelance and online projects, including minimum, recommended and premium quotes.","freelance-pricing"],
   ["Age Calculator","Calculator Tools","Calculate age from date of birth.","age"],
   ["BMI Calculator","Calculator Tools","Calculate body mass index.","bmi"],
   ["Discount Calculator","Calculator Tools","Calculate sale discounts.","discount"],
@@ -1944,7 +1945,73 @@ function CVMaker({back}) {
   </Shell>;
 }
 
-function ToolPage({t,back,user,openAuth}) {
+
+function FreelancePricingCalculator({back,t}) {
+  const [service,setService]=useState("Graphic design");
+  const [hours,setHours]=useState("10");
+  const [skill,setSkill]=useState("Beginner");
+  const [complexity,setComplexity]=useState("Normal");
+  const [urgency,setUrgency]=useState("Normal");
+  const [revisions,setRevisions]=useState("2");
+  const [expenses,setExpenses]=useState("0");
+  const [fee,setFee]=useState("0");
+  const [rateOverride,setRateOverride]=useState("");
+  const [currency,setCurrency]=useState("USD");
+  const [exchange,setExchange]=useState("280");
+  const [result,setResult]=useState(null);
+  const rates={"Website development":20,"Graphic design":12,"Video editing":15,"Data entry":7,"Content writing":10,"SEO services":15,"Social media management":12,"Other online work":10};
+  const symbol=currency==="PKR"?"Rs":currency==="GBP"?"£":currency==="EUR"?"€":currency==="AED"?"AED":"$";
+  const calculate=()=>{
+    const h=Number(hours), base=Number(rateOverride)||rates[service], extra=Number(expenses)||0, platform=Number(fee)||0;
+    if(!Number.isFinite(h)||h<=0||h>10000||!Number.isFinite(base)||base<=0||!Number.isFinite(extra)||extra<0||!Number.isFinite(platform)||platform<0||platform>50){setResult({error:"Please enter valid positive hours and rate, and valid expenses / platform fee."});return;}
+    const skillFactor={"Beginner":.8,"Intermediate":1,"Experienced":1.35,"Expert":1.7}[skill];
+    const complexityFactor={"Simple":.8,"Normal":1,"Complex":1.35,"Very complex":1.7}[complexity];
+    const urgencyFactor={"Flexible":.95,"Normal":1,"Urgent (+25%)":1.25,"Rush (+50%)":1.5}[urgency];
+    const core=h*base*skillFactor*complexityFactor*urgencyFactor;
+    const rev=Math.max(0,Math.min(20,Number(revisions)||0));
+    const standard=(core*(1+Math.max(0,rev-2)*.04)+extra)/(1-platform/100);
+    const convert=v=>currency==="USD"?v:v*(Number(exchange)||0);
+    if(currency!=="USD"&&(!(Number(exchange)>0)||!Number.isFinite(Number(exchange)))){setResult({error:"Enter a valid exchange rate: how many "+currency+" equal 1 USD."});return;}
+    setResult({low:convert(standard*.8),recommended:convert(standard),premium:convert(standard*1.35),usd:standard,fee,expenses:convert(extra),currency,symbol,exchange,service,hours:h,skill,complexity,urgency,revisions:rev});
+  };
+  const money=v=>symbol+" "+Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
+  const quotation=result&&!result.error?[`Project: ${result.service}`,`Estimated work: ${result.hours} hours`,`Scope: ${result.complexity}; skill level: ${result.skill}; delivery: ${result.urgency}`,`Included revisions: ${result.revisions}`,`Project quote: ${money(result.recommended)}`,`This quote includes the agreed project work and listed expenses. Additional requests outside the agreed scope may be quoted separately.`].join("\n"):"";
+  return <Shell back={back} t={t} status="">
+    <div className="panel" style={{maxWidth:1100,margin:"0 auto"}}>
+      <h2>Freelance Pricing Calculator</h2>
+      <p className="muted">Estimate what to charge a client for your first online project. Start with the suggested hourly rate, then adjust it to match your market and experience.</p>
+      <div className="videoOptions">
+        <label>Type of work<select value={service} onChange={e=>{setService(e.target.value);setRateOverride("");}}>{Object.keys(rates).map(x=><option key={x}>{x}</option>)}</select></label>
+        <label>Estimated hours<input type="number" min="1" max="10000" value={hours} onChange={e=>setHours(e.target.value)}/></label>
+        <label>Experience level<select value={skill} onChange={e=>setSkill(e.target.value)}><option>Beginner</option><option>Intermediate</option><option>Experienced</option><option>Expert</option></select></label>
+        <label>Project difficulty<select value={complexity} onChange={e=>setComplexity(e.target.value)}><option>Simple</option><option>Normal</option><option>Complex</option><option>Very complex</option></select></label>
+        <label>Delivery time<select value={urgency} onChange={e=>setUrgency(e.target.value)}><option>Flexible</option><option>Normal</option><option>Urgent (+25%)</option><option>Rush (+50%)</option></select></label>
+        <label>Included revisions<input type="number" min="0" max="20" value={revisions} onChange={e=>setRevisions(e.target.value)}/></label>
+        <label>Suggested hourly rate (USD)<input type="number" min="1" value={rateOverride||rates[service]} onChange={e=>setRateOverride(e.target.value)}/></label>
+        <label>Extra expenses (USD)<input type="number" min="0" value={expenses} onChange={e=>setExpenses(e.target.value)}/></label>
+        <label>Platform fee (%)<input type="number" min="0" max="50" value={fee} onChange={e=>setFee(e.target.value)}/></label>
+        <label>Show quote in<select value={currency} onChange={e=>setCurrency(e.target.value)}><option value="USD">USD — US Dollar</option><option value="PKR">PKR — Pakistani Rupee</option><option value="GBP">GBP — Pound</option><option value="EUR">EUR — Euro</option><option value="AED">AED — UAE Dirham</option></select></label>
+        {currency!=="USD"&&<label>Exchange rate (units per 1 USD)<input type="number" min="0.01" step="0.01" value={exchange} onChange={e=>setExchange(e.target.value)}/></label>}
+      </div>
+      <div className="notice"><ShieldCheck size={17}/><span>Suggested starter hourly rates are only planning estimates, not guaranteed market prices. Check client budget, local competition and the exact project scope before sending a quote.</span></div>
+      <div className="actions"><button className="btn primary" onClick={calculate}><Calculator size={16}/> Calculate project price</button><button className="btn" onClick={()=>setResult(null)}>Clear result</button></div>
+      {result?.error&&<div className="formError">{result.error}</div>}
+      {result&&!result.error&&<>
+        <h3 style={{marginTop:24}}>Your suggested quote</h3>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12}}>
+          {[["Minimum",result.low],["Recommended",result.recommended],["Premium",result.premium]].map(([label,value],i)=><div className="card" key={label} style={{minHeight:120,border:i===1?"2px solid #6c4cf5":"1px solid #e4e6ed"}}><small style={{color:"#7d879b"}}>{label}</small><div style={{fontSize:25,fontWeight:900,marginTop:12}}>{money(value)}</div><small style={{color:"#7d879b"}}>{i===0?"Competitive starter quote":i===1?"Balanced client quote":"Higher-service quote"}</small></div>)}
+        </div>
+        <p className="muted" style={{marginTop:12}}>Recommended amount before currency conversion: $ {result.usd.toFixed(2)} USD. If you selected another currency, verify the exchange rate before quoting.</p>
+        <div className="panelInner" style={{marginTop:14,padding:14,border:"1px solid #e4e6ed",borderRadius:12}}>
+          <b>Client quotation draft</b><textarea readOnly value={quotation} style={{width:"100%",minHeight:140,marginTop:9}}/>
+          <div className="actions"><button className="btn" onClick={()=>navigator.clipboard?.writeText(quotation)}><Copy size={15}/> Copy quotation</button><button className="btn" onClick={()=>downloadText(quotation,"freelance-project-quotation.txt")}><Download size={15}/> Download quote</button></div>
+        </div>
+      </>}
+    </div>
+  </Shell>;
+}
+
+function ToolPage({t,back,user,openAuth}) {\n  if(t[3]==="freelance-pricing") return <FreelancePricingCalculator t={t} back={back}/>;
   if(t[3]==="student-ai-helper") return <StudentAIHelper back={back} user={user} openAuth={openAuth}/>;
   if(t[3]==="text-to-video") return <TextToVideo back={back} user={user} openAuth={openAuth}/>;
   if(t[3]==="text-to-audio") return <TextToAudio back={back}/>;
