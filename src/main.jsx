@@ -776,6 +776,33 @@ function StudentAIHelper({back,user,openAuth}) {
   const endpoint = import.meta.env.VITE_STUDENT_AI_FUNCTION_URL ||
     (SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/student-ai-helper` : "");
 
+  useEffect(()=>{
+    let cancelled=false;
+    const loadPlanStatus=async()=>{
+      if(!user || !endpoint) return;
+      try{
+        const token=await getSupabaseAccessToken();
+        if(!token) return;
+        const fd=new FormData();
+        fd.append("action","plan_status");
+        const headers={
+          ...(SUPABASE_KEY?{apikey:SUPABASE_KEY}:{}),
+          Authorization:`Bearer ${token}`
+        };
+        const response=await fetch(endpoint,{method:"POST",headers,body:fd});
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok) throw new Error(data.error||"Unable to load Student AI credits.");
+        if(cancelled) return;
+        if(data.plan) setActivePlan(data.plan);
+        if(data.credits) setCreditInfo(data.credits);
+      }catch(error){
+        console.error("Student AI plan status error:",error);
+      }
+    };
+    loadPlanStatus();
+    return ()=>{cancelled=true;};
+  },[user?.id,endpoint]);
+
   const solve=async()=>{
     if(!question.trim() && !files.length){setStatus("Enter a question or upload study material.");return;}
     if(!endpoint){setStatus("Student AI backend is not configured. Deploy student-ai-helper in Supabase.");return;}
@@ -834,7 +861,7 @@ function StudentAIHelper({back,user,openAuth}) {
               <div style={{fontSize:12,fontWeight:800,color:"#667085",letterSpacing:".04em",textTransform:"uppercase"}}>Your AI Credit Balance</div>
               <div style={{fontSize:13,color:"#667085",marginTop:3}}>Student AI Helper · {String(activePlan||"free").toUpperCase()} plan</div>
             </div>
-            <div style={{fontSize:12,fontWeight:800,padding:"6px 10px",borderRadius:20,background:"#e9e5ff",color:"#6546dc"}}>{creditInfo?.unlimited?"Unlimited":creditInfo?`${Number(creditInfo.remaining??0).toLocaleString()} credits left`:"Balance loads after first answer"}</div>
+            <div style={{fontSize:12,fontWeight:800,padding:"6px 10px",borderRadius:20,background:"#e9e5ff",color:"#6546dc"}}>{creditInfo?.unlimited?"Unlimited":creditInfo?`${Number(creditInfo.remaining??0).toLocaleString()} credits left`:"Loading balance..."}</div>
           </div>
           {creditInfo?.unlimited ? (
             <div style={{fontSize:22,fontWeight:900,color:"#6546dc",marginTop:10}}>Unlimited credits</div>
@@ -853,7 +880,7 @@ function StudentAIHelper({back,user,openAuth}) {
               </div>
             </>
           ) : (
-            <div style={{fontSize:12,color:"#667085",marginTop:10}}>Your current balance will appear here after your first successful AI answer. No credits are deducted for failed requests.</div>
+            <div style={{fontSize:12,color:"#667085",marginTop:10}}>Loading your current credit balance. No credits are deducted for simply opening this tool.</div>
           )}
         </div>
         {!user && <div className="formError"><AlertCircle size={15}/> Sign in to use Student AI. <button className="btn" style={{marginLeft:8,padding:"5px 9px"}} onClick={()=>openAuth?.("signin")}>Sign in</button></div>}
