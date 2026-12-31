@@ -20,7 +20,7 @@ Deno.serve(async req=>{
   if(body.action==="create_request"){
    const product=String(body.product_key||""),plan=PLANS[product]?.[String(body.plan_id||"")];if(!plan)return json({error:"Plan not found or not available for purchase."},400);
    const path=String(body.receipt_path||"");if(!path.startsWith(user.id+"/"))return json({error:"Receipt path does not belong to your account."},400);
-   const {data:bank}=await db.from("payment_bank_settings").select("is_active").eq("id",true).maybeSingle();if(!bank?.is_active)return json({error:"Bank transfer checkout is disabled."},400);
+   const {data:bank}=await db.from("payment_bank_settings").select("is_active,raast_id").eq("id",true).maybeSingle();if(!bank?.is_active)return json({error:"Bank transfer checkout is disabled."},400);
    const {data:receipt,error:receiptError}=await db.storage.from("payment-receipts").createSignedUrl(path,60);if(receiptError||!receipt)return json({error:"Receipt upload could not be verified."},400);
    const {data:pending}=await db.from("payment_requests").select("id").eq("user_id",user.id).eq("status","pending").limit(1);if(pending?.length)return json({error:"You already have a pending payment request. Wait for review."},409);
    const {data,error}=await db.from("payment_requests").insert({user_id:user.id,product_key:product,plan_id:String(body.plan_id),plan_name:plan.name,amount:plan.price,currency:"USD",customer_country:String(body.country||"").slice(0,100),payer_name:String(body.payer_name||"").slice(0,160),transfer_reference:String(body.transfer_reference||"").slice(0,160),receipt_path:path,customer_note:String(body.customer_note||"").slice(0,1000)}).select("id,status,amount,currency").single();
@@ -28,7 +28,7 @@ Deno.serve(async req=>{
   }
   if(body.action==="save_bank_settings"){
    if(!(await adminCheck()))return json({error:"Administrator access required."},403);const s=body.settings||{};
-   const {error}=await db.from("payment_bank_settings").upsert({id:true,bank_name:String(s.bank_name||"").slice(0,160),account_title:String(s.account_title||"").slice(0,160),account_number:String(s.account_number||"").slice(0,100),iban:String(s.iban||"").slice(0,100),swift_bic:String(s.swift_bic||"").slice(0,30),instructions:String(s.instructions||"").slice(0,2000),is_active:!!s.is_active,updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:"id"});if(error)return json({error:error.message},400);return json({success:true});
+   const {error}=await db.from("payment_bank_settings").upsert({id:true,bank_name:String(s.bank_name||"").slice(0,160),account_title:String(s.account_title||"").slice(0,160),account_number:String(s.account_number||"").slice(0,100),iban:String(s.iban||"").slice(0,100),swift_bic:String(s.swift_bic||"").slice(0,30),raast_id:String(s.raast_id||"").slice(0,160),instructions:String(s.instructions||"").slice(0,2000),is_active:!!s.is_active,updated_at:new Date().toISOString(),updated_by:user.id},{onConflict:"id"});if(error)return json({error:error.message},400);return json({success:true});
   }
   if(body.action==="review_request"){
    if(!(await adminCheck()))return json({error:"Administrator access required."},403);const id=String(body.request_id||""),status=String(body.status||"");if(!id||!["approved","rejected"].includes(status))return json({error:"Invalid review action."},400);
