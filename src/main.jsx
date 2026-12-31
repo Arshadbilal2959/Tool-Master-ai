@@ -776,33 +776,6 @@ function StudentAIHelper({back,user,openAuth}) {
   const endpoint = import.meta.env.VITE_STUDENT_AI_FUNCTION_URL ||
     (SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/student-ai-helper` : "");
 
-  useEffect(()=>{
-    let cancelled=false;
-    const loadPlanStatus=async()=>{
-      if(!user || !endpoint) return;
-      try{
-        const token=await getSupabaseAccessToken();
-        if(!token) return;
-        const fd=new FormData();
-        fd.append("action","plan_status");
-        const headers={
-          ...(SUPABASE_KEY?{apikey:SUPABASE_KEY}:{}),
-          Authorization:`Bearer ${token}`
-        };
-        const response=await fetch(endpoint,{method:"POST",headers,body:fd});
-        const data=await response.json().catch(()=>({}));
-        if(!response.ok) throw new Error(data.error||"Unable to load Student AI credits.");
-        if(cancelled) return;
-        if(data.plan) setActivePlan(data.plan);
-        if(data.credits) setCreditInfo(data.credits);
-      }catch(error){
-        console.error("Student AI plan status error:",error);
-      }
-    };
-    loadPlanStatus();
-    return ()=>{cancelled=true;};
-  },[user?.id,endpoint]);
-
   const solve=async()=>{
     if(!question.trim() && !files.length){setStatus("Enter a question or upload study material.");return;}
     if(!endpoint){setStatus("Student AI backend is not configured. Deploy student-ai-helper in Supabase.");return;}
