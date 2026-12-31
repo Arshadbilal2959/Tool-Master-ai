@@ -2060,41 +2060,106 @@ function USALandFlippingCalculator() {
 
 
 function USALandWholesalingCalculator() {
+  const [market,setMarket]=useState("35000");
   const [contract,setContract]=useState("18000");
   const [buyer,setBuyer]=useState("25000");
+  const [targetFee,setTargetFee]=useState("5000");
   const [deposit,setDeposit]=useState("500");
   const [marketing,setMarketing]=useState("300");
+  const [dueDiligence,setDueDiligence]=useState("250");
   const [closing,setClosing]=useState("500");
   const [other,setOther]=useState("100");
+  const [days,setDays]=useState("30");
+  const [structure,setStructure]=useState("Assignment of contract");
   const [result,setResult]=useState(null);
   const money=n=>"$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
   const calculate=()=>{
-    const c=Number(contract),b=Number(buyer),d=Number(deposit),m=Number(marketing),cl=Number(closing),o=Number(other);
-    if([c,b,d,m,cl,o].some(v=>!Number.isFinite(v))||c<=0||b<=0||d<0||m<0||cl<0||o<0){setResult({error:"Enter valid positive contract and buyer prices, and non-negative costs."});return;}
-    const spread=b-c,costs=m+cl+o;
-    setResult({spread,costs,net:spread-costs,deposit:d});
+    const v=[market,contract,buyer,targetFee,deposit,marketing,dueDiligence,closing,other,days].map(Number);
+    const [mv,sp,bp,tf,emd,mc,dd,cc,oc,hold]=v;
+    if(v.some(n=>!Number.isFinite(n))||mv<=0||sp<=0||bp<=0||tf<0||emd<0||mc<0||dd<0||cc<0||oc<0||hold<=0){
+      setResult({error:"Please enter valid positive property prices and closing days. All costs and deposits must be zero or more."});return;
+    }
+    const costs=mc+dd+cc+oc;
+    const spread=bp-sp;
+    const net=spread-costs;
+    const maxOffer=bp-tf-costs;
+    const discount=mv>0?(1-bp/mv)*100:0;
+    const feePct=bp>0?spread/bp*100:0;
+    const cashAtRisk=emd+mc+dd+cc+oc;
+    const score=net<=0? "Weak":discount>=30&&net>=tf?"Strong":discount>=15&&net>0?"Promising":"Review";
+    setResult({market:mv,contract:sp,buyer:bp,targetFee:tf,costs,spread,net,maxOffer,discount,feePct,cashAtRisk,days:hold,deposit:emd,score,structure});
   };
-  return <div className="panel" style={{maxWidth:1100,margin:"18px auto 0"}}>
-    <h2>USA Land Wholesaling Calculator</h2>
-    <p className="muted">Estimate the assignment spread on a US vacant-land wholesale deal. Enter all amounts in USD.</p>
-    <div className="videoOptions">
-      <label>Seller contract price (USD)<input type="number" min="1" value={contract} onChange={e=>setContract(e.target.value)}/></label>
-      <label>End buyer price / assignment resale price (USD)<input type="number" min="1" value={buyer} onChange={e=>setBuyer(e.target.value)}/></label>
+  const report=result&&!result.error?[
+    "USA LAND WHOLESALING DEAL SUMMARY",
+    "Deal structure: "+result.structure,
+    "Estimated market value: "+money(result.market),
+    "Seller contract price: "+money(result.contract),
+    "End buyer price: "+money(result.buyer),
+    "Gross assignment spread: "+money(result.spread),
+    "Estimated deal costs: "+money(result.costs),
+    "Estimated net profit before tax: "+money(result.net),
+    "Target assignment fee: "+money(result.targetFee),
+    "Suggested maximum seller offer: "+money(result.maxOffer),
+    "Buyer discount to estimated market value: "+result.discount.toFixed(1)+"%",
+    "Earnest money deposit: "+money(result.deposit),
+    "Estimated cash committed / at risk: "+money(result.cashAtRisk),
+    "Target closing timeline: "+result.days+" days",
+    "Deal indicator: "+result.score,
+    "Planning estimate only. Verify title, access, zoning, comparable sales, contract terms and state-specific wholesaling rules."
+  ].join("\n"):"";
+  return <div className="panel" style={{maxWidth:1100,margin:"18px auto 0",padding:22}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:16,flexWrap:"wrap"}}>
+      <div>
+        <div style={{display:"inline-flex",alignItems:"center",gap:7,padding:"6px 11px",borderRadius:20,background:"#eef2ff",color:"#4338ca",fontSize:12,fontWeight:800,marginBottom:10}}> <Sparkles size={14}/> PRO DEAL ANALYZER</div>
+        <h2 style={{margin:"0 0 7px"}}>USA Land Wholesaling</h2>
+        <p className="muted" style={{margin:0,maxWidth:680}}>Analyze a vacant-land wholesale deal, estimate your assignment spread, calculate a safer seller offer and prepare a deal summary.</p>
+      </div>
+      <div style={{padding:"10px 14px",border:"1px solid #e5e7eb",borderRadius:12,background:"#fafafa",fontSize:12,fontWeight:700}}>USD · United States</div>
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:14,marginTop:22}}>
+      <div style={{gridColumn:"1/-1",borderBottom:"1px solid #e8eaf0",paddingBottom:8,fontWeight:800}}>01 · Property & deal structure</div>
+      <label>Estimated market value (USD)<input type="number" min="1" value={market} onChange={e=>setMarket(e.target.value)}/><small className="muted">Based on recent comparable land sales.</small></label>
+      <label>Seller contract price (USD)<input type="number" min="1" value={contract} onChange={e=>setContract(e.target.value)}/><small className="muted">Your agreed purchase price with seller.</small></label>
+      <label>End buyer price (USD)<input type="number" min="1" value={buyer} onChange={e=>setBuyer(e.target.value)}/><small className="muted">Price the end buyer is willing to pay.</small></label>
+      <label>Deal structure<select value={structure} onChange={e=>setStructure(e.target.value)}><option>Assignment of contract</option><option>Double closing</option></select><small className="muted">Confirm which structure is permitted and suitable locally.</small></label>
+      <div style={{gridColumn:"1/-1",borderBottom:"1px solid #e8eaf0",paddingBottom:8,paddingTop:8,fontWeight:800}}>02 · Target fee & deal expenses</div>
+      <label>Target assignment fee (USD)<input type="number" min="0" value={targetFee} onChange={e=>setTargetFee(e.target.value)}/></label>
       <label>Earnest money deposit (USD)<input type="number" min="0" value={deposit} onChange={e=>setDeposit(e.target.value)}/></label>
       <label>Marketing / lead costs (USD)<input type="number" min="0" value={marketing} onChange={e=>setMarketing(e.target.value)}/></label>
+      <label>Due diligence / survey costs (USD)<input type="number" min="0" value={dueDiligence} onChange={e=>setDueDiligence(e.target.value)}/></label>
       <label>Title / escrow / closing costs paid by you (USD)<input type="number" min="0" value={closing} onChange={e=>setClosing(e.target.value)}/></label>
       <label>Other deal costs (USD)<input type="number" min="0" value={other} onChange={e=>setOther(e.target.value)}/></label>
+      <label>Target closing timeline (days)<input type="number" min="1" value={days} onChange={e=>setDays(e.target.value)}/></label>
     </div>
-    <div className="actions"><button className="btn primary" onClick={calculate}><Calculator size={16}/> Calculate wholesale deal</button><button className="btn" onClick={()=>setResult(null)}>Clear result</button></div>
-    {result?.error&&<div className="formError">{result.error}</div>}
+    <div className="actions" style={{marginTop:20}}>
+      <button className="btn primary" onClick={calculate}><Calculator size={16}/> Analyze wholesale deal</button>
+      <button className="btn" onClick={()=>setResult(null)}>Reset analysis</button>
+    </div>
+    {result?.error&&<div className="formError" style={{marginTop:12}}>{result.error}</div>}
     {result&&!result.error&&<>
-      <h3 style={{marginTop:22}}>Wholesale deal estimate</h3>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12}}>
-        {[["Gross assignment spread",money(result.spread)],["Estimated deal costs",money(result.costs)],["Estimated net profit",money(result.net)],["Earnest money deposit",money(result.deposit)]].map(([label,value],i)=><div className="card" key={label} style={{minHeight:105,border:i===2?"2px solid #6c4cf5":"1px solid #e4e6ed"}}><small style={{color:"#7d879b"}}>{label}</small><div style={{fontSize:23,fontWeight:900,marginTop:12}}>{value}</div></div>)}
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,flexWrap:"wrap",marginTop:25}}>
+        <h3 style={{margin:0}}>Your deal analysis</h3>
+        <span style={{padding:"7px 12px",borderRadius:20,fontSize:12,fontWeight:800,background:result.score==="Strong"?"#dcfce7":result.score==="Weak"?"#fee2e2":"#fef3c7",color:result.score==="Strong"?"#166534":result.score==="Weak"?"#991b1b":"#92400e"}}>{result.score} deal · review required</span>
       </div>
-      <p className="muted" style={{marginTop:12}}>Deposit is shown separately and is not deducted from profit because it is commonly credited toward the purchase price; avoid counting it twice. Confirm the actual contract and escrow treatment.</p>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12,marginTop:13}}>
+        {[["Gross assignment spread",money(result.spread)],["Estimated net profit",money(result.net)],["Suggested max seller offer",money(result.maxOffer)],["Buyer discount to market",result.discount.toFixed(1)+"%"],["Total entered deal costs",money(result.costs)],["Estimated cash committed",money(result.cashAtRisk)]].map(([label,value],i)=><div className="card" key={label} style={{minHeight:112,padding:15,border:i===1?"2px solid #6c4cf5":"1px solid #e4e6ed"}}><small style={{color:"#7d879b",fontWeight:700}}>{label}</small><div style={{fontSize:23,fontWeight:900,marginTop:12,color:i===1&&result.net<0?"#b91c1c":"inherit"}}>{value}</div></div>)}
+      </div>
+      <div style={{marginTop:16,padding:15,borderRadius:12,background:"#f8fafc",border:"1px solid #e2e8f0"}}>
+        <b>Deal checkpoints</b>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:12,marginTop:12,fontSize:13}}>
+          <div><span className="muted">Target fee</span><div style={{fontWeight:800}}>{money(result.targetFee)}</div></div>
+          <div><span className="muted">Actual gross spread</span><div style={{fontWeight:800}}>{money(result.spread)}</div></div>
+          <div><span className="muted">Spread as % of buyer price</span><div style={{fontWeight:800}}>{result.feePct.toFixed(1)}%</div></div>
+          <div><span className="muted">Closing timeline</span><div style={{fontWeight:800}}>{result.days} days</div></div>
+        </div>
+        <p className="muted" style={{margin:"12px 0 0"}}>{result.net>=result.targetFee?"The estimated net profit meets or exceeds your target fee.":result.net>0?"The deal is profitable in this estimate but below your target fee.":"The entered costs exceed the estimated assignment spread; renegotiate or review the deal."}</p>
+      </div>
+      <div className="actions" style={{marginTop:14}}>
+        <button className="btn" onClick={()=>navigator.clipboard?.writeText(report)}><Copy size={15}/> Copy deal summary</button>
+        <button className="btn" onClick={()=>downloadText(report,"usa-land-wholesaling-deal-summary.txt")}><Download size={15}/> Download report</button>
+      </div>
     </>}
-    <div className="notice" style={{marginTop:16}}><ShieldCheck size={17}/><span>Planning estimate only. US wholesaling and assignment rules differ by state and transaction. Verify licensing, marketing, disclosure and contract requirements with a qualified local real-estate attorney and title or escrow company.</span></div>
+    <div className="notice" style={{marginTop:20}}><ShieldCheck size={17}/><span>Important: This is a planning calculator, not a valuation or legal opinion. Confirm comparable sales, parcel access, zoning, taxes, title, liens, contract assignability and buyer funds. US wholesaling, licensing, advertising and disclosure laws vary by state. Earnest money may be credited, refundable or at risk under the contract; it is shown separately and is not automatically treated as an expense. For a double closing, include both sides' actual closing and funding costs.</span></div>
   </div>;
 }
 
