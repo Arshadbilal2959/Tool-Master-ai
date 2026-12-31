@@ -515,20 +515,20 @@ function App() {
     <header className="header"><div className="container nav">
       <div className="brand"><img className="brandLogo" src="/toolmasterpro-logo.svg" alt="ToolMaster Pro logo" loading="eager" decoding="async" onError={e=>{e.currentTarget.style.display="none";}} /><span style={{display:"flex",flexDirection:"column",lineHeight:1.15}}><strong style={{color:"#10234b",fontSize:17}}>ToolMaster Pro</strong><small style={{color:"#64748b",fontSize:11}}>By Arshad Bilal</small></span></div>
       <nav className="navLinks">
-        <a href="#tools" onClick={()=>{setTool(null);setAdmin(false)}}>Tools</a>
-        <a href="#categories" onClick={()=>{setTool(null);setAdmin(false)}}>Categories</a>
-        <a href="#pricing" onClick={()=>{setTool(null);setAdmin(false)}}>Pricing</a>
-        <a href="#about" onClick={()=>{setTool(null);setAdmin(false)}}>About</a>
-        <a href="#contact" onClick={()=>{setTool(null);setAdmin(false)}}>Contact</a>
-        <a href="#terms" onClick={()=>{setTool(null);setAdmin(false)}}>Terms</a>
-        <a href="#privacy" onClick={()=>{setTool(null);setAdmin(false)}}>Privacy</a>
-        <a href="#notes" onClick={()=>{setTool(null);setAdmin(false)}}>Notes</a>
+        <a href="#tools" onClick={()=>{goHome()}}>Tools</a>
+        <a href="#categories" onClick={()=>{goHome()}}>Categories</a>
+        <a href="#pricing" onClick={()=>{goHome()}}>Pricing</a>
+        <a href="#about" onClick={()=>{goHome()}}>About</a>
+        <a href="#contact" onClick={()=>{goHome()}}>Contact</a>
+        <a href="#terms" onClick={()=>{goHome()}}>Terms</a>
+        <a href="#privacy" onClick={()=>{goHome()}}>Privacy</a>
+        <a href="#notes" onClick={()=>{goHome()}}>Notes</a>
         <a href="#seo-genius" onClick={()=>{const x=tools.find(t=>t[3]==="seo-genius");if(x)openTool(x)}} style={{fontWeight:900,color:"#ef2b2d"}}>SEO Genius AI</a>
       </nav>
       <div className="navActions">
         <button className="iconBtn mobileOnly" onClick={()=>setMobile(!mobile)}>{mobile?<X/>:<Menu/>}</button>
         <button className="iconBtn" onClick={()=>setDark(!dark)} title="Theme">{dark?<Sun size={17}/>:<Moon size={17}/>}</button>
-        {isAdmin && <button className="btn" onClick={()=>{setAdmin(!admin);setTool(null)}}><LayoutDashboard size={16}/><span>{admin?"Website":"Admin"}</span></button>}
+        {isAdmin && <button className="btn" onClick={()=>{window.history.pushState({}, "", "/");setAdmin(!admin);setTool(null)}}><LayoutDashboard size={16}/><span>{admin?"Website":"Admin"}</span></button>}
         {user ? <div className="profileMenu">
           <button className="iconBtn" onClick={()=>setProfileOpen(!profileOpen)}><User size={17}/></button>
           {profileOpen && <div className="profileCard">
@@ -540,13 +540,13 @@ function App() {
     </div>
     <PdfNavMenu openTool={openTool} activeId={tool?.[3]}/> 
     {mobile&&<div className="container mobileNav" style={{paddingBottom:12,display:"flex",gap:16,flexWrap:"wrap"}}>
-      <a href="#tools" onClick={()=>{setMobile(false);setTool(null);}}>Tools</a>
-      <a href="#categories" onClick={()=>{setMobile(false);setTool(null);}}>Categories</a>
-      <a href="#pricing" onClick={()=>{setMobile(false);setTool(null);}}>Pricing</a>
-      <a href="#about" onClick={()=>{setMobile(false);setTool(null);}}>About</a>
-      <a href="#contact" onClick={()=>{setMobile(false);setTool(null);}}>Contact</a>
-      <a href="#terms" onClick={()=>{setMobile(false);setTool(null);}}>Terms</a>
-      <a href="#notes" onClick={()=>{setMobile(false);setTool(null);}}>Notes</a>
+      <a href="#tools" onClick={()=>{setMobile(false);goHome();}}>Tools</a>
+      <a href="#categories" onClick={()=>{setMobile(false);goHome();}}>Categories</a>
+      <a href="#pricing" onClick={()=>{setMobile(false);goHome();}}>Pricing</a>
+      <a href="#about" onClick={()=>{setMobile(false);goHome();}}>About</a>
+      <a href="#contact" onClick={()=>{setMobile(false);goHome();}}>Contact</a>
+      <a href="#terms" onClick={()=>{setMobile(false);goHome();}}>Terms</a>
+      <a href="#notes" onClick={()=>{setMobile(false);goHome();}}>Notes</a>
       <a href="#seo-genius" onClick={()=>{setMobile(false);const x=tools.find(t=>t[3]==="seo-genius");if(x)openTool(x);}}>SEO Genius AI</a>
     </div>}</header>
 
