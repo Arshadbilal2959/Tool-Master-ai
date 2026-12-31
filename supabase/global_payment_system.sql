@@ -9,10 +9,11 @@ grant execute on function public.is_toolmaster_admin() to authenticated;
 create table if not exists public.payment_bank_settings (
  id boolean primary key default true check(id=true), bank_name text not null default '',
  account_title text not null default '', account_number text not null default '',
- iban text not null default '', swift_bic text not null default '', instructions text not null default '',
+ iban text not null default '', swift_bic text not null default '', raast_id text not null default '', instructions text not null default '',
  is_active boolean not null default false, updated_at timestamptz not null default now(),
  updated_by uuid references auth.users(id)
 );
+alter table public.payment_bank_settings add column if not exists raast_id text not null default '';
 alter table public.payment_bank_settings enable row level security;
 drop policy if exists "Active bank details readable by signed-in users" on public.payment_bank_settings;
 create policy "Active bank details readable by signed-in users" on public.payment_bank_settings for select to authenticated using(is_active or public.is_toolmaster_admin());
