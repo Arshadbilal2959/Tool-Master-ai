@@ -771,6 +771,8 @@ function StudentAIHelper({back,user,openAuth}) {
   const [level,setLevel]=useState("Detailed");
   const [model,setModel]=useState("gpt-5.6-luna");
   const [selectedPlan,setSelectedPlan]=useState("free");
+  const [creditInfo,setCreditInfo]=useState(null);
+  const [activePlan,setActivePlan]=useState("free");
   const endpoint = import.meta.env.VITE_STUDENT_AI_FUNCTION_URL ||
     (SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/student-ai-helper` : "");
 
@@ -797,6 +799,12 @@ function StudentAIHelper({back,user,openAuth}) {
       const r=await fetch(endpoint,{method:"POST",headers,body:fd});
       const raw=await r.text();
       let data={}; try{data=raw?JSON.parse(raw):{}}catch{}
+      if(data.credits) setCreditInfo(data.credits);
+      if(data.plan) setActivePlan(data.plan);
+      if(data.code==="CREDIT_LIMIT_REACHED"){
+        setCreditInfo({unlimited:false,used:data.used??data.limit??0,limit:data.limit??0,remaining:0});
+        if(data.plan) setActivePlan(data.plan);
+      }
       if(!r.ok) throw new Error(data.error||data.message||raw||`Student AI backend error (${r.status})`);
       const fallbackOutput = Array.isArray(data.output)
         ? data.output.flatMap(item => Array.isArray(item?.content) ? item.content : [])
@@ -804,7 +812,7 @@ function StudentAIHelper({back,user,openAuth}) {
             .filter(Boolean).join("\n")
         : "";
       const out=String(data.answer||data.output_text||fallbackOutput||data.output||data.message||"").trim();
-      if(!out) throw new Error("Student AI returned an empty answer. Please check the OpenAI API key/model in Supabase.");
+      if(!out) throw new Error("Student AI returned an empty answer. Please check the Gemini API key/model in Supabase.");
       setAnswer(out);
       setStatus(data.usage?`AI response received · ${data.usage}`:"AI response received.");
     }catch(e){
@@ -812,10 +820,42 @@ function StudentAIHelper({back,user,openAuth}) {
     }finally{setBusy(false);}
   };
 
+  const creditPercent = creditInfo && !creditInfo.unlimited && Number(creditInfo.limit)>0
+    ? Math.max(0,Math.min(100,(Number(creditInfo.remaining||0)/Number(creditInfo.limit))*100))
+    : 0;
+
   return <Shell back={back} t={["Student AI Helper","AI & Education","Ask questions or upload study material for step-by-step help.",""]} status={status}>
     <div className="aiHelper">
       <div className="aiCard">
         <h3>📚 Student AI Tutor</h3>
+        <div style={{border:"1px solid #dbe4f0",borderRadius:13,padding:14,margin:"0 0 14px",background:"linear-gradient(135deg,#f8faff,#f4f0ff)"}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10,flexWrap:"wrap"}}>
+            <div>
+              <div style={{fontSize:12,fontWeight:800,color:"#667085",letterSpacing:".04em",textTransform:"uppercase"}}>Your AI Credit Balance</div>
+              <div style={{fontSize:13,color:"#667085",marginTop:3}}>Student AI Helper · {String(activePlan||"free").toUpperCase()} plan</div>
+            </div>
+            <div style={{fontSize:12,fontWeight:800,padding:"6px 10px",borderRadius:20,background:"#e9e5ff",color:"#6546dc"}}>{creditInfo?.unlimited?"Unlimited":creditInfo?`${Number(creditInfo.remaining??0).toLocaleString()} credits left`:"Balance loads after first answer"}</div>
+          </div>
+          {creditInfo?.unlimited ? (
+            <div style={{fontSize:22,fontWeight:900,color:"#6546dc",marginTop:10}}>Unlimited credits</div>
+          ) : creditInfo ? (
+            <>
+              <div style={{display:"flex",alignItems:"baseline",gap:6,marginTop:9}}>
+                <strong style={{fontSize:30,lineHeight:1.2,color:"#202b43"}}>{Number(creditInfo.remaining??0).toLocaleString()}</strong>
+                <span style={{fontSize:13,color:"#667085"}}>remaining of {Number(creditInfo.limit??0).toLocaleString()}</span>
+              </div>
+              <div style={{height:9,background:"#e7e9f0",borderRadius:99,overflow:"hidden",marginTop:9}}>
+                <div style={{height:"100%",width:`${creditPercent}%`,background:creditPercent<=10?"#e5484d":"#19a875",borderRadius:99,transition:"width .25s ease"}}/>
+              </div>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"#778196",marginTop:6}}>
+                <span>{Number(creditInfo.used??0).toLocaleString()} used</span>
+                <span>{Math.round(creditPercent)}% remaining</span>
+              </div>
+            </>
+          ) : (
+            <div style={{fontSize:12,color:"#667085",marginTop:10}}>Your current balance will appear here after your first successful AI answer. No credits are deducted for failed requests.</div>
+          )}
+        </div>
         {!user && <div className="formError"><AlertCircle size={15}/> Sign in to use Student AI. <button className="btn" style={{marginLeft:8,padding:"5px 9px"}} onClick={()=>openAuth?.("signin")}>Sign in</button></div>}
         <textarea value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Example: Explain photosynthesis in simple words and give me 5 MCQs..." disabled={busy}/>
         <div className="videoOptions">
