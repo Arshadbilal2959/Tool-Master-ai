@@ -1946,7 +1946,7 @@ function CVMaker({back}) {
 }
 
 
-function FreelancePricingCalculator({back,t}) {
+function FreelanceServicePricingCalculator({back,t}) {
   const [service,setService]=useState("Graphic design");
   const [hours,setHours]=useState("10");
   const [skill,setSkill]=useState("Beginner");
@@ -2008,6 +2008,68 @@ function FreelancePricingCalculator({back,t}) {
         </div>
       </>}
     </div>
+  </Shell>;
+}
+
+function USALandFlippingCalculator() {
+  const [purchase,setPurchase]=useState("25000");
+  const [buyClosing,setBuyClosing]=useState("1500");
+  const [holding,setHolding]=useState("800");
+  const [improvements,setImprovements]=useState("500");
+  const [resale,setResale]=useState("40000");
+  const [sellFee,setSellFee]=useState("8");
+  const [target,setTarget]=useState("5000");
+  const [months,setMonths]=useState("6");
+  const [result,setResult]=useState(null);
+  const money=n=>"$"+Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+  const calculate=()=>{
+    const p=Number(purchase),bc=Number(buyClosing),h=Number(holding),im=Number(improvements),s=Number(resale),f=Number(sellFee),goal=Number(target),m=Number(months);
+    if([p,bc,h,im,s,f,goal,m].some(v=>!Number.isFinite(v))||p<=0||bc<0||h<0||im<0||s<=0||f<0||f>=100||goal<0||m<=0){setResult({error:"Please enter valid positive prices, non-negative costs, a selling fee from 0 to 99.99%, and a holding period above zero."});return;}
+    const sellCosts=s*f/100;
+    const total=p+bc+h+im;
+    const profit=s-sellCosts-total;
+    const roi=total>0?profit/total*100:0;
+    const maxOffer=s-sellCosts-bc-h-im-goal;
+    setResult({total,sellCosts,profit,roi,maxOffer,months:m,annualized:m>0?((1+roi/100)**(12/m)-1)*100:0});
+  };
+  return <div className="panel" style={{maxWidth:1100,margin:"18px auto 0"}}>
+    <h2>USA Land Flipping Profit Calculator</h2>
+    <p className="muted">Estimate the costs and potential return from buying vacant land in the United States and reselling it. Enter all amounts in USD.</p>
+    <div className="videoOptions">
+      <label>Land purchase price (USD)<input type="number" min="1" value={purchase} onChange={e=>setPurchase(e.target.value)}/></label>
+      <label>Buying closing / title costs (USD)<input type="number" min="0" value={buyClosing} onChange={e=>setBuyClosing(e.target.value)}/></label>
+      <label>Holding costs (USD)<input type="number" min="0" value={holding} onChange={e=>setHolding(e.target.value)}/></label>
+      <label>Improvements / cleanup (USD)<input type="number" min="0" value={improvements} onChange={e=>setImprovements(e.target.value)}/></label>
+      <label>Expected resale price (USD)<input type="number" min="1" value={resale} onChange={e=>setResale(e.target.value)}/></label>
+      <label>Estimated selling costs (%)<input type="number" min="0" max="99.99" step="0.1" value={sellFee} onChange={e=>setSellFee(e.target.value)}/></label>
+      <label>Target profit (USD)<input type="number" min="0" value={target} onChange={e=>setTarget(e.target.value)}/></label>
+      <label>Expected holding period (months)<input type="number" min="1" value={months} onChange={e=>setMonths(e.target.value)}/></label>
+    </div>
+    <div className="actions"><button className="btn primary" onClick={calculate}><Calculator size={16}/> Calculate land deal</button><button className="btn" onClick={()=>setResult(null)}>Clear result</button></div>
+    {result?.error&&<div className="formError">{result.error}</div>}
+    {result&&!result.error&&<>
+      <h3 style={{marginTop:22}}>Deal estimate</h3>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12}}>
+        {[["Total cash costs",money(result.total)],["Selling costs",money(result.sellCosts)],["Estimated net profit",money(result.profit)],["ROI",result.roi.toFixed(2)+"%"],["Maximum offer for target profit",money(result.maxOffer)],["Annualized return estimate",result.annualized.toFixed(2)+"%"]].map(([label,value],i)=><div className="card" key={label} style={{minHeight:105,border:i===2?"2px solid #6c4cf5":"1px solid #e4e6ed"}}><small style={{color:"#7d879b"}}>{label}</small><div style={{fontSize:23,fontWeight:900,marginTop:12}}>{value}</div></div>)}
+      </div>
+      <p className="muted" style={{marginTop:12}}>Estimated result over {result.months} months. The maximum offer is the highest purchase price that leaves your target profit after the other entered costs and estimated selling fees.</p>
+    </>}
+    <div className="notice" style={{marginTop:16}}><ShieldCheck size={17}/><span>Planning estimate only. Actual US land costs can include county property taxes, delinquent taxes, surveys, access or zoning issues, title defects, legal fees, transfer taxes, agent commissions and state-specific closing charges. Verify each parcel and consult qualified local title, legal and tax professionals before a transaction.</span></div>
+  </div>;
+}
+
+function FreelancePricingCalculator({back,t}) {
+  const [mode,setMode]=useState("services");
+  return <Shell back={back} t={t} status="">
+    <div className="panel" style={{maxWidth:1100,margin:"0 auto"}}>
+      <h2>Freelance & USA Land Pricing Calculator</h2>
+      <p className="muted">Choose the calculator that matches your work.</p>
+      <div className="actions" style={{marginTop:12}}>
+        <button className={mode==="services"?"btn primary":"btn"} onClick={()=>setMode("services")}>Freelance service pricing</button>
+        <button className={mode==="land"?"btn primary":"btn"} onClick={()=>setMode("land")}>USA land flipping profit</button>
+      </div>
+    </div>
+    {mode==="services"?<FreelanceServicePricingCalculator back={back} t={t}/>:<USALandFlippingCalculator/>}
   </Shell>;
 }
 
