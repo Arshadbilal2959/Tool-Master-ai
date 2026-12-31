@@ -2170,17 +2170,47 @@ function USALandWholesalingCalculator() {
 
 function FreelancePricingCalculator({back,t}) {
   const [mode,setMode]=useState("services");
+  const tabs=[
+    {id:"services",number:"01",title:"Freelance Services",subtitle:"Price your online work",icon:"BriefcaseBusiness"},
+    {id:"flipping",number:"02",title:"USA Land Flipping",subtitle:"Estimate resale profit",icon:"LandPlot"},
+    {id:"wholesaling",number:"03",title:"USA Land Wholesaling",subtitle:"Analyze assignment deals",icon:"Handshake"}
+  ];
   return <Shell back={back} t={t} status="">
-    <div className="panel" style={{maxWidth:1100,margin:"0 auto"}}>
-      <h2>Freelance & USA Land Pricing Calculator</h2>
-      <p className="muted">Choose one of the three calculators below. Land calculations use USD.</p>
-      <div className="actions" style={{marginTop:12,flexWrap:"wrap"}}>
-        <button className={mode==="services"?"btn primary":"btn"} onClick={()=>setMode("services")}>Freelance service pricing</button>
-        <button className={mode==="flipping"?"btn primary":"btn"} onClick={()=>setMode("flipping")}>USA land flipping</button>
-        <button className={mode==="wholesaling"?"btn primary":"btn"} onClick={()=>setMode("wholesaling")}>USA land wholesaling</button>
+    <div style={{maxWidth:1160,margin:"0 auto",paddingBottom:24}}>
+      <div style={{position:"relative",overflow:"hidden",borderRadius:22,padding:"clamp(22px,4vw,38px)",background:"linear-gradient(125deg,#111827 0%,#1e3a8a 58%,#4338ca 100%)",color:"#fff",boxShadow:"0 18px 45px rgba(30,58,138,.18)"}}>
+        <div style={{position:"absolute",width:230,height:230,borderRadius:"50%",border:"1px solid rgba(255,255,255,.13)",right:-70,top:-100}}/>
+        <div style={{position:"absolute",width:150,height:150,borderRadius:"50%",border:"1px solid rgba(255,255,255,.10)",right:35,top:-65}}/>
+        <div style={{position:"relative",zIndex:1,maxWidth:760}}>
+          <div style={{display:"inline-flex",alignItems:"center",gap:8,padding:"7px 12px",borderRadius:30,background:"rgba(255,255,255,.13)",border:"1px solid rgba(255,255,255,.2)",fontSize:11,fontWeight:850,letterSpacing:".09em"}}><Sparkles size={14}/> SMART PRICING STUDIO</div>
+          <h1 style={{fontSize:"clamp(27px,4vw,40px)",lineHeight:1.12,letterSpacing:"-.035em",margin:"18px 0 10px",fontWeight:900}}>Know your price. Own your value.</h1>
+          <p style={{fontSize:15,lineHeight:1.7,color:"rgba(255,255,255,.82)",margin:0,maxWidth:660}}>Make confident decisions with clear pricing estimates for freelance projects and USA land opportunities — all in one professional workspace.</p>
+          <div style={{display:"flex",gap:9,flexWrap:"wrap",marginTop:20}}>
+            {["Instant estimates","Clear profit breakdown","USD & multi-currency"].map(x=><span key={x} style={{fontSize:12,fontWeight:700,padding:"7px 10px",borderRadius:8,background:"rgba(255,255,255,.11)",border:"1px solid rgba(255,255,255,.12)"}}>✓ {x}</span>)}
+          </div>
+        </div>
       </div>
+      <div style={{margin:"22px 0 12px",display:"flex",justifyContent:"space-between",alignItems:"end",gap:10,flexWrap:"wrap"}}>
+        <div><div style={{fontSize:11,fontWeight:850,letterSpacing:".1em",color:"#64748b"}}>CHOOSE YOUR CALCULATOR</div><h2 style={{fontSize:22,margin:"5px 0 0",letterSpacing:"-.02em"}}>What would you like to price today?</h2></div>
+        <span style={{fontSize:12,fontWeight:750,color:"#475569",padding:"7px 11px",borderRadius:20,background:"#f1f5f9",border:"1px solid #e2e8f0"}}>3 powerful tools · One place</span>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(215px,1fr))",gap:12,marginBottom:18}}>
+        {tabs.map(tab=><button key={tab.id} onClick={()=>setMode(tab.id)} style={{textAlign:"left",cursor:"pointer",padding:"17px 16px",borderRadius:16,border:mode===tab.id?"2px solid #4f46e5":"1px solid #e2e8f0",background:mode===tab.id?"linear-gradient(145deg,#eef2ff,#fff)":"#fff",boxShadow:mode===tab.id?"0 8px 22px rgba(79,70,229,.10)":"0 4px 14px rgba(15,23,42,.035)",color:"#0f172a",transition:"all .18s ease"}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
+            <span style={{fontSize:11,fontWeight:900,letterSpacing:".08em",color:mode===tab.id?"#4f46e5":"#94a3b8"}}>{tab.number} / 03</span>
+            <span style={{width:30,height:30,borderRadius:9,display:"grid",placeItems:"center",background:mode===tab.id?"#4f46e5":"#f1f5f9",color:mode===tab.id?"#fff":"#64748b",fontSize:15,fontWeight:900}}>{mode===tab.id?"✓":"↗"}</span>
+          </div>
+          <div style={{fontSize:16,fontWeight:850,marginTop:13}}>{tab.title}</div>
+          <div style={{fontSize:12,color:"#64748b",marginTop:4}}>{tab.subtitle}</div>
+          <div style={{fontSize:11,fontWeight:800,color:mode===tab.id?"#4338ca":"#94a3b8",marginTop:13}}>{mode===tab.id?"CURRENTLY SELECTED":"OPEN CALCULATOR"} →</div>
+        </button>)}
+      </div>
+      <div style={{display:"flex",alignItems:"center",gap:9,margin:"0 2px 10px",color:"#64748b",fontSize:12,fontWeight:700}}>
+        <span style={{width:7,height:7,borderRadius:9,background:"#10b981",boxShadow:"0 0 0 4px #d1fae5"}}/>
+        {mode==="services"?"Freelance project quote workspace":mode==="flipping"?"USA land resale analysis workspace":"USA land wholesale deal analysis workspace"}
+      </div>
+      {mode==="services"?<FreelanceServicePricingCalculator/>:mode==="flipping"?<USALandFlippingCalculator/>:<USALandWholesalingCalculator/>}
+      <div style={{textAlign:"center",fontSize:11,color:"#94a3b8",marginTop:17}}>Plan carefully · Check your market · Quote with confidence</div>
     </div>
-    {mode==="services"?<FreelanceServicePricingCalculator/>:mode==="flipping"?<USALandFlippingCalculator/>:<USALandWholesalingCalculator/>}
   </Shell>;
 }
 
