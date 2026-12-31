@@ -44,6 +44,7 @@ const tools = [
   ["PDF Unlock","PDF Tools","Create an unrestricted copy of supported PDFs.","pdf-unlock"],
   ["Edit & Sign PDF","PDF Tools","Edit PDF text, add text and images, fill supported forms, create links, sign and annotate PDFs online.","edit-pdf"],
   ["PDF Watermark","PDF Tools","Add a watermark to PDF pages.","pdf-watermark"],
+  ["PDF Page Numbering","PDF Tools","Add customizable page numbers to every page of a PDF.","pdf-page-numbering"],
   ["Image Compressor","Image Tools","Compress JPG, PNG and WebP images.","image-compressor"],
   ["Image Resizer","Image Tools","Resize images to exact dimensions.","image-resizer"],
   ["Image Cropper","Image Tools","Crop images online.","image-cropper"],
@@ -2728,6 +2729,9 @@ function PdfTool({t,back}) {
   const [angle,setAngle]=useState("90");
   const [quality,setQuality]=useState(.65);
   const [pages,setPages]=useState("1");
+  const [numberStart,setNumberStart]=useState("1");
+  const [numberPosition,setNumberPosition]=useState("bottom-center");
+  const [numberTotal,setNumberTotal]=useState(true);
   const [active,setActive]=useState(id);
   const [thumbs,setThumbs]=useState([]);
 
@@ -2742,6 +2746,7 @@ function PdfTool({t,back}) {
     {id:"rotate-pdf", name:"Rotate PDF", desc:"Rotate every page."},
     {id:"pdf-unlock", name:"PDF Unlock", desc:"Create an unrestricted copy when supported."},
     {id:"pdf-watermark", name:"PDF Watermark", desc:"Add a watermark to all pages."},
+    {id:"pdf-page-numbering", name:"PDF Page Numbering", desc:"Add page numbers to every page with position and starting number options."},
     {id:"edit-pdf", name:"Edit & Sign PDF", desc:"Open the advanced PDF editor."}
   ];
   const current = pdfTools.find(x=>x.id===active) || pdfTools.find(x=>x.id===id) || pdfTools[0];
@@ -2822,6 +2827,25 @@ function PdfTool({t,back}) {
       if(active==="compress-pdf"){downloadBlob(new Blob([await src.save({useObjectStreams:true,addDefaultPage:false})],{type:"application/pdf"}),"compressed.pdf");setStatus("Optimized PDF downloaded.");return;}
       if(active==="rotate-pdf"){src.getPages().forEach(p=>p.setRotation(degrees(Number(angle)||90)));downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"rotated.pdf");setStatus("Rotated PDF downloaded.");return;}
       if(active==="pdf-unlock"){downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"unlocked.pdf");setStatus("Unlocked copy downloaded when supported.");return;}
+      if(active==="pdf-page-numbering"){
+        const start=Math.max(1,Math.floor(Number(numberStart)||1));
+        const font=await src.embedFont("Helvetica");
+        const allPages=src.getPages();
+        allPages.forEach((page,index)=>{
+          const {width,height}=page.getSize();
+          const label=numberTotal ? String(start+index)+" / "+String(allPages.length) : String(start+index);
+          const size=Math.max(9,Math.min(12,width/48));
+          const textWidth=font.widthOfTextAtSize(label,size);
+          const margin=28;
+          let x=(width-textWidth)/2;
+          if(numberPosition.endsWith("left")) x=margin;
+          if(numberPosition.endsWith("right")) x=width-textWidth-margin;
+          const y=numberPosition.startsWith("top")?height-margin-size:margin;
+          page.drawText(label,{x,y,size,font,color:rgb(.25,.29,.36),opacity:.9});
+        });
+        downloadBlob(new Blob([await src.save()],{type:"application/pdf"}),"numbered.pdf");
+        setStatus("Page numbers added to all "+allPages.length+" pages. PDF downloaded.");return;
+      }
       if(active==="pdf-watermark"){
         const logoResponse=await fetch("/toolmasterpro-logo.svg");
         if(!logoResponse.ok) throw new Error("Brand logo image could not be loaded. Make sure public/toolmasterpro-logo.svg is present.");
@@ -2897,6 +2921,11 @@ function PdfTool({t,back}) {
           {active==="split-pdf"&&<label>Pages <input value={pages} onChange={e=>setPages(e.target.value)} placeholder="1,3,5"/></label>}
           {active==="rotate-pdf"&&<label>Rotation <select value={angle} onChange={e=>setAngle(e.target.value)}><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></label>}
           {active==="pdf-watermark"&&<label>Watermark text <input value={watermark} onChange={e=>setWatermark(e.target.value)}/></label>}
+          {active==="pdf-page-numbering"&&<>
+            <label>Starting number <input type="number" min="1" value={numberStart} onChange={e=>setNumberStart(e.target.value)}/></label>
+            <label>Number position <select value={numberPosition} onChange={e=>setNumberPosition(e.target.value)}><option value="bottom-center">Bottom center</option><option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option><option value="top-center">Top center</option><option value="top-left">Top left</option><option value="top-right">Top right</option></select></label>
+            <label style={{display:"flex",alignItems:"center",gap:8,marginTop:12}}><input type="checkbox" checked={numberTotal} onChange={e=>setNumberTotal(e.target.checked)}/> Show total pages (e.g. 1 / 8)</label>
+          </>}
           {active==="pdf-jpg"&&<label>JPG quality <input type="range" min=".3" max=".95" step=".05" value={quality} onChange={e=>setQuality(e.target.value)}/></label>}
           <button type="button" className="pdfMainAction" disabled={busy} onClick={run}>{busy?"Processing…":current.name==="Merge PDF"?"Merge PDF":current.name==="Split PDF"?"Split PDF":current.name==="Compress PDF"?"Compress PDF":current.name==="PDF to Word"?"Convert to WORD":current.name==="Word to PDF"?"Convert to PDF":current.name==="PDF to JPG"?"Convert to JPG":current.name}</button>
           {status && <div role="status" aria-live="polite" style={{marginTop:12,padding:"10px 12px",borderRadius:10,background:status.startsWith("Error:")?"#fff0f0":"#eef4ff",color:status.startsWith("Error:")?"#a51d2d":"#243b65",fontSize:13,lineHeight:1.5,overflowWrap:"anywhere"}}>{status}</div>}
