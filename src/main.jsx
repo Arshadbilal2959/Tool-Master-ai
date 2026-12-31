@@ -2011,7 +2011,8 @@ function FreelancePricingCalculator({back,t}) {
   </Shell>;
 }
 
-function ToolPage({t,back,user,openAuth}) {\n  if(t[3]==="freelance-pricing") return <FreelancePricingCalculator t={t} back={back}/>;
+function ToolPage({t,back,user,openAuth}) {
+  if(t[3]==="freelance-pricing") return <FreelancePricingCalculator t={t} back={back}/>;
   if(t[3]==="student-ai-helper") return <StudentAIHelper back={back} user={user} openAuth={openAuth}/>;
   if(t[3]==="text-to-video") return <TextToVideo back={back} user={user} openAuth={openAuth}/>;
   if(t[3]==="text-to-audio") return <TextToAudio back={back}/>;
