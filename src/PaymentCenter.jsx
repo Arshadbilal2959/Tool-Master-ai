@@ -5,7 +5,7 @@ const money=n=>"$"+Number(n||0).toFixed(2);
 const field={width:"100%",padding:"10px 12px",border:"1px solid #d8dee8",borderRadius:9,marginTop:5};
 
 export function PaymentCheckout({supabase,user,productKey,plan,onClose}){
- const [bank,setBank]=useState(null),[country,setCountry]=useState(""),[payer,setPayer]=useState(""),[reference,setReference]=useState(""),[note,setNote]=useState(""),[file,setFile]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[done,setDone]=useState(false);
+ const [bank,setBank]=useState(null),[country,setCountry]=useState("Pakistan"),[payer,setPayer]=useState(""),[reference,setReference]=useState(""),[note,setNote]=useState(""),[file,setFile]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[done,setDone]=useState(false);
  useEffect(()=>{let live=true;(async()=>{const {data,error}=await supabase.from("payment_bank_settings").select("bank_name,account_title,account_number,iban,swift_bic,instructions,is_active").eq("id",true).maybeSingle();if(live){if(error)setError("Bank details could not be loaded: "+error.message);else setBank(data);}})();return()=>{live=false}},[supabase]);
  const submit=async e=>{
   e.preventDefault();setError("");
@@ -30,7 +30,7 @@ export function PaymentCheckout({supabase,user,productKey,plan,onClose}){
   <h2 style={{fontSize:30,margin:"18px 0"}}>{money(plan.price)} <small style={{fontSize:13,color:"#64748b"}}>USD</small></h2>
   {!bank?.is_active?<div style={warning}><AlertCircle size={17}/> Bank transfer details are not configured yet. Please contact the website administrator.</div>:<div style={bankBox}><b>Transfer to this account</b>{[["Bank",bank.bank_name],["Account title",bank.account_title],["Account number",bank.account_number],["IBAN",bank.iban],["SWIFT / BIC",bank.swift_bic],["Instructions",bank.instructions]].filter(x=>x[1]).map(([k,v])=><p key={k} style={{margin:"8px 0"}}><small style={{color:"#64748b"}}>{k}</small><br/><b style={{overflowWrap:"anywhere"}}>{v}</b></p>)}</div>}
   <form onSubmit={submit} style={{display:"grid",gap:10,marginTop:14}}>
-   <label>Country<input required value={country} onChange={e=>setCountry(e.target.value)} placeholder="e.g. Saudi Arabia" style={field}/></label>
+   <label>Country<input required value={country} onChange={e=>setCountry(e.target.value)} placeholder="Pakistan" style={field}/></label>
    <label>Payer name<input required value={payer} onChange={e=>setPayer(e.target.value)} style={field}/></label>
    <label>Bank transfer reference<input required value={reference} onChange={e=>setReference(e.target.value)} style={field}/></label>
    <label>Receipt (JPG, PNG, WebP or PDF; max 10 MB)<input required type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" onChange={e=>setFile(e.target.files?.[0]||null)} style={field}/></label>
