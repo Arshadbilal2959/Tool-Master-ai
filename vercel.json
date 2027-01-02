@@ -1,5 +1,448 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/text-to-video/?",
+      "destination": "/text-to-video/index.html"
+    },
+    {
+      "source": "/student-ai-helper/?",
+      "destination": "/student-ai-helper/index.html"
+    },
+    {
+      "source": "/cv-maker/?",
+      "destination": "/cv-maker/index.html"
+    },
+    {
+      "source": "/pdf-word/?",
+      "destination": "/pdf-word/index.html"
+    },
+    {
+      "source": "/word-pdf/?",
+      "destination": "/word-pdf/index.html"
+    },
+    {
+      "source": "/pdf-jpg/?",
+      "destination": "/pdf-jpg/index.html"
+    },
+    {
+      "source": "/jpg-pdf/?",
+      "destination": "/jpg-pdf/index.html"
+    },
+    {
+      "source": "/merge-pdf/?",
+      "destination": "/merge-pdf/index.html"
+    },
+    {
+      "source": "/split-pdf/?",
+      "destination": "/split-pdf/index.html"
+    },
+    {
+      "source": "/compress-pdf/?",
+      "destination": "/compress-pdf/index.html"
+    },
+    {
+      "source": "/rotate-pdf/?",
+      "destination": "/rotate-pdf/index.html"
+    },
+    {
+      "source": "/pdf-unlock/?",
+      "destination": "/pdf-unlock/index.html"
+    },
+    {
+      "source": "/edit-pdf/?",
+      "destination": "/edit-pdf/index.html"
+    },
+    {
+      "source": "/pdf-watermark/?",
+      "destination": "/pdf-watermark/index.html"
+    },
+    {
+      "source": "/pdf-page-numbering/?",
+      "destination": "/pdf-page-numbering/index.html"
+    },
+    {
+      "source": "/image-compressor/?",
+      "destination": "/image-compressor/index.html"
+    },
+    {
+      "source": "/image-resizer/?",
+      "destination": "/image-resizer/index.html"
+    },
+    {
+      "source": "/image-cropper/?",
+      "destination": "/image-cropper/index.html"
+    },
+    {
+      "source": "/jpg-png/?",
+      "destination": "/jpg-png/index.html"
+    },
+    {
+      "source": "/png-jpg/?",
+      "destination": "/png-jpg/index.html"
+    },
+    {
+      "source": "/webp-converter/?",
+      "destination": "/webp-converter/index.html"
+    },
+    {
+      "source": "/background-remover/?",
+      "destination": "/background-remover/index.html"
+    },
+    {
+      "source": "/image-text/?",
+      "destination": "/image-text/index.html"
+    },
+    {
+      "source": "/qr-generator/?",
+      "destination": "/qr-generator/index.html"
+    },
+    {
+      "source": "/meta-tags/?",
+      "destination": "/meta-tags/index.html"
+    },
+    {
+      "source": "/sitemap/?",
+      "destination": "/sitemap/index.html"
+    },
+    {
+      "source": "/robots/?",
+      "destination": "/robots/index.html"
+    },
+    {
+      "source": "/keyword-density/?",
+      "destination": "/keyword-density/index.html"
+    },
+    {
+      "source": "/url-encoder/?",
+      "destination": "/url-encoder/index.html"
+    },
+    {
+      "source": "/word-counter/?",
+      "destination": "/word-counter/index.html"
+    },
+    {
+      "source": "/case-converter/?",
+      "destination": "/case-converter/index.html"
+    },
+    {
+      "source": "/text-cleaner/?",
+      "destination": "/text-cleaner/index.html"
+    },
+    {
+      "source": "/lorem/?",
+      "destination": "/lorem/index.html"
+    },
+    {
+      "source": "/duplicate-lines/?",
+      "destination": "/duplicate-lines/index.html"
+    },
+    {
+      "source": "/text-sorter/?",
+      "destination": "/text-sorter/index.html"
+    },
+    {
+      "source": "/json-formatter/?",
+      "destination": "/json-formatter/index.html"
+    },
+    {
+      "source": "/json-minifier/?",
+      "destination": "/json-minifier/index.html"
+    },
+    {
+      "source": "/base64-encode/?",
+      "destination": "/base64-encode/index.html"
+    },
+    {
+      "source": "/base64-decode/?",
+      "destination": "/base64-decode/index.html"
+    },
+    {
+      "source": "/html-formatter/?",
+      "destination": "/html-formatter/index.html"
+    },
+    {
+      "source": "/css-formatter/?",
+      "destination": "/css-formatter/index.html"
+    },
+    {
+      "source": "/js-minifier/?",
+      "destination": "/js-minifier/index.html"
+    },
+    {
+      "source": "/uuid/?",
+      "destination": "/uuid/index.html"
+    },
+    {
+      "source": "/hash/?",
+      "destination": "/hash/index.html"
+    },
+    {
+      "source": "/timestamp/?",
+      "destination": "/timestamp/index.html"
+    },
+    {
+      "source": "/password/?",
+      "destination": "/password/index.html"
+    },
+    {
+      "source": "/password-strength/?",
+      "destination": "/password-strength/index.html"
+    },
+    {
+      "source": "/md5/?",
+      "destination": "/md5/index.html"
+    },
+    {
+      "source": "/sha256/?",
+      "destination": "/sha256/index.html"
+    },
+    {
+      "source": "/percentage/?",
+      "destination": "/percentage/index.html"
+    },
+    {
+      "source": "/freelance-pricing/?",
+      "destination": "/freelance-pricing/index.html"
+    },
+    {
+      "source": "/age/?",
+      "destination": "/age/index.html"
+    },
+    {
+      "source": "/bmi/?",
+      "destination": "/bmi/index.html"
+    },
+    {
+      "source": "/discount/?",
+      "destination": "/discount/index.html"
+    },
+    {
+      "source": "/loan/?",
+      "destination": "/loan/index.html"
+    },
+    {
+      "source": "/gst/?",
+      "destination": "/gst/index.html"
+    },
+    {
+      "source": "/tip/?",
+      "destination": "/tip/index.html"
+    },
+    {
+      "source": "/time/?",
+      "destination": "/time/index.html"
+    },
+    {
+      "source": "/units/?",
+      "destination": "/units/index.html"
+    },
+    {
+      "source": "/length/?",
+      "destination": "/length/index.html"
+    },
+    {
+      "source": "/weight/?",
+      "destination": "/weight/index.html"
+    },
+    {
+      "source": "/temperature/?",
+      "destination": "/temperature/index.html"
+    },
+    {
+      "source": "/currency/?",
+      "destination": "/currency/index.html"
+    },
+    {
+      "source": "/storage/?",
+      "destination": "/storage/index.html"
+    },
+    {
+      "source": "/color/?",
+      "destination": "/color/index.html"
+    },
+    {
+      "source": "/ip-info/?",
+      "destination": "/ip-info/index.html"
+    },
+    {
+      "source": "/http-status/?",
+      "destination": "/http-status/index.html"
+    },
+    {
+      "source": "/regex/?",
+      "destination": "/regex/index.html"
+    },
+    {
+      "source": "/cron/?",
+      "destination": "/cron/index.html"
+    },
+    {
+      "source": "/html-entities/?",
+      "destination": "/html-entities/index.html"
+    },
+    {
+      "source": "/url-parser/?",
+      "destination": "/url-parser/index.html"
+    },
+    {
+      "source": "/email-validator/?",
+      "destination": "/email-validator/index.html"
+    },
+    {
+      "source": "/phone/?",
+      "destination": "/phone/index.html"
+    },
+    {
+      "source": "/date-difference/?",
+      "destination": "/date-difference/index.html"
+    },
+    {
+      "source": "/random-number/?",
+      "destination": "/random-number/index.html"
+    },
+    {
+      "source": "/random-password/?",
+      "destination": "/random-password/index.html"
+    },
+    {
+      "source": "/text-reverser/?",
+      "destination": "/text-reverser/index.html"
+    },
+    {
+      "source": "/palindrome/?",
+      "destination": "/palindrome/index.html"
+    },
+    {
+      "source": "/reading-time/?",
+      "destination": "/reading-time/index.html"
+    },
+    {
+      "source": "/characters/?",
+      "destination": "/characters/index.html"
+    },
+    {
+      "source": "/number-words/?",
+      "destination": "/number-words/index.html"
+    },
+    {
+      "source": "/roman/?",
+      "destination": "/roman/index.html"
+    },
+    {
+      "source": "/barcode/?",
+      "destination": "/barcode/index.html"
+    },
+    {
+      "source": "/open-graph/?",
+      "destination": "/open-graph/index.html"
+    },
+    {
+      "source": "/schema/?",
+      "destination": "/schema/index.html"
+    },
+    {
+      "source": "/favicon/?",
+      "destination": "/favicon/index.html"
+    },
+    {
+      "source": "/utm/?",
+      "destination": "/utm/index.html"
+    },
+    {
+      "source": "/html-preview/?",
+      "destination": "/html-preview/index.html"
+    },
+    {
+      "source": "/markdown/?",
+      "destination": "/markdown/index.html"
+    },
+    {
+      "source": "/sql/?",
+      "destination": "/sql/index.html"
+    },
+    {
+      "source": "/csv-json/?",
+      "destination": "/csv-json/index.html"
+    },
+    {
+      "source": "/json-csv/?",
+      "destination": "/json-csv/index.html"
+    },
+    {
+      "source": "/xml/?",
+      "destination": "/xml/index.html"
+    },
+    {
+      "source": "/yaml-json/?",
+      "destination": "/yaml-json/index.html"
+    },
+    {
+      "source": "/color-picker/?",
+      "destination": "/color-picker/index.html"
+    },
+    {
+      "source": "/aspect/?",
+      "destination": "/aspect/index.html"
+    },
+    {
+      "source": "/compound-interest/?",
+      "destination": "/compound-interest/index.html"
+    },
+    {
+      "source": "/scientific/?",
+      "destination": "/scientific/index.html"
+    },
+    {
+      "source": "/date-add/?",
+      "destination": "/date-add/index.html"
+    },
+    {
+      "source": "/business-name/?",
+      "destination": "/business-name/index.html"
+    },
+    {
+      "source": "/username/?",
+      "destination": "/username/index.html"
+    },
+    {
+      "source": "/morse/?",
+      "destination": "/morse/index.html"
+    },
+    {
+      "source": "/binary/?",
+      "destination": "/binary/index.html"
+    },
+    {
+      "source": "/ascii/?",
+      "destination": "/ascii/index.html"
+    },
+    {
+      "source": "/slug/?",
+      "destination": "/slug/index.html"
+    },
+    {
+      "source": "/seo-genius/?",
+      "destination": "/seo-genius/index.html"
+    },
+    {
+      "source": "/text-to-audio/?",
+      "destination": "/text-to-audio/index.html"
+    },
+    {
+      "source": "/keyword-research/?",
+      "destination": "/keyword-research/index.html"
+    },
+    {
+      "source": "/stamp-generator/?",
+      "destination": "/stamp-generator/index.html"
+    },
+    {
+      "source": "/logo-maker/?",
+      "destination": "/logo-maker/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
