@@ -366,6 +366,58 @@ a{color:inherit;text-decoration:none}.app{min-height:100vh}
 .pdfQuick span{font-weight:850}.pdfQuick small{grid-column:2;color:#8992a3;line-height:1.4}.pdfQuick.active{border-color:#8770f8;background:#faf8ff;color:#6848ee}
 @media(max-width:900px){.navLinks{display:none}.pdfNavMenu{padding-left:14px;padding-right:14px;gap:2px}.pdfNavMenu>button,.pdfDropdown summary{font-size:11px;padding:9px 8px}.mobileOnly{display:inline-flex}.workspace,.aiHelper,.adminGrid{grid-template-columns:1fr}.hero{padding-top:55px}.stats{gap:24px}.footerInner,.adminTop{align-items:flex-start;flex-direction:column}.toolHero{align-items:flex-start}.formGrid{grid-template-columns:1fr}.pdfEditorBody{grid-template-columns:1fr}.pdfSide{border-right:0;border-bottom:1px solid #e3e5ec}.pdfPaper{min-height:620px;padding:28px}}
 @media(max-width:560px){.hero h1{font-size:44px}.stats{display:grid;grid-template-columns:1fr 1fr}.videoOptions{grid-template-columns:1fr}.nav{height:64px}.navActions .btn span{display:none}.pdfToolBtn{min-width:72px}.pdfPaper{padding:20px;min-height:520px}}
+
+/* Premium homepage visual refresh */
+.header{background:rgba(255,255,255,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(226,229,239,.85);box-shadow:0 6px 28px rgba(25,32,65,.045)}
+.nav{min-height:88px}
+.brandLogo{width:146px;height:78px}
+.navLinks{gap:clamp(12px,1.7vw,25px);font-weight:650}
+.navLinks a{position:relative;transition:color .2s ease}
+.navLinks a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:2px;border-radius:4px;background:var(--brand);transition:right .2s ease}
+.navLinks a:hover:after{right:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,9vw,118px) 22px 66px;background:radial-gradient(ellipse at 50% 0%,rgba(126,103,255,.17),transparent 53%),linear-gradient(180deg,#fff 0%,#faf9ff 64%,#f5f7ff 100%);border-bottom:1px solid #ececf6}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+.hero:before{width:330px;height:330px;left:-180px;top:35px;background:radial-gradient(circle,rgba(112,85,245,.12),transparent 68%)}
+.hero:after{width:390px;height:390px;right:-210px;top:5px;background:radial-gradient(circle,rgba(50,160,220,.11),transparent 68%)}
+.heroInner{max-width:1000px}
+.hero .pill{padding:9px 15px;background:rgba(255,255,255,.82);border-color:#e4dfff;box-shadow:0 8px 26px rgba(85,67,170,.07);letter-spacing:.01em}
+.hero h1{max-width:900px;margin:24px auto 18px;font-size:clamp(46px,6.3vw,78px);line-height:1.04;letter-spacing:-.065em;color:#111b36}
+.hero h1 span{background:linear-gradient(105deg,#6548e8 8%,#9874ff 52%,#397bdc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:720px;color:#68748d;font-size:clamp(15px,1.5vw,18px);line-height:1.8}
+.searchBox{max-width:720px;margin:34px auto 0;padding:7px 9px 7px 19px;border:1px solid #e1e2f0;border-radius:18px;box-shadow:0 18px 48px rgba(49,42,105,.11);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.searchBox:focus-within{transform:translateY(-2px);border-color:#a99afa;box-shadow:0 22px 55px rgba(91,70,210,.16)}
+.searchBox input{font-size:15px;padding:15px 2px}
+.searchBox .kbd{background:#f7f7fc;border-color:#e9eaf2}
+.stats{gap:0;max-width:560px;margin:34px auto 0;padding:14px 10px;background:rgba(255,255,255,.72);border:1px solid rgba(229,230,241,.9);border-radius:17px;box-shadow:0 10px 30px rgba(45,47,90,.045)}
+.stats>div{flex:1;padding:3px 12px}
+.stats>div+div{border-left:1px solid #e9eaf2}
+.stats b{font-size:24px;letter-spacing:-.04em;color:#20294a}
+.stats small{display:block;margin-top:2px;color:#8791a5;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.main{padding-top:30px}
+.toolbarWrap{padding:8px 0 20px}
+.cat{padding:11px 14px;border-radius:13px;border-color:#e6e8f0;font-weight:700;transition:all .18s ease}
+.cat:hover{border-color:#cfc7ff;background:#faf9ff;color:#6148df;transform:translateY(-1px)}
+.cat.active{background:linear-gradient(135deg,#eeeaff,#f8f6ff);border-color:#d6ceff;color:#6146e8;box-shadow:0 5px 15px rgba(108,76,245,.08)}
+.sectionHead{margin:24px 0 18px}
+.sectionHead h2{font-size:clamp(23px,2.5vw,30px);letter-spacing:-.045em;color:#17213d}
+.sectionHead p{font-size:13px}
+.grid{gap:18px}
+.grid>.card{min-height:185px;padding:21px;border-radius:19px;border-color:#e7e9f1;box-shadow:0 7px 22px rgba(30,38,75,.045);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.grid>.card:hover{transform:translateY(-5px);border-color:#cfc6ff;box-shadow:0 18px 38px rgba(70,58,155,.12)}
+.grid>.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#6c4cf5,#9a7cff,#6ab6e9);opacity:0;transition:opacity .2s ease}
+.grid>.card:hover:before{opacity:1}
+.grid .toolIcon{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f0edff,#faf9ff);border-color:#e6e0ff;box-shadow:inset 0 1px 0 #fff}
+.grid .cardBody h3{font-size:17px;letter-spacing:-.02em;color:#202a45}
+.grid .cardBody p{color:#77839a;font-size:13px;line-height:1.65}
+.grid .arrow{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#f6f4ff;color:#765ce8;transition:transform .2s ease}
+.grid>.card:hover .arrow{transform:translateX(3px);background:#eeeaff}
+#online-tools-guide{padding-top:22px!important}
+#online-tools-guide>.panel{border-radius:22px;border-color:#e8e9f2;box-shadow:0 14px 42px rgba(35,40,85,.055)}
+#online-tools-guide h2{color:#1d2948;letter-spacing:-.035em}
+.footer{margin-top:28px;background:linear-gradient(180deg,#fff,#fafaff)}
+@media(max-width:900px){.hero{padding-top:72px;padding-bottom:52px}.brandLogo{width:128px;height:70px}.nav{min-height:80px}}
+@media(max-width:560px){.hero{padding:58px 16px 40px}.hero h1{font-size:clamp(39px,11vw,52px);margin-top:20px}.hero p{font-size:15px}.searchBox{margin-top:25px;border-radius:14px}.stats{margin-top:24px}.stats b{font-size:21px}.stats>div{padding:3px 6px}.main{padding-top:20px}.grid{grid-template-columns:1fr;gap:12px}.grid>.card{min-height:158px;padding:17px}.cat{padding:9px 11px}}
+
 `;
 
 function GlobalStyle() { return <style>{css}</style>; }
