@@ -3594,7 +3594,16 @@ function BackgroundRemoverTool({t,back}) {
         const mod=await loadLib("bg-remove");
         const removeBackground=mod.removeBackground || mod.default?.removeBackground || mod.default;
         if(typeof removeBackground!=="function") throw new Error("Background-removal engine could not be loaded.");
-        blob=await removeBackground(sourceFile,{model:"isnet_fp16",output:{format:"image/png",type:"foreground"}});
+        // Do not leave mobile users waiting indefinitely if the remote AI model stalls.
+        let aiTimeout;
+        try{
+          blob=await Promise.race([
+            removeBackground(sourceFile,{model:"isnet_fp16",output:{format:"image/png",type:"foreground"}}),
+            new Promise((_,reject)=>{aiTimeout=setTimeout(()=>reject(new Error("AI processing timed out")),45000);})
+          ]);
+        }finally{
+          if(aiTimeout) clearTimeout(aiTimeout);
+        }
       }else{
         blob=await fastRemove(sourceFile);
       }
