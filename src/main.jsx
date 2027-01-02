@@ -418,6 +418,118 @@ a{color:inherit;text-decoration:none}.app{min-height:100vh}
 @media(max-width:900px){.hero{padding-top:72px;padding-bottom:52px}.brandLogo{width:128px;height:70px}.nav{min-height:80px}}
 @media(max-width:560px){.hero{padding:58px 16px 40px}.hero h1{font-size:clamp(39px,11vw,52px);margin-top:20px}.hero p{font-size:15px}.searchBox{margin-top:25px;border-radius:14px}.stats{margin-top:24px}.stats b{font-size:21px}.stats>div{padding:3px 6px}.main{padding-top:20px}.grid{grid-template-columns:1fr;gap:12px}.grid>.card{min-height:158px;padding:17px}.cat{padding:9px 11px}}
 
+
+/* Refined responsive layout and premium visual polish */
+html,body,#root{width:100%;min-height:100%;overflow-x:hidden}
+body{font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.app{overflow:hidden;background:linear-gradient(180deg,#fbfcff 0%,#f7f8fd 100%)}
+.container{width:100%;max-width:1320px;padding-left:clamp(16px,3vw,34px);padding-right:clamp(16px,3vw,34px)}
+.header{width:100%}
+.nav{min-height:76px;gap:clamp(10px,1.5vw,22px)}
+.brandLogo{width:118px;height:64px;object-fit:contain}
+.brand strong{font-size:16px!important;letter-spacing:-.03em}
+.navLinks{gap:clamp(10px,1.15vw,17px);font-size:12px;white-space:nowrap}
+.navActions{flex:0 0 auto;gap:7px}
+.navActions .btn{padding:9px 11px;font-size:12px}
+.mobileOnly{display:none}
+.mobileNav{display:flex!important;align-items:center;gap:8px 18px;padding-top:8px;padding-bottom:16px;border-top:1px solid #eef0f5}
+.mobileNav a{font-size:13px;font-weight:700;color:#526078;padding:7px 0}
+.mobileNav a:hover{color:var(--brand)}
+.hero{padding-top:clamp(66px,8vw,100px);padding-bottom:58px}
+.heroInner{width:min(100%,980px)}
+.hero h1{max-width:850px}
+.main{padding-bottom:64px}
+.toolbarWrap{min-width:0}
+.toolbar{overscroll-behavior-x:contain}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));align-items:stretch}
+.grid>.card{min-width:0}
+.cardBody{min-width:0;overflow-wrap:anywhere}
+.toolPage{width:min(100%,1320px);padding-left:clamp(16px,3vw,30px);padding-right:clamp(16px,3vw,30px)}
+.workspace,.aiHelper{min-width:0}
+.panel,.aiCard,.pdfProEditor{min-width:0;max-width:100%}
+.pdfNavWrap{position:relative;z-index:45}
+.pdfNavMenu{display:flex;align-items:center;gap:6px;max-width:1320px;margin:auto;padding:8px 22px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.pdfNavMenu button{flex:0 0 auto;white-space:nowrap}
+img,svg,video,canvas{max-width:100%}
+button{touch-action:manipulation}
+@media(max-width:1180px){
+  .navLinks{display:none}
+  .mobileOnly{display:inline-flex}
+  .nav{min-height:72px}
+  .brandLogo{width:108px;height:60px}
+}
+@media(max-width:760px){
+  .container{padding-left:16px;padding-right:16px}
+  .nav{min-height:68px;gap:8px}
+  .brand{gap:6px;min-width:0}
+  .brandLogo{width:82px;height:52px}
+  .brand strong{font-size:14px!important}
+  .brand small{font-size:9px!important}
+  .navActions{gap:5px}
+  .navActions .btn{padding:8px 9px;gap:5px;font-size:11px}
+  .navActions .iconBtn{padding:8px}
+  .mobileNav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+  .hero{padding:54px 16px 38px}
+  .hero h1{font-size:clamp(36px,9.5vw,54px);line-height:1.08;letter-spacing:-.055em}
+  .hero p{font-size:14px;line-height:1.65}
+  .searchBox{width:100%;min-width:0;margin-top:23px;padding:5px 9px 5px 13px;gap:8px}
+  .searchBox input{min-width:0;font-size:14px;padding:12px 0}
+  .searchBox .kbd{display:none}
+  .stats{width:100%;gap:0;margin-top:22px}
+  .stats>div{min-width:0;padding:4px 5px}
+  .stats b{font-size:19px}
+  .stats small{font-size:9px;letter-spacing:0}
+  .main{padding-top:16px}
+  .toolbarWrap{gap:5px}
+  .catScrollBtn{flex-basis:30px;width:30px;height:38px}
+  .toolbar{padding-bottom:8px}
+  .cat{font-size:12px;padding:9px 10px}
+  .sectionHead{align-items:flex-start;margin:16px 0 13px}
+  .sectionHead h2{font-size:23px}
+  .grid{grid-template-columns:repeat(1,minmax(0,1fr));gap:11px}
+  .grid>.card{min-height:0;padding:16px;border-radius:15px}
+  .toolPage{padding:18px 16px 48px}
+  .toolHero{align-items:flex-start;gap:12px;margin:14px 0 20px}
+  .toolHero .toolIcon.big{width:48px;height:48px;flex:0 0 48px}
+  .toolHero h1{font-size:clamp(25px,7vw,34px);line-height:1.12;overflow-wrap:anywhere}
+  .toolHero p{font-size:13px;line-height:1.55}
+  .workspace,.aiHelper{grid-template-columns:minmax(0,1fr);gap:12px}
+  .panel,.aiCard{padding:15px;border-radius:14px}
+  .panel textarea,.aiCard textarea{min-height:190px}
+  .actions{flex-wrap:wrap}
+  .actions>*{max-width:100%}
+  .videoOptions{grid-template-columns:minmax(0,1fr)}
+  .pdfNavMenu{padding:8px 12px}
+  .pdfEditorTop{align-items:flex-start;padding:14px}
+  .pdfTopTitle h2{font-size:21px}
+  .pdfTopActions{width:100%;flex-wrap:wrap}
+  .pdfWorkspace{grid-template-columns:minmax(0,1fr);min-height:0}
+  .pdfToolsPanel{border-right:0;border-bottom:1px solid #e2e5eb}
+  .adminPro{padding:24px 14px 55px}
+  .adminProHeader,.adminWelcome{align-items:flex-start;flex-direction:column}
+  .adminIdentity{max-width:100%;flex-wrap:wrap}
+  .adminMetrics,.adminSeoSummary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adminOverviewGrid{grid-template-columns:minmax(0,1fr)}
+  .adminToolGrid{grid-template-columns:repeat(1,minmax(0,1fr))}
+  .adminNav{overflow-x:auto;flex-wrap:nowrap}
+  .adminNav button{flex:0 0 auto;padding:10px 12px}
+  .formGrid{grid-template-columns:minmax(0,1fr)}
+  .footerInner{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:420px){
+  .brandLogo{width:66px;height:46px}
+  .brand strong{font-size:13px!important}
+  .navActions .btn span{display:none}
+  .navActions .btn{padding:8px}
+  .adminMetrics,.adminSeoSummary{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:36px}
+  .stats b{font-size:17px}
+  .stats small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 `;
 
 function GlobalStyle() { return <style>{css}</style>; }
