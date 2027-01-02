@@ -20,7 +20,8 @@ const trim = (value, max) => {
   const s = String(value || "").replace(/\s+/g, " ").trim();
   return s.length <= max ? s : s.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
 };
-const stepsFor = category => {
+const stepsFor = tool => {
+  const category = tool.category;
   if (category.includes("PDF")) {
     if (tool.slug === "merge-pdf") return ["Upload two or more PDF files and arrange them in the order you want.","Check the file list and remove any document you do not want to include.","Select Merge PDF, then download and check the combined document."];
     if (tool.slug === "split-pdf") return ["Upload the PDF document you want to split.","Choose the pages or page ranges you want to extract.","Run the split operation and download the resulting PDF files."];
@@ -49,7 +50,7 @@ const appStyles = [...builtRoot.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].m
 if (!appScript) throw new Error("Could not find the Vite-built application script.");
 for (const tool of tools) {
   const title = trim(tool.name + " | Free Online Tool - ToolMaster Pro", 60);
-  const steps = stepsFor(tool.category);
+  const steps = stepsFor(tool);
   const freelanceCopy = tool.slug === "freelance-pricing" ? {
     description: "Estimate freelance project quotes with hourly rates, project hours, experience, complexity, delivery urgency, expenses and platform fees. Compare a practical quote before discussing the scope with your client.",
     about: "The Freelance Pricing Calculator helps freelancers plan a project quote using the estimated hours, type of service, experience level, project difficulty, delivery time, revisions, extra expenses and platform fees. It can show a quote in USD, PKR, GBP, EUR or AED; when you choose a non-USD currency, enter the exchange rate you want to use.",
