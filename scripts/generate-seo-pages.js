@@ -21,12 +21,16 @@ const trim = (value, max) => {
   return s.length <= max ? s : s.slice(0, max - 1).replace(/\s+\S*$/, "") + "…";
 };
 const stepsFor = category => {
-  if (category.includes("PDF")) return ["Choose a supported PDF file.","Review the available PDF options and run the tool.","Check the result, then download the processed file."];
-  if (category.includes("Image")) return ["Choose a supported image from your device.","Set the available image options if needed.","Process the image and review the downloaded result."];
-  if (category.includes("Calculator")) return ["Enter the values requested by the calculator.","Check that the units and figures are correct.","Run the calculation and review the result."];
-  if (category.includes("SEO")) return ["Enter the website details, text or keywords requested.","Review the generated SEO information.","Copy or download the result and verify it before publishing."];
-  if (category.includes("Developer")) return ["Paste or enter the code or data in the input area.","Run the tool to format, validate or convert the input.","Review and copy or download the output."];
-  return ["Open the tool and enter the requested information.","Choose any available settings and run the tool.","Review the result and copy or download it if supported."];
+  if (category.includes("PDF")) return ["Select the PDF file or files you want to work with.","Choose the relevant page, conversion or document options shown in the tool.","Run the PDF operation, inspect the preview or result, and download the output."];
+  if (category.includes("Image")) return ["Upload or select an image in a supported format.","Set the output format, dimensions or other available image options.","Process the image, check its appearance and download the result."];
+  if (category.includes("Calculator")) return ["Enter the figures, dates or measurements requested by the calculator.","Check the units and review any assumptions or optional settings.","Calculate the result and use it as an estimate after checking the inputs."];
+  if (category.includes("SEO")) return ["Enter the page URL, website details, text or keyword requested by the tool.","Generate the SEO output and review the fields for accuracy.","Copy or download the result, then test it before adding it to a live website."];
+  if (category.includes("Developer")) return ["Paste the code, structured data or value into the input field.","Choose the available formatting, conversion or validation options.","Run the tool, inspect the output and copy it into your project after checking it."];
+  if (category.includes("Text")) return ["Enter or paste the text you want to process.","Choose the available text options, if the tool provides them.","Run the operation and review or copy the updated text."];
+  if (category.includes("Converter")) return ["Choose the input and output units or formats.","Enter the value you want to convert.","Review the converted result and confirm the selected units or exchange rate."];
+  if (category.includes("Security")) return ["Enter the text or settings requested by the security tool.","Run the local generation or checking operation.","Review the result and handle passwords or other sensitive values carefully."];
+  if (category.includes("AI")) return ["Enter your prompt, text or study material as requested.","Choose any available generation or response settings.","Review the AI-generated result and verify important information before using it."];
+  return ["Enter the information requested by the tool.","Choose any available options and run the operation.","Review the result and copy or download it if the tool supports that feature."];
 };
 
 const output = path.resolve("dist");
@@ -50,7 +54,20 @@ for (const tool of tools) {
     extra: '<h2>What affects a freelance project quote?</h2><p>A useful quote considers more than the time spent working. Include the project scope, your experience, complexity, turnaround time, revisions, software or other expenses, and marketplace fees. Agree on deliverables and what counts as extra work before starting.</p><h2>Pricing guidance</h2><p>The calculator provides a planning estimate, not a guaranteed market rate or promise of client acceptance. Compare similar services in your target market and adjust the quote for your skills, portfolio, client budget and project requirements.</p><h2>Frequently asked questions</h2><h3>Does this calculator guarantee the right freelance price?</h3><p>No. It provides an estimate based on the values you enter. Actual prices vary by market, client, experience and scope.</p><h3>Can I calculate a quote in Pakistani rupees?</h3><p>Yes. Select PKR and enter the exchange rate you want the calculator to apply. Check the rate before using the estimate.</p><h3>Should I include platform fees and expenses?</h3><p>Yes. Add expected project expenses and the platform fee so your quote better reflects the amount you need to charge.</p>'
   } : null;
   const pageDescription = freelanceCopy?.description || tool.description;
-  const pageAbout = freelanceCopy?.about || (tool.name + ' is an online ' + tool.category.toLowerCase() + ' tool from ToolMaster Pro. ' + tool.description + ' Review your inputs and check the result before using it for important decisions.');
+  const aboutFor = tool => {
+    const category = tool.category;
+    if (category.includes("PDF")) return tool.name + " is a browser-based PDF utility for " + tool.description.toLowerCase() + " Use the available document options to prepare the file, then review the output before sharing or relying on it.";
+    if (category.includes("Image")) return tool.name + " is an online image utility that helps you " + tool.description.toLowerCase() + " Check the image dimensions, format and visual quality after processing.";
+    if (category.includes("SEO")) return tool.name + " helps with a specific website, search optimisation or marketing task: " + tool.description + " Review generated tags, files or recommendations and test them on your website before publishing.";
+    if (category.includes("Calculator")) return tool.name + " is an online calculator for " + tool.description.toLowerCase() + " Enter accurate values and units, then treat the result as an estimate where real-world conditions may vary.";
+    if (category.includes("Converter")) return tool.name + " is an online conversion tool for " + tool.description.toLowerCase() + " Check the selected input and output units or formats before using the converted value.";
+    if (category.includes("Developer")) return tool.name + " is a browser-based developer utility designed to " + tool.description.toLowerCase() + " Review the generated or transformed output before adding it to an application or codebase.";
+    if (category.includes("Text")) return tool.name + " is an online text utility that lets you " + tool.description.toLowerCase() + " Check the processed text before copying it into a document or publishing it.";
+    if (category.includes("Security")) return tool.name + " is a browser-based security utility for " + tool.description.toLowerCase() + " Use the result carefully and avoid sharing sensitive information.";
+    if (category.includes("AI")) return tool.name + " is an online AI-powered tool for " + tool.description.toLowerCase() + " Review generated content and verify important details before relying on the result.";
+    return tool.name + " is an online utility from ToolMaster Pro that helps you " + tool.description.toLowerCase() + " Review the result before using or sharing it.";
+  };
+  const pageAbout = freelanceCopy?.about || aboutFor(tool);
   const pageSteps = freelanceCopy?.steps || steps;
   const extraContent = freelanceCopy?.extra || "";
   const description = trim(pageDescription + " Use " + tool.name + " online with ToolMaster Pro.", 158);
