@@ -36,7 +36,6 @@ const appStyles = [...builtRoot.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].m
 if (!appScript) throw new Error("Could not find the Vite-built application script.");
 for (const tool of tools) {
   const title = trim(tool.name + " | Free Online Tool - ToolMaster Pro", 60);
-  const description = trim(pageDescription + " Use " + tool.name + " online with ToolMaster Pro.", 158);
   const steps = stepsFor(tool.category);
   const freelanceCopy = tool.slug === "freelance-pricing" ? {
     description: "Estimate freelance project quotes with hourly rates, project hours, experience, complexity, delivery urgency, expenses and platform fees. Compare a practical quote before discussing the scope with your client.",
@@ -54,6 +53,7 @@ for (const tool of tools) {
   const pageAbout = freelanceCopy?.about || (tool.name + ' is an online ' + tool.category.toLowerCase() + ' tool from ToolMaster Pro. ' + tool.description + ' Review your inputs and check the result before using it for important decisions.');
   const pageSteps = freelanceCopy?.steps || steps;
   const extraContent = freelanceCopy?.extra || "";
+  const description = trim(pageDescription + " Use " + tool.name + " online with ToolMaster Pro.", 158);
   const related = tools.filter(t => t.slug !== tool.slug && t.category === tool.category).slice(0, 5);
   const relatedHtml = related.length ? '<nav aria-label="Related tools"><h2>More tools in this category</h2><ul>' + related.map(item => '<li><a href="/' + esc(item.slug) + '">' + esc(item.name) + '</a></li>').join("") + '</ul></nav>' : "";
   const jsonLd = {"@context":"https://schema.org","@type":"WebApplication","name":tool.name,"url":SITE+"/"+tool.slug,"applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":pageDescription,"isPartOf":{"@type":"WebSite","name":"ToolMaster Pro","url":SITE+"/"}};
