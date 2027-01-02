@@ -3598,12 +3598,11 @@ function BackgroundRemoverTool({t,back}) {
   const doCutout = async (sourceFile=file, useAI=false) => {
 
     if(!sourceFile) return setStatus("Upload an image first.");
-    // Mobile browsers can stall while loading/running the large AI model.
-    // Use the lightweight local path on phones so upload always completes promptly.
-    const mobileDevice = typeof window!=="undefined" && window.matchMedia("(max-width: 760px)").matches;
-    const runAI = useAI && !mobileDevice;
+    // Use the AI segmentation engine on both desktop and mobile.
+    // The colour-based fast path leaves background patches and damages fine edges.
+    const runAI = useAI;
     setBusy(true);
-    setStatus(runAI?"AI HD background removal…":mobileDevice?"Fast mobile background removal…":"Fast background removal…");
+    setStatus(runAI?"AI high-quality background removal…":"Preparing image…");
     try{
       let blob;
       if(runAI){
@@ -3614,7 +3613,7 @@ function BackgroundRemoverTool({t,back}) {
         let aiTimeout;
         try{
           blob=await Promise.race([
-            removeBackground(sourceFile,{model:"isnet_fp16",output:{format:"image/png",type:"foreground"}}),
+            removeBackground(sourceFile,{model:"isnet",output:{format:"image/png",type:"foreground"}}),
             new Promise((_,reject)=>{aiTimeout=setTimeout(()=>reject(new Error("AI processing timed out")),45000);})
           ]);
         }finally{
@@ -3626,31 +3625,7 @@ function BackgroundRemoverTool({t,back}) {
       setCutoutBlob(blob); setNewResult(blob); setLastCutoutReady(true);
       setStatus(useAI?"AI background removed. Choose a background or download.":"Background removed automatically. Choose Magic, Color, or upload your own wallpaper.");
     }catch(e){
-      if(runAI){
-        try{
-          setStatus("AI engine unavailable — trying fast local removal…");
-          const blob=await fastRemove(sourceFile);
-          setCutoutBlob(blob); setNewResult(blob); setLastCutoutReady(true);
-          setStatus("Fast local background removal completed. You can replace the background below.");
-          return;
-        }catch(fastErr){}
-      }
-      try{
-        const img=await readImage(sourceFile), c=document.createElement("canvas"), ctx=c.getContext("2d");
-        c.width=img.naturalWidth; c.height=img.naturalHeight; ctx.drawImage(img,0,0);
-        const data=ctx.getImageData(0,0,c.width,c.height);
-        for(let i=0;i<data.data.length;i+=4){
-          const r=data.data[i],g=data.data[i+1],b=data.data[i+2];
-          if((r>238&&g>238&&b>238) || (Math.max(r,g,b)-Math.min(r,g,b)<9&&r>220)) data.data[i+3]=0;
-        }
-        ctx.putImageData(data,0,0);
-        const blob=await new Promise(r=>c.toBlob(r,"image/png"));
-        if(!blob) throw new Error("Fallback cutout could not create PNG.");
-        setCutoutBlob(blob); setNewResult(blob); setLastCutoutReady(true);
-        setStatus("A light-background fallback was used. For complex photos, try AI Remove HD again.");
-      }catch(fallbackErr){
-        setStatus(`Background removal failed: ${fallbackErr?.message||String(e)}`);
-      }
+      setStatus(`AI background removal could not finish: ${e?.message||String(e)}. Please retry. No low-quality fallback was applied.`);
     }finally{setBusy(false);}
   };
 
