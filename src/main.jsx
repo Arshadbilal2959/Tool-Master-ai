@@ -3613,7 +3613,7 @@ function BackgroundRemoverTool({t,back}) {
         let aiTimeout;
         try{
           blob=await Promise.race([
-            removeBackground(sourceFile,{model:"isnet",output:{format:"image/png",type:"foreground"}}),
+            removeBackground(sourceFile,{model:"isnet_fp16",output:{format:"image/png",type:"foreground"}}),
             new Promise((_,reject)=>{aiTimeout=setTimeout(()=>reject(new Error("AI processing timed out")),45000);})
           ]);
         }finally{
