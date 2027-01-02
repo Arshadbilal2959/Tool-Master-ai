@@ -3789,8 +3789,8 @@ function BackgroundRemoverTool({t,back}) {
         <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) 330px",minHeight:560}}>
           <div style={{...checkerStyle,backgroundColor:"#fff",display:"grid",placeItems:"center",padding:26}}>
             <div style={{width:"min(760px,100%)",height:"min(590px,72vh)",borderRadius:18,overflow:"hidden",display:"grid",placeItems:"center",position:"relative",border:"1px solid #dfe4eb",boxShadow:"0 12px 40px rgba(15,23,42,.08)",background:bgImage?`url("${bgImage}") center/cover no-repeat`:bgMode==="white"?"#fff":bgMode==="black"?"#000":bgMode==="color"?bgColor:"transparent"}}>
-              {resultUrl && <img src={resultUrl} alt="Background removed result" style={{maxWidth:"94%",maxHeight:"94%",objectFit:"contain",filter:`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) ${effect==="grayscale"?"grayscale(1)":""}`,filterOrigin:"center",boxShadow:shadow?"0 18px 40px rgba(0,0,0,.24)":"none"}}/>}
-              {!resultUrl && <div style={{padding:20,textAlign:"center",color:"#64748b"}}>{busy?"Removing background…":"Preparing image…"}</div>}
+              {(resultUrl||originalUrl) && <img src={resultUrl||originalUrl} alt={resultUrl?"Background removed result":"Uploaded original image"} style={{maxWidth:"94%",maxHeight:"94%",objectFit:"contain",filter:resultUrl?`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) ${effect==="grayscale"?"grayscale(1)":""}`:"none",filterOrigin:"center",boxShadow:shadow?"0 18px 40px rgba(0,0,0,.24)":"none"}}/>}
+              {!resultUrl&&!originalUrl && <div style={{padding:20,textAlign:"center",color:"#64748b"}}>Upload an image to preview it here.</div>}
               {busy && <div style={{position:"absolute",inset:0,display:"grid",placeItems:"center",background:"rgba(255,255,255,.58)",backdropFilter:"blur(2px)"}}><div style={{background:"#fff",padding:"12px 18px",borderRadius:999,fontWeight:700,boxShadow:"0 10px 30px rgba(15,23,42,.12)"}}>Processing…</div></div>}
             </div>
           </div>
