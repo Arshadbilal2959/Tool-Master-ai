@@ -3565,6 +3565,41 @@ function BackgroundRemoverTool({t,back}) {
     img.onerror=reject; img.src=u;
   });
 
+  // Gently clean low-opacity edge pixels from AI cutouts to reduce background-colored halos.
+  // Keep fully opaque subject pixels untouched so clothing, skin and facial detail remain sharp.
+  const refineCutoutEdges = async blob => {
+    const img = await readImage(blob);
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext("2d", {willReadFrequently:true});
+    if (!ctx) throw new Error("Could not prepare edge cleanup.");
+    ctx.drawImage(img, 0, 0);
+    const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = frame.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const alpha = data[i + 3];
+      if (alpha === 0 || alpha === 255) continue;
+      if (alpha < 24) {
+        data[i + 3] = 0;
+        continue;
+      }
+      if (alpha < 232) {
+        const normalized = (alpha - 24) / 208;
+        data[i + 3] = Math.max(0, Math.min(255, Math.round(255 * Math.pow(normalized, 1.10))));
+        const luminance = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+        const desaturate = 0.16 * (1 - alpha / 255);
+        data[i] = Math.round(data[i] * (1 - desaturate) + luminance * desaturate);
+        data[i + 1] = Math.round(data[i + 1] * (1 - desaturate) + luminance * desaturate);
+        data[i + 2] = Math.round(data[i + 2] * (1 - desaturate) + luminance * desaturate);
+      }
+    }
+    ctx.putImageData(frame, 0, 0);
+    const cleaned = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!cleaned) throw new Error("Could not finish edge cleanup.");
+    return cleaned;
+  };
+
   const readSourceImage = src => new Promise((resolve,reject)=>{
     const img=new Image();
     img.crossOrigin="anonymous";
@@ -3619,6 +3654,7 @@ function BackgroundRemoverTool({t,back}) {
         }finally{
           if(aiTimeout) clearTimeout(aiTimeout);
         }
+        blob = await refineCutoutEdges(blob);
         // Verify the AI result actually contains transparency before showing success.
         const checkImg=await readImage(blob);
         const checkCanvas=document.createElement("canvas");
