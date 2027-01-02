@@ -3630,6 +3630,53 @@ function BackgroundRemoverTool({t,back}) {
     ctx.putImageData(im,0,0); const blob=await new Promise(r=>c.toBlob(r,"image/png")); if(!blob) throw new Error("Fast cutout failed."); return blob;
   };
 
+  // Free, client-side BiRefNet Lite inference. Images stay in the visitor's browser.
+  let birefnetRuntimePromise = null;
+  const removeWithBiRefNet = async sourceFile => {
+    if (!birefnetRuntimePromise) {
+      birefnetRuntimePromise = (async () => {
+        const hf = await import(/* @vite-ignore */ "https://esm.sh/@huggingface/transformers@3.7.2?bundle");
+        const modelId = "vikasghodke/bg-remover-512";
+        const processor = await hf.AutoProcessor.from_pretrained(modelId);
+        let model;
+        try {
+          model = await hf.AutoModel.from_pretrained(modelId, { device: "webgpu", dtype: "q8" });
+        } catch (gpuError) {
+          model = await hf.AutoModel.from_pretrained(modelId, { device: "wasm", dtype: "q8" });
+        }
+        return { hf, processor, model };
+      })().catch(error => {
+        birefnetRuntimePromise = null;
+        throw error;
+      });
+    }
+    const { hf, processor, model } = await birefnetRuntimePromise;
+    const image = await hf.RawImage.read(sourceFile);
+    const { pixel_values } = await processor(image);
+    const prediction = await model({ input_image: pixel_values });
+    if (!prediction?.output_image?.[0]) throw new Error("BiRefNet did not return a foreground mask.");
+    const mask = await hf.RawImage.fromTensor(
+      prediction.output_image[0].sigmoid().mul(255).to("uint8")
+    ).resize(image.width, image.height);
+    const original = await readImage(sourceFile);
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) throw new Error("Could not prepare the transparent image.");
+    ctx.drawImage(original, 0, 0, canvas.width, canvas.height);
+    const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const alpha = mask.data;
+    if (!alpha || alpha.length !== canvas.width * canvas.height) {
+      throw new Error("BiRefNet returned an invalid mask size.");
+    }
+    for (let i = 0; i < alpha.length; i++) frame.data[i * 4 + 3] = alpha[i];
+    ctx.putImageData(frame, 0, 0);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("Could not export the transparent PNG.");
+    return blob;
+  };
+
   const doCutout = async (sourceFile=file, useAI=false) => {
 
     if(!sourceFile) return setStatus("Upload an image first.");
@@ -3641,20 +3688,16 @@ function BackgroundRemoverTool({t,back}) {
     try{
       let blob;
       if(runAI){
-        const mod=await loadLib("bg-remove");
-        const removeBackground=mod.removeBackground || mod.default?.removeBackground || mod.default;
-        if(typeof removeBackground!=="function") throw new Error("Background-removal engine could not be loaded.");
-        // Do not leave mobile users waiting indefinitely if the remote AI model stalls.
+        setStatus("Loading free BiRefNet AI model (first use may take a little longer)…");
         let aiTimeout;
-        try{
-          blob=await Promise.race([
-            removeBackground(sourceFile,{model:"isnet",output:{format:"image/png",type:"foreground"}}),
-            new Promise((_,reject)=>{aiTimeout=setTimeout(()=>reject(new Error("AI processing timed out")),45000);})
+        try {
+          blob = await Promise.race([
+            removeWithBiRefNet(sourceFile),
+            new Promise((_, reject) => { aiTimeout = setTimeout(() => reject(new Error("BiRefNet processing timed out. Please retry.")), 180000); })
           ]);
-        }finally{
-          if(aiTimeout) clearTimeout(aiTimeout);
+        } finally {
+          if (aiTimeout) clearTimeout(aiTimeout);
         }
-        blob = await refineCutoutEdges(blob);
         // Verify the AI result actually contains transparency before showing success.
         const checkImg=await readImage(blob);
         const checkCanvas=document.createElement("canvas");
@@ -3672,7 +3715,7 @@ function BackgroundRemoverTool({t,back}) {
         blob=await fastRemove(sourceFile);
       }
       setCutoutBlob(blob); setNewResult(blob); setLastCutoutReady(true);
-      setStatus(useAI?"AI background removed. Choose a background or download.":"Background removed automatically. Choose Magic, Color, or upload your own wallpaper.");
+      setStatus(useAI?"Free BiRefNet background removal complete. Choose a background or download.":"Background removed automatically. Choose Magic, Color, or upload your own wallpaper.");
     }catch(e){
       setStatus(`AI background removal could not finish: ${e?.message||String(e)}. Please retry. No low-quality fallback was applied.`);
     }finally{setBusy(false);}
