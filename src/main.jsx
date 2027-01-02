@@ -3613,11 +3613,24 @@ function BackgroundRemoverTool({t,back}) {
         let aiTimeout;
         try{
           blob=await Promise.race([
-            removeBackground(sourceFile,{model:"isnet_fp16",output:{format:"image/png",type:"foreground"}}),
+            removeBackground(sourceFile,{model:"isnet",output:{format:"image/png",type:"foreground"}}),
             new Promise((_,reject)=>{aiTimeout=setTimeout(()=>reject(new Error("AI processing timed out")),45000);})
           ]);
         }finally{
           if(aiTimeout) clearTimeout(aiTimeout);
+        }
+        // Verify the AI result actually contains transparency before showing success.
+        const checkImg=await readImage(blob);
+        const checkCanvas=document.createElement("canvas");
+        checkCanvas.width=Math.min(checkImg.naturalWidth,512);
+        checkCanvas.height=Math.min(checkImg.naturalHeight,512);
+        const checkCtx=checkCanvas.getContext("2d",{willReadFrequently:true});
+        checkCtx.drawImage(checkImg,0,0,checkCanvas.width,checkCanvas.height);
+        const pixels=checkCtx.getImageData(0,0,checkCanvas.width,checkCanvas.height).data;
+        let transparentPixels=0;
+        for(let p=3;p<pixels.length;p+=4){if(pixels[p]<250) transparentPixels++;}
+        if(transparentPixels<Math.max(10,checkCanvas.width*checkCanvas.height*0.002)){
+          throw new Error("AI result has no transparent background. Please retry; the original background was not removed.");
         }
       }else{
         blob=await fastRemove(sourceFile);
