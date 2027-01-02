@@ -549,6 +549,16 @@ button{touch-action:manipulation}
   .bgRemovePreview{min-height:230px!important;padding:16px!important}
   .bgRemovePreview>div{width:min(100%,280px)!important}
 }
+@media(max-width:900px){
+  .bgRemoveEditorLayout{grid-template-columns:minmax(0,1fr)!important;min-height:0!important;width:100%!important}
+  .bgRemoveCanvasWrap{width:100%!important;min-width:0!important;padding:12px!important;overflow:hidden!important}
+  .bgRemoveCanvas{width:100%!important;height:clamp(300px,65vh,520px)!important;max-width:100%!important;min-width:0!important;border-radius:14px!important}
+  .bgRemoveCanvas>img{display:block!important;width:auto!important;height:auto!important;max-width:94%!important;max-height:94%!important;object-fit:contain!important}
+  .bgRemoveEditorLayout>aside{border-left:0!important;border-top:1px solid #eceef4!important;width:100%!important;min-width:0!important;max-height:none!important;overflow:visible!important}
+  .bgRemoveUploadHero{overflow:visible!important}
+  .bgRemovePreview{min-width:0!important;min-height:280px!important;padding:16px!important;overflow:visible!important}
+  .bgRemovePreview>div{width:min(100%,260px)!important;max-width:100%!important}
+}
 @media(max-width:420px){
   .bgRemoveUploadHero{padding:24px 16px!important}
   .bgRemoveUploadHero h2{font-size:34px!important}
@@ -3786,9 +3796,9 @@ function BackgroundRemoverTool({t,back}) {
           </div>
         </div>
 
-        <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) 330px",minHeight:560}}>
-          <div style={{...checkerStyle,backgroundColor:"#fff",display:"grid",placeItems:"center",padding:26}}>
-            <div style={{width:"min(760px,100%)",height:"min(590px,72vh)",borderRadius:18,overflow:"hidden",display:"grid",placeItems:"center",position:"relative",border:"1px solid #dfe4eb",boxShadow:"0 12px 40px rgba(15,23,42,.08)",background:bgImage?`url("${bgImage}") center/cover no-repeat`:bgMode==="white"?"#fff":bgMode==="black"?"#000":bgMode==="color"?bgColor:"transparent"}}>
+        <div className="bgRemoveEditorLayout" style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) 330px",minHeight:560}}>
+          <div className="bgRemoveCanvasWrap" style={{...checkerStyle,backgroundColor:"#fff",display:"grid",placeItems:"center",padding:26}}>
+            <div className="bgRemoveCanvas" style={{width:"min(760px,100%)",height:"min(590px,72vh)",borderRadius:18,overflow:"hidden",display:"grid",placeItems:"center",position:"relative",border:"1px solid #dfe4eb",boxShadow:"0 12px 40px rgba(15,23,42,.08)",background:bgImage?`url("${bgImage}") center/cover no-repeat`:bgMode==="white"?"#fff":bgMode==="black"?"#000":bgMode==="color"?bgColor:"transparent"}}>
               {(resultUrl||originalUrl) && <img src={resultUrl||originalUrl} alt={resultUrl?"Background removed result":"Uploaded original image"} style={{maxWidth:"94%",maxHeight:"94%",objectFit:"contain",filter:resultUrl?`brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%) ${effect==="grayscale"?"grayscale(1)":""}`:"none",filterOrigin:"center",boxShadow:shadow?"0 18px 40px rgba(0,0,0,.24)":"none"}}/>}
               {!resultUrl&&!originalUrl && <div style={{padding:20,textAlign:"center",color:"#64748b"}}>Upload an image to preview it here.</div>}
               {busy && <div style={{position:"absolute",inset:0,display:"grid",placeItems:"center",background:"rgba(255,255,255,.58)",backdropFilter:"blur(2px)"}}><div style={{background:"#fff",padding:"12px 18px",borderRadius:999,fontWeight:700,boxShadow:"0 10px 30px rgba(15,23,42,.12)"}}>Processing…</div></div>}
