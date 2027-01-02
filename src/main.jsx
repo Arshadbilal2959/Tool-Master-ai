@@ -530,17 +530,19 @@ button{touch-action:manipulation}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-/* Image Background Remover: prevent editor navigation and hero overflow on phones */
-.bgRemoveNav{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+/* Image Background Remover: responsive phone layout */
+.bgRemoveNav{min-width:0;max-width:100%;box-sizing:border-box;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .bgRemoveNav>.btn{flex:0 0 auto;white-space:nowrap}
 .bgRemoveNav>div{flex:0 0 auto;white-space:nowrap}
-.bgRemoveUploadHero>*{min-width:0;max-width:100%}
-.bgRemovePreview{width:100%;min-width:0}
-@media(max-width:760px){
-  .bgRemoveNav{justify-content:flex-start;gap:7px!important;padding:9px 10px!important}
-  .bgRemoveNav>.btn{font-size:13px!important;padding:9px 11px!important;min-height:42px}
-  .bgRemoveNav>div{font-size:11px!important}
-  .bgRemoveUploadHero{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;padding:28px 20px!important}
+.bgRemoveUploadHero{width:100%;box-sizing:border-box}
+.bgRemoveUploadHero>*{min-width:0;max-width:100%;box-sizing:border-box}
+.bgRemovePreview{width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:900px){
+  .bgRemoveNav{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:8px!important;padding:10px 12px!important;position:relative!important}
+  .bgRemoveNav>.btn{font-size:13px!important;padding:9px 11px!important;min-height:42px;white-space:normal!important}
+  .bgRemoveNav>div{margin-left:0!important;font-size:11px!important}
+  .bgRemoveUploadHero{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important;gap:22px!important;padding:28px 20px!important;width:100%!important}
+  .bgRemoveUploadHero>*{grid-column:1 / -1!important;width:100%!important}
   .bgRemoveUploadHero h2{font-size:clamp(32px,9vw,42px)!important;line-height:1.08!important;overflow-wrap:anywhere}
   .bgRemoveUploadHero p{font-size:16px!important;line-height:1.55!important}
   .bgRemoveUploadHero .btn{font-size:16px!important;padding:13px 22px!important}
