@@ -530,6 +530,29 @@ button{touch-action:manipulation}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
+/* Image Background Remover: prevent editor navigation and hero overflow on phones */
+.bgRemoveNav{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+.bgRemoveNav>.btn{flex:0 0 auto;white-space:nowrap}
+.bgRemoveNav>div{flex:0 0 auto;white-space:nowrap}
+.bgRemoveUploadHero>*{min-width:0;max-width:100%}
+.bgRemovePreview{width:100%;min-width:0}
+@media(max-width:760px){
+  .bgRemoveNav{justify-content:flex-start;gap:7px!important;padding:9px 10px!important}
+  .bgRemoveNav>.btn{font-size:13px!important;padding:9px 11px!important;min-height:42px}
+  .bgRemoveNav>div{font-size:11px!important}
+  .bgRemoveUploadHero{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;padding:28px 20px!important}
+  .bgRemoveUploadHero h2{font-size:clamp(32px,9vw,42px)!important;line-height:1.08!important;overflow-wrap:anywhere}
+  .bgRemoveUploadHero p{font-size:16px!important;line-height:1.55!important}
+  .bgRemoveUploadHero .btn{font-size:16px!important;padding:13px 22px!important}
+  .bgRemovePreview{min-height:230px!important;padding:16px!important}
+  .bgRemovePreview>div{width:min(100%,280px)!important}
+}
+@media(max-width:420px){
+  .bgRemoveUploadHero{padding:24px 16px!important}
+  .bgRemoveUploadHero h2{font-size:34px!important}
+  .bgRemovePreview{min-height:210px!important}
+}
+
 `;
 
 function GlobalStyle() { return <style>{css}</style>; }
@@ -3715,7 +3738,7 @@ function BackgroundRemoverTool({t,back}) {
 
   const Tab = ({id,label}) => <button type="button" className={tab===id?"btn primary":"btn"} onClick={()=>setTab(id)}>{label}</button>;
 
-  const uploadHero = <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:28,alignItems:"center",padding:"42px 34px",background:"linear-gradient(135deg,#ffffff,#f8fafc)"}}>
+  const uploadHero = <div className="bgRemoveUploadHero" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:28,alignItems:"center",padding:"42px 34px",background:"linear-gradient(135deg,#ffffff,#f8fafc)"}}>
     <div>
       <div style={{fontSize:14,fontWeight:700,color:"#2563eb",marginBottom:12}}>AI PHOTO EDITOR</div>
       <h2 style={{fontSize:"clamp(34px,5vw,58px)",lineHeight:1.04,margin:"0 0 14px",fontWeight:800,color:"#20242b"}}>Remove Image Background</h2>
@@ -3723,7 +3746,7 @@ function BackgroundRemoverTool({t,back}) {
       <button type="button" className="btn primary" style={{fontSize:18,padding:"14px 26px",borderRadius:999}} onClick={()=>inputRef.current?.click()}><Upload size={20}/> Upload Image</button>
       <p style={{margin:"14px 0 0",fontSize:13,color:"#8993a6"}}>or drop a file · PNG, JPG or WebP</p>
     </div>
-    <div style={{borderRadius:24,padding:24,background:"linear-gradient(135deg,#eef4ff,#ffffff)",border:"1px solid #e8edf7",minHeight:360,display:"grid",placeItems:"center"}}>
+    <div className="bgRemovePreview" style={{borderRadius:24,padding:24,background:"linear-gradient(135deg,#eef4ff,#ffffff)",border:"1px solid #e8edf7",minHeight:360,display:"grid",placeItems:"center"}}>
       <div style={{width:"min(390px,100%)",aspectRatio:"1/1",borderRadius:20,background:"radial-gradient(circle at 35% 30%,#dbeafe,transparent 40%),linear-gradient(135deg,#fff,#e9eef7)",display:"grid",placeItems:"center",boxShadow:"0 24px 70px rgba(15,23,42,.10)"}}>
         <div style={{textAlign:"center"}}><ImageIcon size={64} strokeWidth={1.5} color="#64748b"/><div style={{fontWeight:700,marginTop:10,color:"#475569"}}>Upload your photo</div><div style={{fontSize:13,color:"#94a3b8",marginTop:6}}>Background removal starts automatically</div></div>
       </div>
@@ -3734,7 +3757,7 @@ function BackgroundRemoverTool({t,back}) {
   const checkerStyle={backgroundImage:"linear-gradient(45deg,#eceff3 25%,transparent 25%),linear-gradient(-45deg,#eceff3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eceff3 75%),linear-gradient(-45deg,transparent 75%,#eceff3 75%)",backgroundSize:"22px 22px",backgroundPosition:"0 0,0 11px,11px -11px,-11px 0"};
 
   return <Shell back={back} t={t} status={status}>
-    <div className="bgRemoveShell" style={{border:"1px solid #e4e6ed",borderRadius:18,background:"#fff",boxShadow:"var(--shadow)",overflow:"hidden"}}><div style={{display:"flex",alignItems:"center",gap:8,padding:"8px 14px",borderBottom:"1px solid #eceef4",background:"#fff",position:"sticky",top:0,zIndex:5}}><button type="button" className="btn" onClick={back}>← Back to Tools</button><button type="button" className="btn" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>Tools</button><button type="button" className="btn" onClick={()=>{const x=tools.find(t=>t[3]==="seo-genius"); if(x) window.dispatchEvent(new CustomEvent("tm-open-tool",{detail:x}));}}>SEO Genius AI</button><div style={{marginLeft:"auto",fontSize:12,fontWeight:800,color:"#667085"}}>Image Editor</div></div>
+    <div className="bgRemoveShell" style={{border:"1px solid #e4e6ed",borderRadius:18,background:"#fff",boxShadow:"var(--shadow)",overflow:"hidden"}}><div className="bgRemoveNav" style={{display:"flex",alignItems:"center",gap:8,padding:"8px 14px",borderBottom:"1px solid #eceef4",background:"#fff",position:"sticky",top:0,zIndex:5}}><button type="button" className="btn" onClick={back}>← Back to Tools</button><button type="button" className="btn" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})}>Tools</button><button type="button" className="btn" onClick={()=>{const x=tools.find(t=>t[3]==="seo-genius"); if(x) window.dispatchEvent(new CustomEvent("tm-open-tool",{detail:x}));}}>SEO Genius AI</button><div style={{marginLeft:"auto",fontSize:12,fontWeight:800,color:"#667085"}}>Image Editor</div></div>
       {!file ? uploadHero : <>
         <input ref={inputRef} type="file" accept="image/png,image/jpeg,image/webp" onChange={upload} style={{display:"none"}}/>
         <div style={{padding:"12px 16px",borderBottom:"1px solid #eceef4",display:"flex",alignItems:"center",gap:7,flexWrap:"wrap",background:"#fff"}}>
