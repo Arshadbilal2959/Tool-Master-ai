@@ -3586,11 +3586,15 @@ function BackgroundRemoverTool({t,back}) {
   const doCutout = async (sourceFile=file, useAI=false) => {
 
     if(!sourceFile) return setStatus("Upload an image first.");
+    // Mobile browsers can stall while loading/running the large AI model.
+    // Use the lightweight local path on phones so upload always completes promptly.
+    const mobileDevice = typeof window!=="undefined" && window.matchMedia("(max-width: 760px)").matches;
+    const runAI = useAI && !mobileDevice;
     setBusy(true);
-    setStatus(useAI?"AI HD background removal…":"Fast background removal…");
+    setStatus(runAI?"AI HD background removal…":mobileDevice?"Fast mobile background removal…":"Fast background removal…");
     try{
       let blob;
-      if(useAI){
+      if(runAI){
         const mod=await loadLib("bg-remove");
         const removeBackground=mod.removeBackground || mod.default?.removeBackground || mod.default;
         if(typeof removeBackground!=="function") throw new Error("Background-removal engine could not be loaded.");
@@ -3610,7 +3614,7 @@ function BackgroundRemoverTool({t,back}) {
       setCutoutBlob(blob); setNewResult(blob); setLastCutoutReady(true);
       setStatus(useAI?"AI background removed. Choose a background or download.":"Background removed automatically. Choose Magic, Color, or upload your own wallpaper.");
     }catch(e){
-      if(useAI){
+      if(runAI){
         try{
           setStatus("AI engine unavailable — trying fast local removal…");
           const blob=await fastRemove(sourceFile);
