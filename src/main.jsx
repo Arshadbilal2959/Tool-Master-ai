@@ -3613,14 +3613,8 @@ function BackgroundRemoverTool({t,back}) {
         let aiTimeout;
         try{
           blob=await Promise.race([
-            removeBackground(sourceFile,{
-              model:"isnet",
-              output:{format:"image/png",type:"foreground"},
-              progress:(key,current,total)=>{
-                if(total>0) setStatus("Downloading AI model: "+Math.round(current/total*100)+"% — please keep this page open.");
-              }
-            }),
-            new Promise((_,reject)=>{aiTimeout=setTimeout(()=>reject(new Error("AI processing took too long. Please retry when your connection is stable.")),120000);})
+            removeBackground(sourceFile,{model:"isnet",output:{format:"image/png",type:"foreground"}}),
+            new Promise((_,reject)=>{aiTimeout=setTimeout(()=>reject(new Error("AI processing timed out")),45000);})
           ]);
         }finally{
           if(aiTimeout) clearTimeout(aiTimeout);
@@ -3634,24 +3628,9 @@ function BackgroundRemoverTool({t,back}) {
         checkCtx.drawImage(checkImg,0,0,checkCanvas.width,checkCanvas.height);
         const pixels=checkCtx.getImageData(0,0,checkCanvas.width,checkCanvas.height).data;
         let transparentPixels=0;
-        for(let p=3;p<pixels.length;p+=4){if(pixels[p]<245) transparentPixels++;}
-        const totalPixels=checkCanvas.width*checkCanvas.height;
-        const cornerPoints=[
-          [0,0],[checkCanvas.width-1,0],
-          [0,checkCanvas.height-1],[checkCanvas.width-1,checkCanvas.height-1]
-        ];
-        let transparentCorners=0;
-        for(const [cx,cy] of cornerPoints){
-          let clear=0;
-          for(let oy=0;oy<5;oy++) for(let ox=0;ox<5;ox++){
-            const x=Math.min(checkCanvas.width-1,cx===0?ox:cx-ox);
-            const y=Math.min(checkCanvas.height-1,cy===0?oy:cy-oy);
-            if(pixels[(y*checkCanvas.width+x)*4+3]<200) clear++;
-          }
-          if(clear>=10) transparentCorners++;
-        }
-        if(transparentPixels<Math.max(25,totalPixels*0.015) || transparentCorners<2){
-          throw new Error("The AI did not create a clean transparent cutout (background remains). Please retry; no background has been applied.");
+        for(let p=3;p<pixels.length;p+=4){if(pixels[p]<250) transparentPixels++;}
+        if(transparentPixels<Math.max(10,checkCanvas.width*checkCanvas.height*0.002)){
+          throw new Error("AI result has no transparent background. Please retry; the original background was not removed.");
         }
       }else{
         blob=await fastRemove(sourceFile);
