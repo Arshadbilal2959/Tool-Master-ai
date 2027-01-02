@@ -58,7 +58,8 @@ const tools = [
   ["Sitemap Generator","SEO & Marketing","Create a basic XML sitemap.","sitemap"],
   ["Robots.txt Generator","SEO & Marketing","Generate a robots.txt file.","robots"],
   ["Keyword Density Checker","SEO & Marketing","Analyze keyword frequency in text.","keyword-density"],
-  ["URL Encoder","SEO & Marketing","Encode URLs safely.","url-encoder"],
+  ["URL Encoder","SEO & Marketing","Encode text for safe use in URL components.","url-encoder"],
+  ["URL Decoder","SEO & Marketing","Decode percent-encoded URL text safely.","url-decoder"],
   ["Word Counter","Text Tools","Count words, characters and sentences.","word-counter"],
   ["Case Converter","Text Tools","Convert text to upper, lower, title or sentence case.","case-converter"],
   ["Text Cleaner","Text Tools","Remove extra spaces and clean text.","text-cleaner"],
@@ -4021,6 +4022,9 @@ function SeoTool({t, back}) {
       } else if (id === "url-encoder") {
         if (!text.trim()) throw new Error("Enter text or URL to encode.");
         setOut(encodeURI(text.trim()));
+      } else if (id === "url-decoder") {
+        if (!text.trim()) throw new Error("Enter encoded URL text to decode.");
+        setOut(decodeURI(text.trim()));
       } else if (id === "slug") {
         if (!text.trim()) throw new Error("Enter a title or keyword phrase.");
         setOut(slugify(text));
@@ -4183,6 +4187,7 @@ function GenericTool({t,back}) {
       else if(id==="palindrome"){const x=text.toLowerCase().replace(/[^a-z0-9]/g,"");r=x===x.split("").reverse().join("")?"Palindrome":"Not a palindrome"}
       else if(id==="slug")r=text.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
       else if(id==="url-encoder")r=encodeURIComponent(text);
+      else if(id==="url-decoder")r=decodeURIComponent(text);
       else if(id==="url-parser"){const u=new URL(text);r=JSON.stringify({protocol:u.protocol,host:u.host,path:u.pathname,query:u.search,hash:u.hash},null,2)}
       else if(id==="base64-encode")r=btoa(unescape(encodeURIComponent(text)));
       else if(id==="base64-decode")r=decodeURIComponent(escape(atob(text)));
