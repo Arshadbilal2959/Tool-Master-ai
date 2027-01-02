@@ -3583,7 +3583,8 @@ function BackgroundRemoverTool({t,back}) {
 
   const fastRemove = async sourceFile => {
     const img=await readImage(sourceFile);
-    const maxSide=650; const ratio=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
+    // Keep high-resolution output on mobile while limiting canvas memory use.
+    const maxSide=2048; const ratio=Math.min(1,maxSide/Math.max(img.naturalWidth,img.naturalHeight));
     const w=Math.max(1,Math.round(img.naturalWidth*ratio)),h=Math.max(1,Math.round(img.naturalHeight*ratio));
     const c=document.createElement("canvas"); c.width=w;c.height=h; const ctx=c.getContext("2d"); ctx.drawImage(img,0,0,w,h);
     const im=ctx.getImageData(0,0,w,h), d=im.data;
