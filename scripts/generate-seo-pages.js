@@ -31,7 +31,7 @@ const stepsFor = category => {
 
 const output = path.resolve("dist");
 const builtRoot = fs.readFileSync(path.join(output, "index.html"), "utf8");
-const appScript = builtRoot.match(/<script[^>]+src="([^"]+)"[^>]*><\\/script>/)?.[0];
+const appScript = builtRoot.match(/<script[^>]+src="([^"]+)"[^>]*><\/script>/)?.[0];
 const appStyles = [...builtRoot.matchAll(/<link[^>]+rel="stylesheet"[^>]*>/g)].map(match => match[0]).join("\\n");
 if (!appScript) throw new Error("Could not find the Vite-built application script.");
 for (const tool of tools) {
